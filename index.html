@@ -67,9 +67,11 @@ button:disabled{opacity:.6;cursor:default}
 #bqNote{font-size:14px;line-height:1.45;margin-bottom:12px;background:#fff;border-radius:14px;padding:10px}
 .row{display:flex;gap:8px}
 .row button{flex:1}
+#snow{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:5}
 </style>
 </head>
 <body>
+<canvas id="snow"></canvas>
 
 <div id="top">
   <div>
@@ -384,6 +386,8 @@ const CHAT_RULES = [
   { k: /acıktı|yemek|yedim/i, r: ['Yemek güzel! Bana da bir lokma ver 🍎'], h: -5 },
   { k: /teşekkür|sağ ol/i, r: ['Rica ederim, sen en iyisin 💕'], m: 5 },
   { k: /buket|çiçek|lilyum/i, r: ['Buket mi? Hemen bir tane yapıyorum 💐'], act: 'bouquet' },
+  { k: /nere|gidelim|gezelim|tatil|seyahat|gitmek/i, r: ['Bence deniz kenarına gidelim, dalgaları dinleriz 🌊', 'Adalara bir gün feribotla gidelim mi? ⛴️', `${F}, sen nereye gitmek istersin? 🗺️`], m: 4 },
+  { k: /\?\s*$|^(ne|neden|nasıl|kim|hangi|kaç|nerede)/i, r: ['Güzel soru! Birlikte düşünelim 🤔', 'Hmm... sen ne düşünüyorsun? 💭', `${F}, sen olsan ne cevap verirdin? ✨`], m: 2 },
   { k: /.*/, r: ['Anlattıkların çok ilginç, devam et 👀', 'Hmm, bunu biraz düşüneyim 🤔', 'Sen anlat, dinliyorum 🎧', `${F}, sen ne düşünüyorsun? 💭`], m: 1 }
 ];
 
@@ -520,10 +524,91 @@ function showBouquet() {
 
 function closeModal() { $('modal').classList.remove('open'); }
 
+// Kar: yağar, yığılır, parmakla alt kısımdan süpürülür
+const snowEl = $('snow'), sctx = snowEl.getContext('2d');
+const COLW = 6, MAX_PILE = 70, BAND = 110;
+let W = 0, H = 0, dpr = 1, pile = [], flakes = [];
+function sizeSnow() {
+  dpr = window.devicePixelRatio || 1;
+  W = window.innerWidth; H = window.innerHeight;
+  snowEl.width = W * dpr; snowEl.height = H * dpr;
+  sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const cols = Math.ceil(W / COLW) + 1;
+  if (pile.length !== cols) {
+    const old = pile;
+    pile = new Array(cols).fill(0);
+    old.forEach((v, i) => { if (i < cols) pile[i] = v; });
+  }
+}
+sizeSnow();
+window.addEventListener('resize', sizeSnow);
+
+function snowAvg() { return pile.length ? pile.reduce((a, b) => a + b, 0) / pile.length : 0; }
+
+function landAt(x, amount) {
+  const c = Math.floor(x / COLW);
+  for (let d = -3; d <= 3; d++) {
+    const i = c + d;
+    if (i < 0 || i >= pile.length) continue;
+    pile[i] = Math.min(MAX_PILE, pile[i] + amount * (1 - Math.abs(d) / 4));
+  }
+}
+
+function cleanAt(x) {
+  const c = Math.floor(x / COLW);
+  for (let d = -3; d <= 3; d++) {
+    const i = c + d;
+    if (i < 0 || i >= pile.length) continue;
+    pile[i] = Math.max(0, pile[i] - 4 * (1 - Math.abs(d) / 4));
+  }
+}
+
+function stepSnow() {
+  if (Math.random() < 0.5) {
+    flakes.push({ x: Math.random() * W, y: -10, vx: (Math.random() - 0.5) * 0.4, vy: 0.6 + Math.random() * 1.2, r: 1.5 + Math.random() * 2.5 });
+    if (flakes.length > 160) flakes.shift();
+  }
+  for (let i = flakes.length - 1; i >= 0; i--) {
+    const f = flakes[i];
+    f.x += f.vx + Math.sin(f.y / 30) * 0.3;
+    f.y += f.vy;
+    const c = Math.floor(f.x / COLW);
+    const top = H - (pile[c] !== undefined ? pile[c] : 0);
+    if (f.y >= top) { if (pile[c] !== undefined) landAt(f.x, 0.35); flakes.splice(i, 1); }
+    else if (f.x < -10 || f.x > W + 10) flakes.splice(i, 1);
+  }
+}
+
+function drawSnow() {
+  sctx.clearRect(0, 0, W, H);
+  sctx.fillStyle = 'rgba(255,255,255,0.9)';
+  for (const f of flakes) { sctx.beginPath(); sctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); sctx.fill(); }
+  sctx.fillStyle = 'rgba(236,246,255,0.96)';
+  sctx.beginPath();
+  sctx.moveTo(0, H);
+  pile.forEach((h, i) => sctx.lineTo(i * COLW, H - h));
+  sctx.lineTo(W, H);
+  sctx.closePath();
+  sctx.fill();
+}
+
+function snowLoop() { stepSnow(); drawSnow(); requestAnimationFrame(snowLoop); }
+requestAnimationFrame(snowLoop);
+
+// Ekranın alt kısmında parmakla süpürme
+function onSnowPointer(e) {
+  if (e.pointerType === 'mouse' && e.buttons === 0) return;
+  if (e.clientY < H - BAND) return;
+  cleanAt(e.clientX);
+}
+document.addEventListener('pointerdown', onSnowPointer);
+document.addEventListener('pointermove', onSnowPointer);
+
 // Acıkma ve kendiliğinden konuşma
 setInterval(() => {
   if (pendingTopic) return;
-  if (isSad()) say(`${F}, bana biraz sarılır mısın? 🥺`);
+  if (snowAvg() > 25) say(`${F}, kar çok bastı, bir temizler misin? ❄️`);
+  else if (isSad()) say(`${F}, bana biraz sarılır mısın? 🥺`);
   else if (S.h > 65) say(`${F}, ben acıktım! 🍎 Bana bir şey verir misin?`);
   else if (S.m < 30) say(`${F}, canım sıkkın, biraz sev 🥺`);
   else say(pick([`${F}, bugün güzel bir gün ☀️`, 'Bana bir bak! 👀', 'Hadi bir oyun oynayalım 🎈']));
