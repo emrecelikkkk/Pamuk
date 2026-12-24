@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pamuk 🫧 - Ayşe Hümeyra için</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#ffb3d1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pamuk">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" href="./icon-192.png" type="image/png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;background:linear-gradient(160deg,#ffd6e8,#c9e4ff 60%,#e4d4ff);color:#3a2e4f;display:flex;flex-direction:column;align-items:center;padding:12px 12px 28px;overflow-x:hidden}
@@ -129,6 +136,7 @@ button:disabled{opacity:.6;cursor:default}
 
 <button id="notifBtn" class="ghost">🔔 Su hatırlatıcısını aç</button>
 <button id="muteBtn" class="ghost" onclick="toggleMute()">🔊 Sesler açık</button>
+<button id="installBtn" class="ghost" style="display:none">📲 Uygulama olarak yükle</button>
 
 <div id="modal" onclick="if(event.target.id==='modal')closeModal()">
   <div class="sheet">
@@ -549,7 +557,10 @@ function toast(msg) {
 function notify(title, body) {
   toast(title + ' ' + body);
   if ('Notification' in window && Notification.permission === 'granted') {
-    try { new Notification(title, { body }); } catch (e) {}
+    try { new Notification(title, { body }); } catch (e) {
+      // Android'de sayfa bildirimi desteklenmez; servis çalışanı üzerinden gönder
+      if (navigator.serviceWorker) navigator.serviceWorker.ready.then(reg => reg.showNotification(title, { body, icon: './icon-192.png' })).catch(() => {});
+    }
   }
 }
 
@@ -634,6 +645,32 @@ if (navigator.geolocation) {
   weather(DEFAULT_LAT, DEFAULT_LON);
 }
 
+// Uygulama olarak yükleme (Android: tarayıcı istemi, iOS: yönerge)
+let deferredPrompt = null;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  if (!isStandalone()) $('installBtn').style.display = 'block';
+});
+window.addEventListener('appinstalled', () => {
+  $('installBtn').style.display = 'none';
+  toast('Pamuk ana ekranına eklendi 🫧');
+});
+$('installBtn').onclick = async () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    $('installBtn').style.display = 'none';
+  } else if (isIOS) {
+    toast('Safari’de Paylaş (kare ve ok simgesi) → "Ana Ekrana Ekle" seç');
+  }
+};
+if (isStandalone()) $('installBtn').style.display = 'none';
+else if (isIOS) $('installBtn').style.display = 'block';
+
 document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
 window.addEventListener('pagehide', save);
 
@@ -642,6 +679,9 @@ refreshNotifBtn();
 renderLog();
 render();
 setTimeout(() => { if (!pendingTopic) askTopic(); }, 1500);
+</script>
+<script>
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(() => {}); }
 </script>
 </body>
 </html>
