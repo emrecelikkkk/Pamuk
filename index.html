@@ -413,6 +413,13 @@ const CHAT_RULES = [
   { k: /acıktı|yemek|yedim/i, r: ['Yemek güzel! Bana da bir lokma ver 🍎'], h: -5 },
   { k: /teşekkür|sağ ol/i, r: ['Rica ederim, sen en iyisin 💕'], m: 5 },
   { k: /buket|çiçek|lilyum/i, r: ['Buket mi? Hemen bir tane yapıyorum 💐'], act: 'bouquet' },
+  { k: /nerde|neredesin|neresi|nerede\s*$/i, r: ['Bilmiyorum, ben buradan göremiyorum 🙂', 'Bunu ancak o söyleyebilir, ona sormanı öneririm 📱'], m: 1 },
+  { k: /emre/i, r: ["Emre'yi tanımıyorum ama ona selam söyle 👋", 'Emre hakkında bilmediğim çok şey var, sen anlatır mısın? 🙂'], m: 1 },
+  { k: /arazi|ofis/i, r: ['Bunu ben bilemem, ancak görmek istersen anlat 😄'], m: 1 },
+  { k: /iyiyim|^iyi\b/i, r: ['Harika! Bunu duymak çok güzel 😊', 'Ben de iyi hissediyorum, seninle olunca ✨'], m: 5 },
+  { k: /düşün/i, r: ['Evet, düşündüm! Sen ne düşünüyorsun? 🤔', 'Biraz düşündüm, sonuca varamadım 😅'], m: 1 },
+  { k: /^[bcçdfgğhjklmnprsştvyzw]{4,}$/i, r: ['Anlamadım, bir daha yazar mısın? 🫠'], m: 0 },
+  { k: /^.{1,3}$/, r: ['Tamam 👍 Başka ne konuşalım?'], m: 1 },
   { k: /nere|gidelim|gezelim|tatil|seyahat|gitmek/i, r: ['Bence deniz kenarına gidelim, dalgaları dinleriz 🌊', 'Adalara bir gün feribotla gidelim mi? ⛴️', `${F}, sen nereye gitmek istersin? 🗺️`], m: 4 },
   { k: /\?\s*$|^(ne|neden|nasıl|kim|hangi|kaç|nerede)/i, r: ['Güzel soru! Birlikte düşünelim 🤔', 'Hmm... sen ne düşünüyorsun? 💭', `${F}, sen olsan ne cevap verirdin? ✨`], m: 2 },
   { k: /.*/, r: ['Anlattıkların çok ilginç, devam et 👀', 'Hmm, bunu biraz düşüneyim 🤔', 'Sen anlat, dinliyorum 🎧', `${F}, sen ne düşünüyorsun? 💭`], m: 1 }
