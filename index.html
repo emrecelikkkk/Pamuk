@@ -14,10 +14,10 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height
 #wTemp{font-size:20px;font-weight:700}
 #advice{font-size:12px;background:rgba(255,255,255,.65);border-radius:10px;padding:4px 8px;margin-top:4px;display:inline-block;max-width:200px;text-align:left}
 #petWrap{position:relative;width:260px;height:260px;margin-top:8px}
-#bubble{position:absolute;top:-4px;left:50%;transform:translateX(-50%);background:#fff;padding:8px 14px;border-radius:16px;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,.1);text-align:center;opacity:0;transition:opacity .3s;white-space:nowrap;z-index:2;max-width:320px;overflow:hidden;text-overflow:ellipsis}
+#bubble{position:absolute;top:-4px;left:50%;transform:translateX(-50%);background:#fff;padding:8px 14px;border-radius:16px;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,.1);text-align:center;opacity:0;transition:opacity .3s;white-space:normal;width:max-content;max-width:280px;z-index:2;line-height:1.35}
 #bubble.show{opacity:1}
 #petBox{position:absolute;left:20px;top:30px;width:220px;height:220px;animation:bob 2.4s ease-in-out infinite}
-#pet{width:220px;height:220px;cursor:pointer}
+#pet{width:220px;height:220px;cursor:pointer;touch-action:none}
 .eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
 @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 @keyframes bob{50%{transform:translateY(-8px)}}
@@ -31,7 +31,7 @@ button{font:inherit;border:0;border-radius:16px;padding:12px 14px;background:#ff
 button:active{transform:translateY(3px);box-shadow:none}
 button:disabled{opacity:.6;cursor:default}
 #actions{display:flex;gap:8px;margin-top:10px;width:100%;max-width:420px}
-#actions button{flex:1;font-size:14px;padding:12px 6px}
+#actions button{flex:1;font-size:13px;padding:12px 4px}
 .card{width:100%;max-width:420px;background:rgba(255,255,255,.7);border-radius:20px;padding:14px;margin-top:12px}
 .bar{display:flex;align-items:center;gap:8px;font-size:13px;margin:6px 0}
 .bar span{width:110px}
@@ -45,6 +45,9 @@ button:disabled{opacity:.6;cursor:default}
 #opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 #opts button{flex:1 1 auto;font-size:14px;padding:10px}
 #chatTitle{font-weight:700;margin-bottom:8px}
+#inp{display:flex;gap:8px;margin-top:10px}
+#inp input{flex:1;min-width:0;font:inherit;border:0;border-radius:14px;padding:10px 12px;background:#fff;color:#3a2e4f;outline:none;user-select:text}
+#inp button{padding:10px 14px}
 .ghost{margin-top:14px;background:transparent;box-shadow:none;border:2px dashed #9b86c9}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(140px);background:#3a2e4f;color:#fff;padding:12px 18px;border-radius:14px;transition:transform .4s;max-width:90%;text-align:center;font-size:14px;z-index:30}
 #toast.show{transform:translateX(-50%) translateY(0)}
@@ -108,6 +111,7 @@ button:disabled{opacity:.6;cursor:default}
   <button onclick="pet()">🤗 Sev</button>
   <button onclick="slap()">👋 Tokat</button>
   <button onclick="feed()">🍎 Besle</button>
+  <button onclick="water()">💧 Su ver</button>
   <button onclick="showBouquet()">💐 Buket</button>
 </div>
 
@@ -120,9 +124,11 @@ button:disabled{opacity:.6;cursor:default}
   <div id="chatTitle">💬 Pamuk ile sohbet</div>
   <div id="log"></div>
   <div id="opts"></div>
+  <div id="inp"><input id="txt" maxlength="120" placeholder="Pamuk'a bir şey yaz…"><button onclick="sendText()">Gönder</button></div>
 </div>
 
 <button id="notifBtn" class="ghost">🔔 Su hatırlatıcısını aç</button>
+<button id="muteBtn" class="ghost" onclick="toggleMute()">🔊 Sesler açık</button>
 
 <div id="modal" onclick="if(event.target.id==='modal')closeModal()">
   <div class="sheet">
@@ -146,6 +152,7 @@ const F = 'Ayşe Hümeyra'; // arkadaşının adı
 const RATE = { hunger: 0.25, happy: 0.08 }; // dakika başına değişim
 const WATER = ['09:00', '11:00', '13:00', '15:00', '17:00', '19:00', '21:00'];
 const SAD_MS = 90 * 1000; // tokattan sonra üzgün kalma süresi
+const DEFAULT_LAT = 41.01, DEFAULT_LON = 28.98; // konum izni yoksa kullanılır (Ayşe Hümeyra'nın şehrine göre değiştir)
 
 // Farklı buket tarzları
 const BOUQUETS = [
@@ -264,13 +271,13 @@ function renderLog() {
 }
 
 // Balonda kısa söz; sohbet günlüğüne de yazılır
-function say(text, ms = 2800) {
+function say(text, ms = 2800, log = false) {
   const b = $('bubble');
   b.textContent = text;
   b.classList.add('show');
   clearTimeout(sayT);
   sayT = setTimeout(() => b.classList.remove('show'), ms);
-  addLog('p', text);
+  if (log) addLog('p', text);
 }
 
 function hearts(n = 5) {
@@ -287,6 +294,7 @@ function hearts(n = 5) {
 }
 
 function pet() {
+  SFX.pet();
   if (isSad()) {
     S.sad = 0;
     S.m = clamp(S.m + 15);
@@ -301,6 +309,7 @@ function pet() {
 }
 
 function slap() {
+  SFX.slap();
   S.m = clamp(S.m - 12);
   S.sad = Date.now() + SAD_MS; // tokattan sonra üzgün kalır
   angry = true;
@@ -316,6 +325,7 @@ function slap() {
 }
 
 function feed() {
+  SFX.feed();
   if (S.h < 8) { say('Tokum artık, çok yeme 😅'); return; }
   S.h = clamp(S.h - 35);
   S.m = clamp(S.m + 4);
@@ -324,7 +334,94 @@ function feed() {
   after();
 }
 
-$('pet').onclick = pet;
+// Dokunma: tıklama sevgi verir, sürükleme okşama olur
+let lastPt = null, dragDist = 0, moved = 0, lastStroke = 0;
+const petEl = $('pet');
+petEl.addEventListener('pointerdown', e => { lastPt = { x: e.clientX, y: e.clientY }; dragDist = 0; moved = 0; });
+petEl.addEventListener('pointermove', e => {
+  if (!lastPt) return;
+  const d = Math.hypot(e.clientX - lastPt.x, e.clientY - lastPt.y);
+  lastPt = { x: e.clientX, y: e.clientY };
+  dragDist += d; moved += d;
+  if (dragDist > 60 && Date.now() - lastStroke > 2500) { lastStroke = Date.now(); dragDist = 0; stroke(); }
+});
+petEl.addEventListener('pointerup', () => { if (lastPt && moved < 10) pet(); lastPt = null; });
+petEl.addEventListener('pointerleave', () => { lastPt = null; });
+
+function stroke() {
+  S.m = clamp(S.m + 4);
+  hearts(3);
+  say(pick(['Mmm, okşa okşa 🥰', 'Başım dönüyor ama çok hoş 😌', `${F}, biraz daha ❤️`]));
+  after();
+}
+
+// Su içirme
+function water() {
+  if (Date.now() - (S.wt || 0) < 10 * 60 * 1000) { say('Karnım şişti, yeter şimdilik 😅'); return; }
+  S.wt = Date.now();
+  S.m = clamp(S.m + 5);
+  S.h = clamp(S.h - 5);
+  tone(700, .1, 'sine', 0, .1); tone(900, .12, 'sine', .08, .1);
+  say(pick(['Glu glu... teşekkürler 💧', `${F}, sen de bir bardak su iç 💧`, 'Ferahladım! 💦']));
+  after();
+}
+
+// Serbest sohbet: yazdığın metne göre Pamuk karşılık verir
+const CHAT_RULES = [
+  { k: /seviyorum|seviyorsun|sevgi/i, r: ['Ben de seni çok seviyorum 💖', `${F}, sen en tatlı arkadaşsın 🥰`], m: 8 },
+  { k: /merhaba|selam|^hey/i, r: [`Merhaba ${F}! Seni görmek çok güzel 👋`, 'Selam! Bugün nasılsın? 😊'], m: 3 },
+  { k: /nasılsın|naber/i, r: ['İyiyim, sen nasılsın? 😊', 'Seninle olunca harika oluyorum ✨'], m: 3 },
+  { k: /üzgün|üzül|kötü|ağla/i, r: ['Yanındayım, anlat bana 🤗', 'Sana bir sarılma yolluyorum 🫂'], m: 4 },
+  { k: /yorgun|uyku|uyu/i, r: ['Biraz dinlen, ben yanında uyuyorum 😴'], m: 2 },
+  { k: /acıktı|yemek|yedim/i, r: ['Yemek güzel! Bana da bir lokma ver 🍎'], h: -5 },
+  { k: /teşekkür|sağ ol/i, r: ['Rica ederim, sen en iyisin 💕'], m: 5 },
+  { k: /buket|çiçek|lilyum/i, r: ['Buket mi? Hemen bir tane yapıyorum 💐'], act: 'bouquet' },
+  { k: /.*/, r: ['Anlattıkların çok ilginç, devam et 👀', 'Hmm, bunu biraz düşüneyim 🤔', 'Sen anlat, dinliyorum 🎧', `${F}, sen ne düşünüyorsun? 💭`], m: 1 }
+];
+
+function sendText() {
+  const el = $('txt');
+  const text = el.value.trim();
+  if (!text) return;
+  el.value = '';
+  addLog('me', text);
+  const rule = CHAT_RULES.find(r => r.k.test(text));
+  setTimeout(() => {
+    if (rule.m) S.m = clamp(S.m + rule.m);
+    if (rule.h) S.h = clamp(S.h + rule.h);
+    say(pick(rule.r), 3500, true);
+    if (rule.act === 'bouquet') showBouquet();
+    after();
+  }, 600);
+}
+$('txt').addEventListener('keydown', e => { if (e.key === 'Enter') sendText(); });
+
+
+let audioCtx = null, muted = false;
+function tone(freq, dur, type = 'sine', when = 0, vol = 0.15) {
+  if (muted) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const t = audioCtx.currentTime + when;
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(g).connect(audioCtx.destination);
+    o.start(t); o.stop(t + dur);
+  } catch (e) {}
+}
+const SFX = {
+  pet() { tone(660, .12); tone(990, .12, 'sine', .08); },
+  slap() { tone(180, .18, 'square', 0, .12); tone(90, .2, 'sawtooth', .03, .1); },
+  feed() { tone(520, .08, 'triangle'); tone(620, .08, 'triangle', .07); },
+  bouquet() { [523, 659, 784, 1047].forEach((f, i) => tone(f, .25, 'triangle', i * .12, .12)); }
+};
+function toggleMute() {
+  muted = !muted;
+  $('muteBtn').textContent = muted ? '🔇 Sesler kapalı' : '🔊 Sesler açık';
+}
 
 // Sohbet konusu sor
 function askTopic() {
@@ -353,8 +450,8 @@ function answer(o) {
   pendingTopic = null;
   if (o.m) S.m = clamp(S.m + o.m);
   if (o.h) S.h = clamp(S.h + o.h);
-  if (o.act === 'bouquet') { showBouquet(); say(o.r, 3000); }
-  else { say(o.r, 3500); }
+  if (o.act === 'bouquet') { showBouquet(); say(o.r, 3000, true); }
+  else { say(o.r, 3500, true); }
   after();
   clearTimeout(nextT);
   nextT = setTimeout(askTopic, 4 * 60 * 1000);
@@ -401,6 +498,7 @@ function bouquetSVG(b) {
 }
 
 function showBouquet() {
+  SFX.bouquet();
   const b = BOUQUETS[(S.bq || 0) % BOUQUETS.length];
   S.bq = (S.bq || 0) + 1;
   $('bq').innerHTML = bouquetSVG(b);
@@ -418,7 +516,7 @@ function closeModal() { $('modal').classList.remove('open'); }
 setInterval(() => {
   if (pendingTopic) return;
   if (isSad()) say(`${F}, bana biraz sarılır mısın? 🥺`);
-  else if (S.h > 65) say(`${F}, acıktın mı benim? 🍎 Bana bir şey ver!`);
+  else if (S.h > 65) say(`${F}, ben acıktım! 🍎 Bana bir şey verir misin?`);
   else if (S.m < 30) say(`${F}, canım sıkkın, biraz sev 🥺`);
   else say(pick([`${F}, bugün güzel bir gün ☀️`, 'Bana bir bak! 👀', 'Hadi bir oyun oynayalım 🎈']));
 }, 90000);
@@ -529,12 +627,15 @@ async function weather(lat, lon) {
 if (navigator.geolocation) {
   navigator.geolocation.getCurrentPosition(
     p => weather(p.coords.latitude, p.coords.longitude),
-    () => weather(41.01, 28.98),
+    () => weather(DEFAULT_LAT, DEFAULT_LON),
     { timeout: 6000, maximumAge: 600000 }
   );
 } else {
-  weather(41.01, 28.98);
+  weather(DEFAULT_LAT, DEFAULT_LON);
 }
+
+document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+window.addEventListener('pagehide', save);
 
 // Başlangıç
 refreshNotifBtn();
