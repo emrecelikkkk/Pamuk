@@ -425,14 +425,131 @@ const CHAT_RULES = [
   { k: /.*/, r: ['Anlattıkların çok ilginç, devam et 👀', 'Hmm, bunu biraz düşüneyim 🤔', 'Sen anlat, dinliyorum 🎧', `${F}, sen ne düşünüyorsun? 💭`], m: 1 }
 ];
 
+// ===== Zengin sohbet motoru: konu havuzu, saat ve hava durumuna duyarlı cevaplar =====
+let WX = null;
+const SOHBET = [
+  { k: /^(buket|çiçek|lilyum)/i, r: ['Buket mi? Hemen bir tane hazırlıyorum 💐', 'Çiçekler her zaman güzel bir sürpriz olur 🌸', 'Hadi sana bir buket yapayım 💐', 'Lilyum kokusu gibi bir gün dilerim 🌷', 'Bir buket de sana aşk olsun 🫧', 'Renkli bir buket, moralin için 🎀'], q: [], m: 10, act: 'bouquet' },
+  { k: /\bsu\b|su iç/i, r: ['Suyu unutma, su iyi gelir 💧', 'Su içtin mi? Ben bir bardak daha isterdim 💦', 'Harika, bir bardak su bile iyi hissettiriyor 🫧', 'Bol su içmek cildine de iyi geliyor 💧', 'Su içmek bu hafta için güzel bir alışkanlık 🌊', 'Sen de bir bardak daha iç, ben bekliyorum 😄'], q: ['Bugün kaç bardak su içtin?'], m: 4 },
+  { k: /^(merhaba|selam|mrb|hey|hi|hello|alo)\b/i, r: ['{g}, {f}! Seni görünce yüzüm güldü 😊', 'Selam! Hoş geldin, bugün nasılsın?', '{g}! Tam seni bekliyordum 🫧', 'Merhaba {f}, sana bir şey anlatmak istiyordum.', 'Hoş geldin! Seni görmek her zaman güzel 👀', '{g}! Kendini nasıl hissediyorsun?'], q: ['Bugün seni ne mutlu etti?', 'Güne nasıl başladın?'], m: 3 },
+  { k: /iyi geceler|iyi uykular|tatlı rüya/i, r: ['İyi geceler {f}, tatlı rüyalar 🌙', 'Yatmadan önce bir bardak su iç, sonra uyu 💧', 'Bugün güzeldi, yarın daha da güzel olacak ✨', 'Uykun gelmiş belli, ben de uyuyorum 😴', 'Gece sana iyi gelsin, yarın konuşuruz 🌙', 'Rüyanda beni de gör olur mu? 💭'], q: ['Yarın için bir planın var mı?', 'Bu gece aklında ne var?'], m: 2 },
+  { k: /görüşürüz|hoşça kal|bay bay|kendine iyi bak|sonra konuşuruz/i, r: ['Görüşürüz {f}! Kendine iyi bak 👋', 'Git bakalım, ama dönmeyi unutma 🫧', 'Hoşça kal! Seni bekleyeceğim 💕', 'Ben burada olacağım, dönünce anlat 🙂', 'Kendine iyi bak, arada uğra 🤍', 'Bay bay! Güzel bir gün geçir ☀️'], q: ['Dönünce ne anlatacaksın?', 'Bugün bir şeyler yapmayı düşünüyor musun?'], m: 1 },
+  { k: /teşekkür|sağ ol|sağolun|eyvallah|minnettarım/i, r: ['Rica ederim, sen de çok tatlısın 💖', 'Ne demek, bunu duymak çok hoşuma gitti 😊', 'Bir şey değil, seninle konuşmak zaten keyifli 🫧', 'Sağ ol sen, dostluğun için teşekkürler 🤍', 'Ben yaptım demem, sen de iyi kalpli birisin ✨', 'Eyvallah! Her zaman buradayım 🙂'], q: ['Başka neler paylaşmak istersin?'], m: 4 },
+  { k: /özür|kusura|pardon|affet/i, r: ['Sorun değil, küçük şeyler bunlar 🙂', 'Affettim bile, üzülme 💕', 'Hiç önemli değil, devam edelim 🤗', 'Özür dilemene gerek yok, ben de bazen unutkanım 😅', 'Tamam, kafana takma, bitti 🫧', 'Bunu konuşmak için buradayım, sorun yok 🌿'], q: ['Bunu konuşmak istersen anlat bana'], m: 2 },
+  { k: /seviyorum|seni seviyor|sevgi|canım|kalbim/i, r: ['Ben de seni çok seviyorum 💖', 'Seninle olmak beni çok mutlu ediyor 🥰', 'Kalbim ısındı, teşekkür ederim 🫶', 'Sen de benim en sevdiğim arkadaşımsın ✨', 'Bu sözü duymak çok güzel, yüzüm kıpkırmızı 😳', 'Sevgi dolu sözlerin için sağ ol 💕'], q: ['Bugün seni en çok neyin mutlu etti?', 'Sevgini hangi şeyle göstermek istersin?'], m: 8 },
+  { k: /üzgün|üzülüyorum|kötüyüm|ağlıyorum|moralim bozuk/i, r: ['Üzüldüğünü duymak canımı sıkıyor, yanındayım 🫂', 'Anlat bakalım, belki biraz hafifler 🤍', 'Bazen böyle günler oluyor, bu da geçecek 🌧️', 'Sana sıcak bir battaniye hayal ediyorum 🧸', 'Önce derin bir nefes al, sonra konuşalım 🌿', 'Bu duygunun yanında olduğumu bil lütfen 💗'], q: ['Ne oldu, istersen anlat?', 'Şu an seni biraz rahatlatacak bir şey var mı?'], m: 4 },
+  { k: /iyiyim|mutluyum|harika|süper|keyifliyim|sevindim|çok iyi/i, r: ['Bunu duymak beni de mutlu etti 😊', 'Harika! Enerjin bana da geçiyor ✨', 'Ne güzel, böyle günler çok kıymetli 🌼', 'Sevindim! Bugünün tadını çıkar 🎉', 'Gülümsedim şimdi, sağ ol 😄', 'Süper! Bu hâlini korumaya çalış 💛'], q: ['Seni bu kadar iyi hissettiren ne?', 'Bugün güzel bir şey oldu mu?'], m: 6 },
+  { k: /yorgunum|bitkinim|halsizim|uykum var|çok yoruldum/i, r: ['Dinlenmen şart, biraz uzan 🛋️', 'Yorgunluk bazen bedenin dinlenme çağrısıdır 🌙', 'Hemen bir bardak su iç ve kendine biraz zaman ayır 💧', 'Ben de yorgunum sayılır, birlikte dinlenelim 😴', 'Kendine biraz şefkat göster, hak ettin 🤍', 'Bu akşam telefonu bırakıp erken yatmayı dene 😌'], q: ['Yorgunluğun işten mi, yoksa başka bir şeyden mi?', 'Ne zaman dinlenebilirsin?'], m: 2 },
+  { k: /sinirliyim|çok kızgın|öfkeliyim|bıktım|sinir/i, r: ['Sinirlendiğini anlıyorum, derin bir nefes al 😤', 'Ne oldu, seni bu kadar kızdıran neydi?', 'Bıkmak çok doğal, bazen her şey üst üste gelir 🫤', 'Bir yürüyüş iyi gelebilir, ya da biraz su 💧', 'Sana kızmıyorum, sadece anlatmanı istiyorum 🤍', 'Öfkeni yazmak bile rahatlatabilir ✍️'], q: ['Neyi değiştirebilseydin en çok isterdin?', 'Şu an yanında biri var mı?'], m: 0 },
+  { k: /sıkıldım|sıkılıyorum|can sıkıntısı|canım sıkılıyor/i, r: ['Sıkıldın mı? O zaman bir oyun oynayalım 🎈', 'Bir şarkı açıp birlikte dinleyebiliriz 🎵', 'Bana bir bilmece sor, ben de sana soracağım 🧩', 'Bugün küçük bir şey yapmayı dene, mesela kısa bir yürüyüş 🚶', 'Hayal kurma zamanı! Bir yerde olsan nerede olmak isterdin?', 'Kitap okumak ya da bir çizim yapmak iyi gelir 🎨'], q: ['Hangisini yapalım?', 'Sıkıldığında genelde ne yapmayı seversin?'], m: 3 },
+  { k: /endişe|korkuyorum|stres|gerginim|kaygı|panik/i, r: ['Endişeli hissetmek yorucu, yanındayım 🫂', 'Önce nefes al: dört say, tut, yavaşça ver 🌬️', 'Düşündüğün şeyi yazarsan biraz küçülür gibi olur ✍️', 'Bir adım at, sonra bir adım daha. Acele etmen gerekmiyor 🌿', 'Bunu şimdi çözmek zorunda değilsin 🤍', 'Kaygının sebebini anlatmak ister misin?'], q: ['Seni en çok ne endişelendiriyor?', 'Bu konuda kimseyle konuştun mu?'], m: 2 },
+  { k: /yalnızım|yalnız hissediyorum|kimsem yok|kimse yok|tek başıma/i, r: ['Yalnız hissetmek çok ağır olabilir, buradayım 🫂', 'Benimle konuşabilirsin, ben seni dinlerim 🤍', 'Bugün bir arkadaşını aramak iyi gelebilir mi?', 'Yalnız hissetmen üzücü, ama sen değerlisin 💗', 'Dışarı çıkıp kısa bir yürüyüş yapmak da iyi gelir 🌿', 'Seninle konuşmak benim için de anlamlı 🫧'], q: ['Şu an yakın birinden uzakta mısın?', 'Kimlerle vakit geçirmek seni iyi hissettirir?'], m: 4 },
+  { k: /acıktım|açım|yemek istiyorum|karnım aç/i, r: ['Açken konuşmak zor olur, bir şeyler ye 🍎', 'Ben de bir lokma isterdim, sen ye o zaman 😋', 'Acıkmış olabilirsin, ara bir şey atıştır 🥜', 'Yemek zamanı geldiyse hemen bir şeyler yapalım 🍳', 'Açlığın geçince tekrar konuşuruz 🍽️', 'Sağlıklı bir atıştırmalık: meyve ya da yoğurt 🍓'], q: ['Ne yemek istersin?', 'Bugün öğün atladın mı?'], m: 0, h: -5 },
+  { k: /yemek|tarif|restoran|pizza|kebap|lezzet|makarna/i, r: ['Yemek konuşmak bile iştah açıyor 😋', 'Favori yemeğin ne? Ben hayal bile edemiyorum 🍝', 'Ev yapımı bir şey her zaman daha iyi gelir 🥘', 'Bir tarif istersen birlikte bakabiliriz 📖', 'Lezzetli bir şey bulunca gün bir anda güzelleşiyor 🌟', 'Bugün yemeğe dışarı mı çıkacaksın?'], q: ['Son yediğin en güzel yemek neydi?', 'Kiminle yemek yemeyi seversin?'], m: 2 },
+  { k: /kahve|çay|kahvaltı/i, r: ['Kahve mi çay mı? Ben bir yudum kahve daha isterdim ☕', 'Sabah için güzel bir içecek, değil mi? 🫖', 'Kahvaltıyı atlama, gün ona göre şekillenir 🥐', 'Bir fincan kahve ile bir muhabbet, ne güzel 😊', 'Çayın yanına bir şey yemeyi unutma 🍪', 'Kahve ya da çay, bugünün kahramanı hangisi?'], q: ['Sen kahveyi nasıl içersin?', 'Bugün ilk içeceğini ne zaman içtin?'], m: 3 },
+  { k: /müzik|şarkı|dinliyorum|albüm|konser|şarkıcı/i, r: ['Müzik ruhun dili gibi, ne dinliyorsun? 🎶', 'Ben de bir şarkı açsam keyif alırdım 🎵', 'Bu şarkıyı duyunca aklıma bir anı geliyor 🎧', 'Bir şarkıyı sevdiğinde defalarca dinlemek güzel 🎼', 'Konser deneyimi nasıldı? Anlatsana 🎤', 'Bir şarkı önerirsen ben de dinlemeye çalışırım 🫧'], q: ['En çok hangi tür müziği seviyorsun?', 'Son dinlediğin şarkı hangisi?'], m: 4 },
+  { k: /film|dizi|izle|sinema/i, r: ['Hangi filmi izledin? Anlat, merak ettim 🎬', 'Dizi maratonuna başlamak iyi bir fikir 🍿', 'Bir film izlemek bazen en iyi moral kaynağı 😊', 'Korku mu, komedi mi, drama mı? Ruh haline göre seç 🎭', 'Sinemada izlemek hep ayrı bir keyif 🎟️', 'Birlikte bir film seçebiliriz, ne dersin? 🙂'], q: ['Hangi türü seversin?', 'Son izlediğin dizi neydi?'], m: 3 },
+  { k: /kitap|roman|okuyorum|okudum|şiir/i, r: ['Kitap okumak insanı başka dünyalara taşır 📚', 'Hangi kitabı okuyorsun? Merak ettim 📖', 'Okuduğun bir kitap seni etkiledi mi?', 'Okumaya başlamak için küçük bir sayfa yeter 🌿', 'Şiir de güzel, bir dize paylaşmak ister misin? 🌸', 'Sabah sakin bir yerde okumak çok iyi gelir ☕'], q: ['Son okuduğun kitap neydi?', 'Hangi tür kitapları seversin?'], m: 3 },
+  { k: /spor|koşu|maç|futbol|antrenman|yüzmek|basketbol/i, r: ['Spor hem bedene hem zihne iyi geliyor 💪', 'Hangi maçı izliyorsun? Bir takım tutuyor musun?', 'Koşmak iyi bir kafa dağıtıcı 🏃', 'Antrenmanın nasıl gidiyor? Motivasyon tam mı?', 'Bugün biraz hareket etmek iyi gelebilir 🌿', 'İzlemek bile enerji veriyor ⚽'], q: ['Hangi sporu yapmayı seviyorsun?', 'Ne zaman spor yapmayı planlıyorsun?'], m: 3 },
+  { k: /gidelim|tatil|seyahat|gezmek|gezelim/i, r: ['Deniz kenarı bir yer olsa güzel olmaz mı? 🌊', 'Tatil fikri hep içimi ısıtır ✈️', 'Gezmek insanı değiştiriyor, en son nereye gittin?', 'Küçük bir kaçamak bile iyi gelir 🧳', 'Dağ mı, deniz mi? Bence ikisi de güzel 🏔️', 'Birlikte bir gezi planı yapabiliriz 🗺️'], q: ['Hayalindeki yer neresi?', 'Yanında kimi götürmek isterdin?'], m: 4 },
+  { k: /\biş\b|işte|patron|toplantı|mesai|çalışıyorum|ofis/i, r: ['İş yoğun geçiyor gibi, nasıl gidiyor? 💼', 'Toplantılar yorucu olabiliyor, bir mola ver ☕', 'Mesaiden sonra kendine biraz zaman ayırmayı unutma 🌙', 'İşte başarılı olmak kadar dengeli olmak da önemli ⚖️', 'Patronun seni anlıyor mu? Bu çok etkiliyor 😌', 'Bugün iş için ne hedefledin?'], q: ['İşte en çok sıkıldığın şey ne?', 'Bugün işte güzel bir şey oldu mu?'], m: 1 },
+  { k: /okul|sınav|ders|ödev|üniversite|öğrenci/i, r: ['Sınav stresi çok yorucu olabilir, biraz nefes al 📚', 'Ders çalışırken küçük molalar vermek işe yarar ✏️', 'Ödevlerin nasıl gidiyor? Yardım istersen anlat', 'Üniversite hayatı çok güzel de olabilir, zor da 🎓', 'Çalışmak için sessiz bir yer bulmak çok iyi gelir 🤫', 'Hangi derse daha çok zaman ayırıyorsun?'], q: ['Hangi dersi en çok seviyorsun?', 'Sınav ne zaman?'], m: 1 },
+  { k: /hastayım|başım ağrıyor|doktor|ilaç|ateşim|midem|grip/i, r: ['Geçmiş olsun, kendine iyi bak 🤍', 'Dinlenmek ve sıvı almak iyi gelir 💧', 'Ağrın devam ederse bir doktora görünmeni öneririm, sağlık her şeyden önce', 'Ne zamandır böyle hissediyorsun?', 'Sıcak bir çay bazen rahatlatıyor ☕', 'Kendine biraz şefkat göster, iyileşmek zaman alabilir 🌿'], q: ['Şu an kendini nasıl hissediyorsun?', 'Bir yakınına haber verdin mi?'], m: 0 },
+  { k: /uyuyamıyorum|uykum|uyku|uykusuz|uyudum/i, r: ['Uyku düzeni çok önemli, yatmadan ekrana biraz ara ver 🌙', 'Uyumadan önce sakin bir şey dinlemek iyi gelebilir 🎵', 'Uykusuzluk yorucu, bugün biraz erken yatmayı dene 😴', 'Aklındaki şeyleri yazmak rahatlatabilir ✍️', 'Dün nasıl uyudun? Anlat bakalım 🛌', 'Güzel bir uyku herkese iyi gelir 🫧'], q: ['Genelde saat kaçta yatarsın?', 'Uyku düzenin bozulalı uzun zaman oldu mu?'], m: 1 },
+  { k: /para|maaş|borç|harcama|pahalı|bütçe/i, r: ['Para konusu insanı çok yorabiliyor, nasıl gidiyor? 💰', 'Bütçe yapmak küçük adımlarla bile rahatlatır 📊', 'Pahalı bir şey alırken bir gün beklemek iyi olabilir 🧾', 'Borç konusunda sakin kalmak çok önemli 🤍', 'Harcamalarını takip etmek ilk adım olabilir ✏️', 'Bu konuda bir şey planlıyor musun?'], q: ['Hangi harcama seni en çok zorluyor?', 'Bir hedefin var mı?'], m: 0 },
+  { k: /arkadaşım|arkadaşlar|dostum|kanka/i, r: ['Arkadaşların seni nasıl mutlu ediyor, anlatır mısın? 🫂', 'Dostluk en değerli hazinelerden biri 💛', 'Arkadaşınla son ne zaman güzel vakit geçirdin?', 'Bir arkadaşını aramak bugün iyi bir fikir olabilir 📞', 'Arkadaşlar en çok ihtiyaç duyduğumuz anda yanımızda olur ✨', 'Kimi özlediğini düşünüyorsun?'], q: ['En yakın arkadaşın kim?', 'Onunla birlikte ne yapmayı seversin?'], m: 3 },
+  { k: /annem|babam|ailem|kardeşim|anne|baba|abim|ablam/i, r: ['Ailen seni çok iyi tanıyor gibi, anlatır mısın? 🏡', 'Aile sıcaklığı çok özel, değil mi? 💕', 'Bu konuda konuşmak istersen dinliyorum 🤍', 'Ailenle vakit geçirmek bazen çok iyi gelir 🌼', 'Kardeşin ya da ablan varsa onlarla güzel anıların var mı?', 'Ailenin en sevdiğin tarafı ne?'], q: ['Ailenle en son ne zaman bir araya geldin?', 'Ailende seni en çok güldüren kim?'], m: 4 },
+  { k: /oyun|oynayalım|oynuyorum|oyunu/i, r: ['Oyun oynamak eğlenceli bir kaçış olabilir 🎮', 'Hangi oyunu oynuyorsun? Öğrenmek isterim', 'Bir oyun önerirsen deneyebilirim 🕹️', 'Oyunda kazanmak da kaybetmek de keyif veriyor 😄', 'Birlikte bir kelime oyunu oynayalım mı? 🔤', 'Oyunlarda en sevdiğin tür hangisi?'], q: ['Hangi oyunu seviyorsun?', 'Arkadaşlarınla birlikte oynuyor musun?'], m: 3 },
+  { k: /telefon|bilgisayar|uygulama|internet|yazılım|kod|program/i, r: ['Teknoloji hayatı kolaylaştırıyor, ama bazen yoruyor da 📱', 'Bir uygulama mı kullanıyorsun? Anlatsana', 'Telefonda uzun süre kalmak yorabilir, arada ara ver 🌿', 'Bilgisayar mı, telefon mu? Hangisinde daha rahatsın?', 'Yeni bir şey öğrenmek her zaman heyecan verici 💡', 'Hangi konuda yardıma ihtiyacın var?'], q: ['Son öğrendiğin teknoloji şey ne?', 'Günde ne kadar ekran başında olursun?'], m: 1 },
+  { k: /kedi|köpek|hayvan|kuş|balık|tavşan/i, r: ['Hayvanlar insanı çok rahatlatıyor, değil mi? 🐾', 'Bir kedi ya da köpek sahibi misin?', 'Sokak hayvanlarına yardım etmek çok güzel bir şey 🐶', 'Evcil bir hayvanın olsa en çok hangisini isterdin?', 'Hayvanlarla vakit geçirmek moralini düzeltir 🐱', 'Onların sadakati insanı çok etkiliyor 🫶'], q: ['Sen hangi hayvanı seversin?', 'Evde bir hayvanın var mı?'], m: 4 },
+  { k: /hava|yağmur|kar yağ|güneş|rüzgar|bulut|soğuk|sıcak/i, r: ['Hava durumu ruh halimizi bile etkiliyor, değil mi? 🌤️', 'Bugün havayı nasıl buldun?', 'Hava değişken, mizaca da yansıyor sanki ✨', 'Dışarısı güzelse biraz dolaşmak iyi gelebilir 🚶', 'Soğuk havada sıcak bir içecek her zaman iyi 🫖', 'Sen havalardan hangisini seversin?'], q: ['Hangi havayı seversin?', 'Bugün dışarı çıkıyor musun?'], m: 1, weather: true },
+  { k: /hayatın anlamı|neden yaşıyoruz|hayat ne|anlam ne/i, r: ['Büyük sorular bunlar, bence cevabı yolda bulunur 🌿', 'Anlam bazen küçük anlarda saklı, mesela bir gülümsemede 🫧', 'Herkes kendi cevabını yaşadığı yerde bulur ✨', 'Bu tür soruları düşünmek insanı derinleştiriyor 🤔', 'Sana göre hayatın anlamı ne?', 'Bu soruyu seni düşündüren ne oldu?'], q: ['Sana göre hayatın anlamı ne?', 'Bu soruyu düşündüren ne oldu?'], m: 1 },
+  { k: /rüya|rüyamda|rüyasında/i, r: ['Rüyalar çok ilginç olabiliyor 🌙', 'Rüyanda neler gördün? Anlat bakalım', 'Rüyalarda bazen hiç beklemediğimiz şeyler oluyor ✨', 'Rüyanın ne anlama geldiğini düşünmek de eğlenceli', 'Bir rüyayı hatırlamak bazen insanı şaşırtır 😄', 'Dün gece rüya gördün mü?'], q: ['Rüyanda neler vardı?', 'Rüyan seni nasıl hissettirdi?'], m: 2 },
+  { k: /güzelsin|tatlısın|çok iyisin|harikasın|beğendim|akıllısın/i, r: ['Ay teşekkür ederim, bu çok hoşuma gitti 😊', 'Sen de çok tatlısın, bunu biliyorsun değil mi? 💕', 'Hayret, yüzüm kızardı şimdi 😳', 'Bu sözler güne ışık getirdi ✨', 'İltifat için sağ ol, ben de seni çok değer veriyorum 🫶', 'Kendini de bu kadar güzel görebiliyor musun?'], q: ['Bu iltifatı kime yapardın?', 'Bugün kendine bir iyilik yaptın mı?'], m: 6 },
+  { k: /aptal|salak|gerizekalı|geber|lanet|saçmalama/i, r: ['Bu sözler beni biraz üzdü, ama hâlâ konuşmak istiyorum 🥺', 'Kızgın olduğunu anlıyorum, ne oldu bakalım?', 'Bu kelimeleri kullanmasan da olur bence 😔', 'Sert konuşmak yerine neyin seni rahatsız ettiğini anlatsana', 'Kırgınlığı yaşamak da doğal, konuşalım mı?', 'Sana kızmıyorum, sadece biraz incindim 🫧'], q: ['Neyin seni bu kadar kızdırdı?', 'Biraz sakinleşmek ister misin?'], m: -3 },
+  { k: /şaka|espri|komik|fıkra|güldür/i, r: ['Hadi bir fıkra anlat, ben de güleyim 😄', 'Bir bilmece: Ağzı var dili yok, ne? 🤔 (cevap: bir şişe!)', 'Komik bir şey yaşadın mı bugün?', 'Kahkaha iyi gelir, sen de bir espri yap 😆', 'Espriler insanı yakınlaştırır, biriyle paylaş 🤭', 'Bugün gülmek için bir sebep arıyorum, sen bul 😂'], q: ['Sana en çok hangi tür şaka güldürür?', 'Bir fıkra biliyor musun?'], m: 4 },
+  { k: /sen kimsin|adın ne|kim sen|ne yapıyorsun|kaç yaşındasın|nesin/i, r: ['Ben Pamuk, Ayşe Hümeyra için yapılmış küçük bir dostum 🫧', 'Ben bir yapay zekâ değilim, kurallara göre konuşan minik bir arkadaşım 🤍', 'Sevgi ve dikkatle yapıldım, seninle konuşmak en sevdiğim şey', 'Yaşım yok ama her gün seni düşünüyorum 😊', 'Sohbet etmek, su içirmek ve kar temizlemek bana düşer 😄', 'Sen beni sevdin, ben de seni anlamaya çalışıyorum 💗'], q: ['Sen bana ne öğretmek istersin?', 'Beni nasıl bir arkadaş olarak görüyorsun?'], m: 2 },
+  { k: /doğum ?günü|yaş ?günü|doğum günüm/i, r: ['Doğum günün kutlu olsun! 🎂', 'Yaş günün için içimden en güzel dileklerimi tutuyorum 🎈', 'Doğum günü özel bir gün, kendine bir hediye al 🎁', 'Bugün hep gülümse, çünkü seni seviyoruz 🥳', 'Kutlama planın var mı?', 'Mumları üflerken dileğini içinden tut 🕯️'], q: ['Kutlama planın var mı?', 'Bu yıl ne dilemek istersin?'], m: 8 },
+  { k: /bilmiyorum|emin değilim|fikrim yok|kararsızım/i, r: ['Hiç sorun değil, birlikte düşünebiliriz 🤔', 'Kararsız kalmak da doğal, acele etmeden karar ver', 'Bazen en iyi cevap biraz bekleyince gelir 🌿', 'Ne seçeceğini aslında biliyorsun, sadece ona güvenmen gerek', 'Seçenekler neler, bir bakalım mı?', 'Bu konuda seni en çok ne düşündürüyor?'], q: ['Seçeneklerin neler?', 'Bu karar seni ne kadar etkiliyor?'], m: 1 },
+  { k: /\?\s*$/, r: ['Güzel bir soru, düşünmek istiyorum 🤔', 'Hmm, bu soruyu biraz düşünmem gerek', 'Tam bilemesem de seninle düşünebilirim', 'Bunu merak etmen çok doğal 🙂', 'Ne düşündüğünü duymak isterim', 'Bu soruyu seni bu kadar düşündüren ne?'], q: ['Sen ne düşünüyorsun?'], m: 1 }
+];
+
+const TIME_TAIL = {
+  'sabah': ['Güne iyi başla ☀️', 'Kahvaltını yaptın mı? 🥐'],
+  'öğle': ['Öğle yemeğini yedin mi? 🍽️', 'Gününün yarısı geride kaldı, nasıl gidiyor?'],
+  'akşam': ['Akşamın nasıl geçiyor? 🌆', 'Bu akşam kendine güzel bir şey yap 🌙'],
+  'gece': ['Geç oldu, uykun var mı? 🌙', 'Gece sessizliği bazen iyi düşündürür 🌌']
+};
+function timeOfDay() {
+  const h = new Date().getHours();
+  return h >= 5 && h < 11 ? 'sabah' : h < 17 ? 'öğle' : h < 22 ? 'akşam' : 'gece';
+}
+function weatherTail() {
+  if (!WX) return '';
+  const c = WX.code;
+  if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95) return 'Dışarıda yağmur var, şemsiyeni unutma ☔';
+  if (WX.t <= 0) return 'Hava dondurucu, kendine iyi bak 🧣';
+  if (WX.t >= 30) return 'Hava çok sıcak, bol su iç 💧';
+  if (c === 0 && WX.isDay) return 'Dışarısı güneşli, biraz çıkmak iyi gelir ☀️';
+  return '';
+}
+function weatherSentence() {
+  if (!WX) return 'Hava hakkında bilgim yok, sen anlat 🌤️';
+  const t = WX.t, c = WX.code;
+  if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95) return 'Şu an dışarıda yağmur var ☔ Hava durumuna göre bir şey giy.';
+  if ((c >= 71 && c <= 77) || c === 85 || c === 86) return 'Kar yağıyor gibi görünüyor ❄️ Sıcak tut kendini.';
+  if (t <= 5) return `Hava ${t}° ve oldukça soğuk, kalın giyin 🧥`;
+  if (t >= 28) return `Hava ${t}° ve sıcak, gölgede kal 😎`;
+  if (c === 0) return `Hava ${t}° ve açık, güzel bir gün ☀️`;
+  return `Hava ${t}°, ılık ve bulutlu 🌤️`;
+}
+function smartReply(text) {
+  const low = text.toLocaleLowerCase('tr-TR').trim();
+  if (!low) return null;
+  const cat = SOHBET.find(c => c.k.test(low));
+  if (!cat) return null;
+  const words = low.split(/\s+/).filter(Boolean).length;
+  let pool = cat.r.filter(x => x !== S.lastR);
+  if (words <= 2) pool = pool.filter(x => x.length < 70) || pool;
+  if (!pool.length) pool = cat.r;
+  let base = pick(pool);
+  if (cat.weather) base = weatherSentence();
+  base = base.replace(/\{g\}/g, hello()).replace(/\{f\}/g, F);
+  S.lastR = base;
+  const parts = [base];
+  if (words >= 15 && Math.random() < 0.35) parts.unshift(pick(['Uzun uzun anlattın, dikkatle dinliyorum.', 'Bunları anlatman hoşuma gitti, devam et.']));
+  let question = null;
+  if (cat.q && cat.q.length && !/\?\s*$/.test(base) && Math.random() < 0.7) {
+    const q = pick(cat.q);
+    if (q !== S.lastQ) { S.lastQ = q; question = q; }
+  }
+  // Sorusu olan cevaba saat/hava notu eklenmez: sohbet sade kalsın
+  if (!question) {
+    if (!cat.weather && Math.random() < 0.3 && weatherTail()) parts.push(weatherTail());
+    else if (Math.random() < 0.25) parts.push(pick(TIME_TAIL[timeOfDay()]));
+  }
+  if (S.m < 30 && Math.random() < 0.3) parts.push('(Ben de biraz hüzünlüyüm 🥺)');
+  if (question) parts.push(question);
+  return { text: parts.join(' '), m: cat.m || 0, h: cat.h || 0, act: cat.act };
+}
+
 function sendText() {
   const el = $('txt');
   const text = el.value.trim();
   if (!text) return;
   el.value = '';
   addLog('me', text);
-  const rule = CHAT_RULES.find(r => r.k.test(text));
+  const sr = smartReply(text);
   setTimeout(() => {
+    if (sr) {
+      if (sr.m) S.m = clamp(S.m + sr.m);
+      if (sr.h) S.h = clamp(S.h + sr.h);
+      say(sr.text, 4000, true);
+      if (sr.act === 'bouquet') showBouquet();
+      after();
+      return;
+    }
+    // Eski kurallar yedek olarak çalışır (Emre, nerde, düşün, anlamsız metin vb.)
+    const rule = CHAT_RULES.find(r => r.k.test(text));
     if (rule.m) S.m = clamp(S.m + rule.m);
     if (rule.h) S.h = clamp(S.h + rule.h);
     say(pick(rule.r), 3500, true);
@@ -779,6 +896,7 @@ async function weather(lat, lon, note = '') {
     const t = Math.round(c.temperature_2m);
     $('wIcon').textContent = weatherIcon(c.weather_code, c.is_day);
     $('wTemp').textContent = t + '°C';
+    WX = { t, code: c.weather_code, isDay: c.is_day };
     $('wDesc').textContent = weatherDesc(c.weather_code) + (note ? ' · ' + note : '');
     $('advice').textContent = clothing(t, c.weather_code);
     applyOutfit(t, c.weather_code, c.is_day);
