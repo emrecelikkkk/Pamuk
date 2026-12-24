@@ -52,7 +52,6 @@ button:disabled{opacity:.6;cursor:default}
 #opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 #opts button{flex:1 1 auto;font-size:14px;padding:10px}
 #chatTitle{font-weight:700;margin-bottom:8px}
-#chatHint{font-size:11px;opacity:.62;margin:-3px 0 8px}
 #inp{display:flex;gap:8px;margin-top:10px}
 #inp input{flex:1;min-width:0;font:inherit;border:0;border-radius:14px;padding:10px 12px;background:#fff;color:#3a2e4f;outline:none;user-select:text}
 #inp button{padding:10px 14px}
@@ -158,10 +157,9 @@ button:disabled{opacity:.6;cursor:default}
 
 <div class="card">
   <div id="chatTitle">💬 Pamuk ile sohbet</div>
-  <div id="chatHint">İnternetsiz sohbet · Pamuk önemli paylaşımlarını bu cihazda hatırlar.</div>
   <div id="log"></div>
   <div id="opts"></div>
-  <div id="inp"><input id="txt" maxlength="500" autocomplete="off" placeholder="Pamuk'a bir şey yaz…"><button onclick="sendText()">Gönder</button></div>
+  <div id="inp"><input id="txt" maxlength="120" placeholder="Pamuk'a bir şey yaz…"><button onclick="sendText()">Gönder</button></div>
 </div>
 
 <button id="notifBtn" class="ghost">🔔 Su hatırlatıcısını aç</button>
@@ -238,12 +236,10 @@ const TOPICS = [
     { l: 'Hayır', r: 'Tamam, sonra da olur 😊', m: 0 } ] }
 ];
 
-let S = { h: 30, m: 70, t: Date.now(), log: [], used: [], bq: 0, sad: 0, localMem: [], chatContext: [] };
+let S = { h: 30, m: 70, t: Date.now(), log: [], used: [], bq: 0, sad: 0 };
 let angry = false, angryT, sayT, toastT, nextT, lastWater = '', pendingTopic = null;
 
 try { Object.assign(S, JSON.parse(localStorage.getItem('pamuk') || '{}')); } catch (e) {}
-S.localMem = Array.isArray(S.localMem) ? S.localMem.slice(-20) : [];
-S.chatContext = Array.isArray(S.chatContext) ? S.chatContext.slice(-12) : [];
 {
   const mins = Math.min((Date.now() - S.t) / 60000, 720);
   S.h = clamp(S.h + mins * RATE.hunger);
@@ -557,170 +553,68 @@ function weatherSentence() {
   if (c === 0) return `Hava ${t}° ve açık, güzel bir gün ☀️`;
   return `Hava ${t}°, ılık ve bulutlu 🌤️`;
 }
-// Pamuk'un sohbet motoru tamamen cihazda çalışır. Harici API, sunucu veya internet isteği kullanmaz.
-function chatNormalize(value) {
-  return String(value || '').toLocaleLowerCase('tr-TR')
-    .replace(/[’‘`]/g, "'").replace(/[.,!;:()[\]{}"“”]/g, ' ')
-    .replace(/\s+/g, ' ').trim();
-}
-
-function chatRemember(text, reply) {
-  S.chatContext.push({ user: String(text).slice(0, 500), bot: String(reply).slice(0, 500), at: Date.now() });
-  S.chatContext = S.chatContext.slice(-12);
-}
-
-function addLocalMemory(fact) {
-  if (!fact) return false;
-  const normalized = chatNormalize(fact);
-  if (!normalized || S.localMem.some(x => chatNormalize(x) === normalized)) return false;
-  S.localMem.push(fact);
-  S.localMem = S.localMem.slice(-20);
-  save();
-  return true;
-}
-
-// Yalnızca sohbet içinde açıkça söylenen, sıradan tercih ve tanışma bilgileri saklanır.
-// Sağlık, din, siyaset, kimlik gibi hassas konular otomatik hafızaya alınmaz.
-function learnLocalMemory(text) {
-  const t = String(text || '').trim();
-  let m;
-  if ((m = t.match(/\b(?:benim adım|adım)\s+([\p{L}][\p{L}'-]{1,24})/iu)))
-    return addLocalMemory('Kullanıcının adı ' + m[1] + '.');
-  if ((m = t.match(/\b(?:en sevdiğim|favori(?:m)?|en çok sevdiğim)\s+(şey|renk|yemek|film|dizi|şarkı|müzik|oyun|kitap|hayvan|şehir|hobi)?\s*(?:ise|:)?\s*(.{2,55})$/iu)))
-    return addLocalMemory('Favorisi: ' + (m[1] ? m[1] + ' — ' : '') + m[2].replace(/[.!?]+$/, '') + '.');
-  if ((m = t.match(/\b(?:ben|benim)\s+([\p{L} ]{2,24})\s+(?:seviyorum|çok seviyorum|bayılıyorum)\b/iu)))
-    return addLocalMemory('Sevdiği şey: ' + m[1].trim() + '.');
-  if ((m = t.match(/\b(?:hobim|ilgi alanım)\s+(?:ise\s+)?(.{2,60})$/iu)))
-    return addLocalMemory('Hobisi: ' + m[1].replace(/[.!?]+$/, '') + '.');
-  if ((m = t.match(/\b(?:ben|benim)\s+(?:şu an )?(?:[a-zçğıöşü]+ )?(?:öğrenciyim|öğretmenim|mühendisim|tasarımcıyım|yazılımcıyım|çalışıyorum)\b/iu)))
-    return addLocalMemory('Kullanıcının paylaştığı meslek/eğitim bilgisi: ' + m[0] + '.');
-  return false;
-}
-
-function memoryReply(text) {
-  const q = chatNormalize(text);
-  if (/^(hafızanı sil|hafızanı unut|hatıralarını sil|beni unut|hafızayı temizle)$/.test(q)) {
-    S.localMem = [];
-    S.chatContext = [];
-    save();
-    return 'Tamam, bu cihazda sakladığım kişisel notları temizledim. Sohbet geçmişin ayrı duruyor; istersen onu da ayrıca temizleyebilirsin 🤍';
-  }
-  if (/bunu hatırla|aklında tut|unutma bunu/.test(q)) {
-    const previous = S.log.filter(x => x.w === 'me').slice(-2, -1)[0];
-    if (previous && addLocalMemory(previous.t)) return 'Tamam, söylediğini bu cihazdaki hafızama ekledim. İnternet olmasa da hatırlayacağım 💗';
-    return 'Elbette. Hatırlamamı istediğin bilgiyi bir cümleyle tekrar yazar mısın?';
-  }
-  if (/ne hatırlıyorsun|beni tanıyor musun|benim hakkımda ne biliyorsun|hafızanda ne var|neleri biliyorsun/.test(q)) {
-    if (!S.localMem.length) return 'Henüz senin hakkında kaydettiğim bir not yok. Bana sevdiğin şeyleri veya hobilerini anlatırsan, bu cihazda hatırlayabilirim 🌷';
-    return 'Şimdiye kadar bana anlattıklarından hatırladıklarım: ' + S.localMem.slice(-8).join(' ') + ' İstersen bunları düzeltebilir ya da “hafızanı sil” diyebilirsin 💗';
-  }
-  if (/adım ne|ismim ne|benim adım ne/.test(q)) {
-    const name = S.localMem.find(x => x.startsWith('Kullanıcının adı '));
-    return name ? name.replace('Kullanıcının adı ', 'Adının ').replace(/\.$/, ' olduğunu hatırlıyorum 😊') : 'Adını henüz hafızama kaydetmemişim. Bana “Benim adım …” diye söyleyebilirsin 🌸';
-  }
-  if (/en sevdiğim|favorim|neyi seviyorum|nelerden hoşlanıyorum/.test(q)) {
-    const favs = S.localMem.filter(x => /Favorisi:|Sevdiği şey:/.test(x));
-    return favs.length ? 'Bana daha önce şunları anlatmıştın: ' + favs.join(' ') : 'Favorilerini henüz öğrenemedim. Bana anlat, bir dahaki sefere hatırlayayım 💕';
-  }
-  return null;
-}
-
-function bestChatCategory(low) {
-  let best = null, bestScore = 0;
-  for (const cat of SOHBET) {
-    if (!cat.k) continue;
-    cat.k.lastIndex = 0;
-    if (!cat.k.test(low)) continue;
-    // Birden fazla konu eşleştiğinde en belirgin/uzun ifadeyi içeren kategori öne çıkar.
-    const source = cat.k.source.replace(/[\\^$.*+?()[\]{}|]/g, ' ').replace(/\\b/g, ' ');
-    const terms = source.split(/[|\\/ ]+/).filter(x => x.length > 2);
-    let score = 1;
-    for (const term of terms) if (term.length > 3 && low.includes(term)) score += Math.min(term.length, 12) / 4;
-    if (score > bestScore) { best = cat; bestScore = score; }
-  }
-  return best;
-}
-
-function contextualReply(low) {
-  const last = S.chatContext[S.chatContext.length - 1];
-  if (!last || !/[?？]\s*$/.test(last.bot)) return null;
-  if (/^(evet|evt|olur|tabii|tabiki|aynen|kesinlikle|elbette|tamam|isterim)$/.test(low))
-    return pick(['O zaman biraz daha anlat, seni dinliyorum 😊', 'Güzel, peki bununla ilgili en çok ne düşünüyorsun?', 'Tamamdır, birlikte konuşalım 💗']);
-  if (/^(hayır|hayir|yok|olmaz|istemem|istemiyorum)$/.test(low))
-    return pick(['Peki, hiç sorun değil. Başka bir şey konuşabiliriz 🤍', 'Tamam, seni zorlamam. Aklında ne var?', 'Olur, bu konuyu geçelim 🌷']);
-  if (/^(neden|nasıl yani|niye|ne demek)$/.test(low))
-    return 'Şöyle demek istemiştim: ' + last.bot.replace(/[?？]$/, '') + ' Biraz daha açmamı ister misin?';
-  return null;
-}
-
 function smartReply(text) {
-  const low = chatNormalize(text);
+  const low = text.toLocaleLowerCase('tr-TR').trim();
   if (!low) return null;
-
-  const memory = memoryReply(text);
-  if (memory) return { text: memory, m: 0 };
-
-  const learned = learnLocalMemory(text);
-  const short = contextualReply(low);
-  if (short) return { text: short + (learned ? ' Bunu da hafızama ekledim 💗' : ''), m: 1 };
-
-  if (/^(merhaba|selam|mrb|hey|hi|hello|alo|günaydın|iyi akşamlar)$/.test(low))
-    return { text: pick([`${hello()}, ${F}! Seni görmek güzel 😊 Bugün nasılsın?`, 'Hoş geldin! Bugün neler yaptın, anlat bakalım 🫧', 'Selam! Şu an keyfin nasıl?']), m: 3 };
-  if (/^(iyi geceler|iyi uykular|tatlı rüyalar)$/.test(low))
-    return { text: `İyi geceler ${F}! Güzelce dinlen, yarın yine konuşuruz 🌙`, m: 2 };
-  if (/^(görüşürüz|hoşça kal|bay bay|bye|sonra konuşuruz)$/.test(low))
-    return { text: 'Görüşürüz! Kendine iyi bak, fırsat bulunca yine gel 💗', m: 1 };
-  if (/^(teşekkür|teşekkürler|sağ ol|sağol|eyvallah)$/.test(low))
-    return { text: 'Her zaman! Seninle sohbet etmek güzel 😊', m: 2 };
-  if (/^(iyiyim|çok iyiyim|harikayım|süperim)$/.test(low))
-    return { text: 'Bunu duyduğuma sevindim! Bugün güzel bir şey mi oldu? 🌼', m: 4 };
-  if (/^(kötüyüm|iyi değilim|moralim bozuk|üzgünüm)$/.test(low))
-    return { text: 'Üzüldüğünü duyduğuma üzüldüm. İstersen neler olduğunu anlat, seni dinliyorum 🤍', m: 2 };
-
-  const cat = bestChatCategory(low);
-  if (cat) {
-    let pool = (cat.r || []).filter(x => x !== S.lastR);
-    if (!pool.length) pool = cat.r || [];
-    let base = cat.weather ? weatherSentence() : pick(pool);
-    base = base.replace(/\{g\}/g, hello()).replace(/\{f\}/g, F);
-    S.lastR = base;
-    const parts = [base];
-    if (cat.q && cat.q.length && !/[?？]\s*$/.test(base)) {
-      const questions = cat.q.filter(x => x !== S.lastQ);
-      if (questions.length && Math.random() < 0.65) { const next = pick(questions); S.lastQ = next; parts.push(next); }
-    }
-    if (learned) parts.push('Bu söylediğini de hatırlayacağım 💗');
-    return { text: parts.join(' '), m: cat.m || 0, h: cat.h || 0, act: cat.act };
+  // Pamuk az önce bir soru sorduysa, kısa evet/hayır cevaplarını o soruya göre yorumla
+  const awaiting = S.awaitAt && Date.now() - S.awaitAt < 10 * 60 * 1000;
+  if (awaiting && low.length < 30) {
+    if (/^(evet|olur|tabii|tamam|aynen|kesinlikle|elbette|isterim|çok)\b/.test(low))
+      return { text: pick(['Güzel, o zaman devam edelim 😊', 'Harika! Anlat bakalım 🙂', 'Tamam, dinliyorum 🎧']), m: 2, h: 0 };
+    if (/^(hayır|yok|olmaz|istemiyorum|anlatamam|anlatmak istemiyorum|bilmiyorum|değil)\b/.test(low))
+      return { text: pick(['Tamam, zorlamıyorum 🙂', 'Olur, öyle de olabilir. Başka bir şeyden konuşalım mı?', 'Sorun değil, istediğin zaman anlatırsın 🤍']), m: 0, h: 0 };
   }
-
-  // Yerel hafızadaki ilgi alanına değinen mesajlarda önceki bilgiyi konuşmaya dahil et.
-  const memoryHit = S.localMem.find(x => x.toLocaleLowerCase('tr-TR').split(/\s+/).some(w => w.length > 4 && low.includes(w)));
-  if (memoryHit) return { text: 'Bunu konuşurken daha önce anlattığın şeyi hatırladım: ' + memoryHit + ' Bununla ilgili yeni bir şey mi oldu? 😊', m: 1 };
-
-  if (/[?？]\s*$/.test(text) || /^(ne|neden|nasıl|kim|hangi|kaç|nerede)\b/.test(low))
-    return { text: pick(['Bunu şu an kesin olarak bilmiyorum ama birlikte düşünebiliriz. Biraz daha ayrıntı verir misin? 🤔', 'Güzel bir soru. Tam anlayabilmem için biraz daha bağlam anlatır mısın?', 'Bu konuda emin değilim; yanlış bilgi vermek istemem. Ne hakkında olduğunu biraz açar mısın?']), m: 1 };
-  if (learned) return { text: 'Bunu hafızama ekledim, sonra da hatırlayacağım 💗 Biraz daha anlatır mısın?', m: 1 };
-  return { text: pick(['Seni dinliyorum. Biraz daha anlatır mısın? 😊', 'Bunu biraz açarsan daha iyi anlayabilirim 💗', 'Peki, bu olduğunda sen nasıl hissettin?', 'Anlatmaya devam et, sözünü kesmiyorum 🫶', 'Bunu ilk ne zaman fark ettin?']), m: 1 };
+  const cat = SOHBET.find(c => c.k.test(low));
+  if (!cat) return null;
+  const words = low.split(/\s+/).filter(Boolean).length;
+  let pool = cat.r.filter(x => x !== S.lastR);
+  if (words <= 2) pool = pool.filter(x => x.length < 70) || pool;
+  if (!pool.length) pool = cat.r;
+  let base = pick(pool);
+  if (cat.weather) base = weatherSentence();
+  base = base.replace(/\{g\}/g, hello()).replace(/\{f\}/g, F);
+  S.lastR = base;
+  const parts = [base];
+  if (words >= 15 && Math.random() < 0.35) parts.unshift(pick(['Uzun uzun anlattın, dikkatle dinliyorum.', 'Bunları anlatman hoşuma gitti, devam et.']));
+  let question = null;
+  if (cat.q && cat.q.length && !/\?\s*$/.test(base) && Math.random() < 0.7) {
+    const q = pick(cat.q);
+    if (q !== S.lastQ) { S.lastQ = q; question = q; }
+  }
+  // Sorusu olan cevaba saat/hava notu eklenmez: sohbet sade kalsın
+  if (!question) {
+    if (!cat.weather && Math.random() < 0.3 && weatherTail()) parts.push(weatherTail());
+    else if (Math.random() < 0.25) parts.push(pick(TIME_TAIL[timeOfDay()]));
+  }
+  if (S.m < 30 && Math.random() < 0.3) parts.push('(Ben de biraz hüzünlüyüm 🥺)');
+  if (question) parts.push(question);
+  return { text: parts.join(' '), m: cat.m || 0, h: cat.h || 0, act: cat.act };
 }
 
 function sendText() {
   const el = $('txt');
-  const message = el.value.trim();
-  if (!message) return;
+  const text = el.value.trim();
+  if (!text) return;
   el.value = '';
-  addLog('me', message);
-  const reply = smartReply(message);
-  $('opts').innerHTML = '';
-  clearTimeout(nextT);
+  addLog('me', text);
+  const sr = smartReply(text);
   setTimeout(() => {
-    if (!reply) return;
-    if (reply.m) S.m = clamp(S.m + reply.m);
-    if (reply.h) S.h = clamp(S.h + reply.h);
-    say(reply.text, 4500, true);
-    chatRemember(message, reply.text);
-    if (reply.act === 'bouquet') showBouquet();
+    if (sr) {
+      if (sr.m) S.m = clamp(S.m + sr.m);
+      if (sr.h) S.h = clamp(S.h + sr.h);
+      say(sr.text, 4000, true);
+      if (sr.act === 'bouquet') showBouquet();
+      after();
+      return;
+    }
+    // Eski kurallar yedek olarak çalışır (Emre, nerde, düşün, anlamsız metin vb.)
+    const rule = CHAT_RULES.find(r => r.k.test(text));
+    if (rule.m) S.m = clamp(S.m + rule.m);
+    if (rule.h) S.h = clamp(S.h + rule.h);
+    say(pick(rule.r), 3500, true);
+    if (rule.act === 'bouquet') showBouquet();
     after();
-  }, 350 + Math.min(message.length * 4, 450));
+  }, 600);
 }
 $('txt').addEventListener('keydown', e => { if (e.key === 'Enter') sendText(); });
 
