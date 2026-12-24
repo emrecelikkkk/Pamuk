@@ -1,176 +1,1150 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffe3ee">
-<meta name="description" content="Pamuk ile ilgilen, oyunlar oyna ve birlikte güzel anılar biriktirin.">
+<title>Pamuk 🫧 - Ayşe Hümeyra için</title>
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
-<title>Pamuk V2 🐰</title>
+<meta name="theme-color" content="#ffb3d1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pamuk">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" href="./icon-192.png" type="image/png">
 <style>
-:root{--ink:#49394f;--muted:#88778e;--pink:#ff8db8;--pink2:#ffe3ee;--lav:#e9e1ff;--mint:#dff6eb;--cream:#fffaf7;--card:rgba(255,255,255,.86);--shadow:0 12px 34px rgba(103,69,103,.12)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(circle at 10% 0%,#fff5fa 0,transparent 32%),linear-gradient(145deg,#ffe3ee,#e8e7ff 55%,#e1f8ef);padding:16px 14px 36px}
-button,input{font:inherit}button{border:0;cursor:pointer;color:var(--ink);font-weight:750;transition:transform .15s,filter .15s}button:active{transform:translateY(2px) scale(.98)}button:focus-visible,input:focus-visible{outline:3px solid #9a7be8;outline-offset:3px}
-.app{width:min(100%,760px);margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 2px 14px}.brand{display:flex;align-items:center;gap:10px}.brand-mark{width:44px;height:44px;border-radius:16px;background:#fff;display:grid;place-items:center;font-size:26px;box-shadow:var(--shadow)}h1{font-size:23px;margin:0;letter-spacing:-.5px}.sub{font-size:12px;color:var(--muted);margin-top:2px}.top-right{text-align:right;font-size:12px;color:var(--muted)}#clock{font-size:21px;font-weight:850;color:var(--ink)}
-.weather{display:flex;align-items:center;gap:7px;background:#ffffffa8;border:1px solid #fff;border-radius:15px;padding:7px 10px;margin:0 0 12px;font-size:12px;color:var(--muted)}.weather strong{font-size:15px;color:var(--ink)}.weather button{background:transparent;padding:2px 4px;margin-left:auto}
-.hero{position:relative;overflow:hidden;border:1px solid #fff;background:linear-gradient(145deg,#fff9fc,#f6f2ff 65%,#effcf5);border-radius:28px;box-shadow:var(--shadow);padding:18px 16px 15px;text-align:center}
-.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:#fff8;pointer-events:none}.hero:before{width:130px;height:130px;left:-50px;top:10px}.hero:after{width:170px;height:170px;right:-80px;bottom:-90px}
-.level-pill{position:absolute;left:14px;top:13px;background:#fff;border-radius:99px;padding:7px 10px;font-size:11px;font-weight:800;box-shadow:0 4px 12px #846b8b18;z-index:2}.coin-pill{position:absolute;right:14px;top:13px;background:#fff;border-radius:99px;padding:7px 10px;font-size:11px;font-weight:800;z-index:2}
-.bubble{position:relative;z-index:2;display:table;margin:24px auto 0;background:#fff;border-radius:15px;padding:9px 14px;max-width:min(100%,330px);font-size:13px;box-shadow:0 6px 18px #8e71951c;min-height:35px}
-.pet-stage{height:235px;display:grid;place-items:center;position:relative;z-index:1;touch-action:pan-y}.bunny{width:210px;height:210px;filter:drop-shadow(0 14px 8px #b77e9c26);animation:bob 2.6s ease-in-out infinite;transform-origin:50% 90%;cursor:pointer}.bunny.sleep{animation:sleep 3s ease-in-out infinite}.bunny.shake{animation:shake .45s}.bunny .blink{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
-@keyframes bob{50%{transform:translateY(-8px) rotate(1deg)}}@keyframes sleep{50%{transform:translateY(5px) scale(.98)}}@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}@keyframes shake{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}.status{font-size:13px;font-weight:800;position:relative;z-index:2}.hint{font-size:11px;color:var(--muted);margin-top:5px;position:relative;z-index:2}
-.actions{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}.action{background:#fff;border-radius:17px;padding:11px 4px;box-shadow:0 5px 0 #d9c9df;font-size:12px;display:flex;flex-direction:column;gap:5px;align-items:center;min-height:70px}.action .emoji{font-size:22px}.action:hover{filter:brightness(1.02)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:11px}.card{background:var(--card);border:1px solid #fff;border-radius:21px;padding:14px;box-shadow:var(--shadow);min-width:0}.card h2{font-size:14px;margin:0 0 12px;display:flex;align-items:center;gap:7px}.stat{margin:10px 0}.stat-head{display:flex;justify-content:space-between;font-size:12px;font-weight:750;margin-bottom:6px}.track{height:10px;border-radius:99px;background:#f0eaf2;overflow:hidden}.fill{height:100%;border-radius:99px;transition:width .35s}.xp-track{height:8px;background:#eee8f3;border-radius:99px;overflow:hidden;margin-top:8px}.xp-fill{height:100%;background:linear-gradient(90deg,#a98be9,#ff9fc3);border-radius:99px}
-.quest{display:flex;align-items:center;gap:8px;font-size:12px;padding:7px 0;border-bottom:1px solid #f1eaf1}.quest:last-child{border:0}.quest .qtext{flex:1}.quest small{color:var(--muted)}.quest button{background:var(--mint);border-radius:10px;padding:7px 9px;font-size:11px}.quest button:disabled{opacity:.5}
-.chat-card{margin-top:11px}.chat-log{height:190px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:3px 2px 8px}.msg{max-width:88%;padding:9px 12px;border-radius:15px;font-size:13px;line-height:1.45;overflow-wrap:anywhere}.msg.pet{background:#fff0f6;align-self:flex-start;border-bottom-left-radius:4px}.msg.me{background:#e9e3ff;align-self:flex-end;border-bottom-right-radius:4px}.empty{margin:auto;text-align:center;color:var(--muted);font-size:12px}.chat-input{display:flex;gap:7px;margin-top:10px}.chat-input input{min-width:0;flex:1;border:1px solid #eee4ef;background:#fff;border-radius:14px;padding:11px 12px;color:var(--ink)}.primary{background:linear-gradient(135deg,#ff9fc4,#c8b7ff);border-radius:14px;padding:10px 15px;box-shadow:0 4px 0 #d6c2df}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.tool{background:#ffffffbd;border:1px solid #fff;border-radius:13px;padding:9px 11px;font-size:11px}
-.footer{text-align:center;color:var(--muted);font-size:10px;margin:17px 0 0}
-.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,130px);background:#49394f;color:#fff;padding:11px 16px;border-radius:14px;font-size:13px;z-index:20;box-shadow:var(--shadow);transition:transform .3s;max-width:90%;text-align:center}.toast.show{transform:translate(-50%,0)}
-.modal{display:none;position:fixed;inset:0;background:#30243d77;z-index:30;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.sheet{width:min(100%,360px);background:#fff9fc;border-radius:24px;padding:20px;text-align:center;box-shadow:var(--shadow)}.sheet h2{font-size:18px;margin:0 0 8px}.sheet p{font-size:13px;line-height:1.5;color:var(--muted)}.bouquet{font-size:72px;margin:10px}.sheet button{margin-top:8px}
-@media(min-width:620px){body{padding-top:22px}.hero{padding:20px 26px}.pet-stage{height:255px}.bunny{width:230px;height:230px}.grid{gap:14px}.actions{gap:11px}.action{font-size:13px}}
-@media(max-width:380px){body{padding:10px 9px 28px}.actions{gap:5px}.action{font-size:10px;min-height:65px;padding:9px 2px}.action .emoji{font-size:20px}.grid{gap:8px}.card{padding:11px}.pet-stage{height:215px}.bunny{width:195px;height:195px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;background:linear-gradient(160deg,#ffd6e8,#c9e4ff 60%,#e4d4ff);color:#3a2e4f;display:flex;flex-direction:column;align-items:center;padding:12px 12px 28px;overflow-x:hidden}
+#top{width:100%;max-width:420px;display:flex;justify-content:space-between;align-items:flex-start;padding:6px}
+#clock{font-size:28px;font-weight:700}
+#date{font-size:12px;opacity:.7;text-transform:capitalize}
+#weather{text-align:right;font-size:13px;line-height:1.35}
+#wTemp{font-size:20px;font-weight:700}
+#advice{font-size:12px;background:rgba(255,255,255,.65);border-radius:10px;padding:4px 8px;margin-top:4px;display:inline-block;max-width:200px;text-align:left}
+#petWrap{position:relative;width:260px;height:260px;margin-top:8px}
+#bubble{position:absolute;top:-4px;left:50%;transform:translateX(-50%);background:#fff;padding:8px 14px;border-radius:16px;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,.1);text-align:center;opacity:0;transition:opacity .3s;white-space:normal;width:max-content;max-width:280px;z-index:2;line-height:1.35}
+#bubble.show{opacity:1}
+#petBox{position:absolute;left:20px;top:30px;width:220px;height:220px;animation:bob 2.4s ease-in-out infinite}
+#pet{width:220px;height:220px;cursor:pointer;touch-action:none}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px) rotate(-4deg)}75%{transform:translateX(10px) rotate(4deg)}}
+.shake{animation:shake .5s}
+.heart{position:absolute;font-size:22px;pointer-events:none;animation:float 1.2s ease-out forwards}
+@keyframes float{to{transform:translateY(-70px) scale(1.2);opacity:0}}
+#fx{position:absolute;inset:0;pointer-events:none}
+#status{margin-top:4px;font-weight:600;font-size:14px;min-height:20px}
+button{font:inherit;border:0;border-radius:16px;padding:12px 14px;background:#fff;color:#3a2e4f;box-shadow:0 4px 0 rgba(0,0,0,.08);cursor:pointer;font-weight:600}
+button:active{transform:translateY(3px);box-shadow:none}
+button:disabled{opacity:.6;cursor:default}
+#actions{display:flex;gap:8px;margin-top:10px;width:100%;max-width:420px}
+#actions button{flex:1;font-size:13px;padding:12px 4px}
+.card{width:100%;max-width:420px;background:rgba(255,255,255,.7);border-radius:20px;padding:14px;margin-top:12px}
+.bar{display:flex;align-items:center;gap:8px;font-size:13px;margin:6px 0}
+.bar span{width:110px}
+.track{flex:1;height:12px;background:#fff;border-radius:8px;overflow:hidden}
+.fill{height:100%;width:0;transition:width .5s}
+#log{height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-right:4px}
+.msg{max-width:82%;padding:8px 12px;border-radius:14px;font-size:14px;line-height:1.4}
+.msg.pet{background:#fff;align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:#c9b6ff;align-self:flex-end;border-bottom-right-radius:4px}
+.empty{font-size:13px;opacity:.6;text-align:center;margin:auto}
+#opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#opts button{flex:1 1 auto;font-size:14px;padding:10px}
+#chatTitle{font-weight:700;margin-bottom:8px}
+#chatTools{display:flex;gap:7px;margin:0 0 9px}
+#chatTools button{font-size:12px;padding:8px 10px;background:rgba(255,255,255,.85);box-shadow:none;border:1px solid rgba(155,134,201,.25)}
+#chatHint{font-size:11px;opacity:.62;margin:0 0 8px}
+#typing{font-size:12px;opacity:.65;min-height:17px;margin-top:4px}
+#inp{display:flex;gap:8px;margin-top:10px}
+#inp input{flex:1;min-width:0;font:inherit;border:0;border-radius:14px;padding:10px 12px;background:#fff;color:#3a2e4f;outline:none;user-select:text}
+#inp button{padding:10px 14px}
+.ghost{margin-top:14px;background:transparent;box-shadow:none;border:2px dashed #9b86c9}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(140px);background:#3a2e4f;color:#fff;padding:12px 18px;border-radius:14px;transition:transform .4s;max-width:90%;text-align:center;font-size:14px;z-index:30}
+#toast.show{transform:translateX(-50%) translateY(0)}
+#modal{position:fixed;inset:0;background:rgba(58,46,79,.45);display:none;align-items:center;justify-content:center;z-index:20;padding:20px}
+#modal.open{display:flex}
+.sheet{background:#fff8fb;border-radius:24px;padding:18px;max-width:340px;width:100%;text-align:center;animation:pop .4s}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1)}}
+#bq svg{width:240px;height:260px}
+#bqTxt{font-weight:700;font-size:16px;margin:6px 0 10px}
+#bqNote{font-size:14px;line-height:1.45;margin-bottom:12px;background:#fff;border-radius:14px;padding:10px}
+.row{display:flex;gap:8px}
+.row button{flex:1}
+#snow{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:5}
 </style>
 </head>
 <body>
-<main class="app">
-<header class="top">
- <div class="brand"><div class="brand-mark">🐰</div><div><h1>Pamuk <span style="color:#f08bb5">V2</span></h1><div class="sub">Minik dostun, kocaman mutluluğun 🫧</div></div></div>
- <div class="top-right"><div id="clock">--:--</div><div id="date"></div></div>
-</header>
-<div class="weather"><span id="wIcon">🌤️</span><strong id="wTemp">--°</strong><span id="wDesc">Hava durumu için konum izni ver</span><button id="locBtn" aria-label="Konumu yenile">📍</button></div>
-<section class="hero">
- <div class="level-pill">⭐ Seviye <span id="level">1</span></div><div class="coin-pill">🪙 <span id="coins">20</span></div>
- <div class="bubble" id="bubble" aria-live="polite">Merhaba! Ben Pamuk. Birlikte oynayalım mı? 💗</div>
- <div class="pet-stage">
- <svg id="bunny" class="bunny" viewBox="0 0 220 230" role="img" aria-label="Pamuk adlı sevimli tavşan" tabindex="0">
-  <ellipse cx="77" cy="48" rx="25" ry="57" fill="#fff" stroke="#eadce8" stroke-width="3" transform="rotate(-13 77 48)"/><ellipse cx="143" cy="48" rx="25" ry="57" fill="#fff" stroke="#eadce8" stroke-width="3" transform="rotate(13 143 48)"/>
-  <ellipse cx="77" cy="50" rx="12" ry="39" fill="#ffc5dc" transform="rotate(-13 77 50)"/><ellipse cx="143" cy="50" rx="12" ry="39" fill="#ffc5dc" transform="rotate(13 143 50)"/>
-  <ellipse cx="110" cy="145" rx="76" ry="72" fill="#fff" stroke="#eadce8" stroke-width="3"/>
-  <ellipse cx="67" cy="154" rx="14" ry="9" fill="#ffb4cd" opacity=".55"/><ellipse cx="153" cy="154" rx="14" ry="9" fill="#ffb4cd" opacity=".55"/>
-  <ellipse class="blink" cx="83" cy="125" rx="7" ry="10" fill="#49394f"/><ellipse class="blink" cx="137" cy="125" rx="7" ry="10" fill="#49394f"/>
-  <path d="M104 139 Q110 132 116 139 Q110 148 104 139" fill="#f28eae"/><path d="M110 147 Q101 157 94 150 M110 147 Q119 157 126 150" fill="none" stroke="#795b70" stroke-width="2.5" stroke-linecap="round"/>
-  <ellipse cx="110" cy="190" rx="29" ry="16" fill="#fff" stroke="#eadce8" stroke-width="2"/><ellipse cx="110" cy="213" rx="17" ry="8" fill="#fff" stroke="#eadce8" stroke-width="2"/>
-  <path d="M47 183 Q23 185 31 203 Q43 213 55 196" fill="#fff" stroke="#eadce8" stroke-width="2"/>
-  <g id="sleepMarks" opacity="0"><text x="165" y="75" font-size="20" fill="#9b83cf">Z</text><text x="180" y="54" font-size="14" fill="#9b83cf">z</text></g>
-  <g id="hearts" opacity="0"><text x="25" y="110" font-size="22">💗</text><text x="170" y="105" font-size="19">✨</text></g>
- </svg>
- </div>
- <div class="status" id="status">Pamuk çok mutlu! ✨</div><div class="hint">Pamuk'a dokunarak onu sevebilirsin 💕</div>
-</section>
-<section class="actions" aria-label="Pamuk ile etkileşim">
- <button class="action" data-act="pet"><span class="emoji">🤗</span>Sev</button>
- <button class="action" data-act="feed"><span class="emoji">🥕</span>Besle</button>
- <button class="action" data-act="water"><span class="emoji">💧</span>Su ver</button>
- <button class="action" data-act="play"><span class="emoji">🎾</span>Oyna</button>
- <button class="action" data-act="gift"><span class="emoji">🎁</span>Hediye</button>
-</section>
-<div class="grid">
- <section class="card"><h2>💖 Pamuk'un ihtiyaçları</h2>
-  <div class="stat"><div class="stat-head"><span>🍎 Açlık</span><span id="hVal">30%</span></div><div class="track"><div class="fill" id="hBar" style="width:30%;background:#ffad68"></div></div></div>
-  <div class="stat"><div class="stat-head"><span>💗 Mutluluk</span><span id="mVal">80%</span></div><div class="track"><div class="fill" id="mBar" style="width:80%;background:#ff82b2"></div></div></div>
-  <div class="stat"><div class="stat-head"><span>⚡ Enerji</span><span id="eVal">85%</span></div><div class="track"><div class="fill" id="eBar" style="width:85%;background:#a88be8"></div></div></div>
-  <div class="stat"><div class="stat-head"><span>🫧 Temizlik</span><span id="cVal">90%</span></div><div class="track"><div class="fill" id="cBar" style="width:90%;background:#71cda7"></div></div></div>
- </section>
- <section class="card"><h2>🌟 Gelişim</h2>
-  <div style="font-size:12px;color:var(--muted)">Toplam deneyim</div><div style="font-size:25px;font-weight:900;margin-top:2px"><span id="xp">0</span> XP</div>
-  <div class="xp-track"><div class="xp-fill" id="xpBar" style="width:0%"></div></div>
-  <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:6px"><span id="xpNow">0 XP</span><span id="xpNext">100 XP</span></div>
-  <div style="margin-top:13px;padding:10px;background:#fff7fb;border-radius:13px;font-size:11px;line-height:1.5">Pamuk'la ilgilendikçe deneyim kazanır, seviye atlarsın. Her gün uğramayı unutma! 🐾</div>
- </section>
+<canvas id="snow"></canvas>
+
+<div id="top">
+  <div>
+    <div id="clock">--:--</div>
+    <div id="date"></div>
+  </div>
+  <div id="weather">
+    <div><span id="wIcon">⛅</span> <span id="wTemp">--°C</span></div>
+    <div id="wDesc">Konum alınıyor…</div>
+    <div id="advice"></div>
+  </div>
 </div>
-<section class="card" style="margin-top:11px"><h2>🎯 Günlük mini görevler <span style="margin-left:auto;font-size:10px;color:var(--muted)" id="questDate"></span></h2><div id="quests"></div></section>
-<section class="card chat-card"><h2>💬 Pamuk ile sohbet</h2><div class="chat-log" id="log" aria-live="polite"><div class="empty">Pamuk seninle konuşmak için sabırsızlanıyor… 🐰</div></div>
- <div class="chat-input"><input id="txt" maxlength="240" placeholder="Pamuk'a bir şey yaz…" autocomplete="off"><button class="primary" id="sendBtn">Gönder</button></div>
- <div class="tools"><button class="tool" id="topicBtn">💭 Bana soru sor</button><button class="tool" id="bouquetBtn">💐 Buket gönder</button></div>
-</section>
-<div class="tools">
- <button class="tool" id="notifBtn">🔔 Su hatırlatıcısı</button><button class="tool" id="soundBtn">🔊 Sesler açık</button><button class="tool" id="installBtn" hidden>📲 Ana ekrana ekle</button><button class="tool" id="resetBtn">↻ Oyunu sıfırla</button>
+
+<div id="petWrap">
+  <div id="bubble"></div>
+  <div id="petBox">
+    <svg id="pet" viewBox="0 0 200 200">
+      <path id="petBody" d="M100 28 C160 28 176 84 173 120 C170 166 136 180 100 180 C64 180 30 166 27 120 C24 84 40 28 100 28Z" style="fill:#ffb3d1"/>
+      <ellipse cx="60" cy="118" rx="11" ry="7" fill="#ff7aa8" opacity=".55"/>
+      <ellipse cx="140" cy="118" rx="11" ry="7" fill="#ff7aa8" opacity=".55"/>
+      <g id="g_kazak" style="display:none">
+        <path d="M28 128 Q100 150 172 128 C175 150 170 168 150 178 Q100 188 50 178 C30 168 25 150 28 128Z" fill="#f4c28a"/>
+        <path d="M34 142 Q100 162 166 142 M36 152 Q100 172 164 152" stroke="#d98f4f" stroke-width="3" fill="none"/>
+      </g>
+      <g id="g_yagmur" style="display:none">
+        <path d="M24 108 Q100 134 176 108 C180 150 172 180 152 186 Q100 194 48 186 C28 180 20 150 24 108Z" fill="#ffd54f" stroke="#e0b030" stroke-width="2"/>
+        <path d="M46 80 Q100 -4 154 80 Q140 92 124 86 Q100 56 76 86 Q60 92 46 80Z" fill="#ffd54f" stroke="#e0b030" stroke-width="2"/>
+      </g>
+      <g id="g_atki" style="display:none">
+        <path d="M50 126 Q100 142 150 126 L152 142 Q100 158 48 142Z" fill="#ff7aa8"/>
+        <rect x="122" y="140" width="12" height="28" rx="4" fill="#ff7aa8"/>
+      </g>
+      <g id="g_bere" style="display:none">
+        <path d="M46 64 Q100 6 154 64 L150 76 Q100 62 50 76Z" fill="#9b86c9"/>
+        <circle cx="100" cy="10" r="9" fill="#fff"/>
+      </g>
+      <g id="g_sapka" style="display:none">
+        <ellipse cx="100" cy="62" rx="84" ry="12" fill="#ffe082"/>
+        <path d="M62 62 Q100 14 138 62Z" fill="#ffe082"/>
+        <path d="M62 52 Q100 42 138 52" stroke="#ff7aa8" stroke-width="5" fill="none"/>
+      </g>
+      <ellipse class="eye" cx="76" cy="96" rx="9" ry="13" fill="#3a2e4f"/>
+      <ellipse class="eye" cx="124" cy="96" rx="9" ry="13" fill="#3a2e4f"/>
+      <circle cx="79" cy="91" r="3" fill="#fff"/>
+      <circle cx="127" cy="91" r="3" fill="#fff"/>
+      <g id="g_gozluk" style="display:none">
+        <rect x="60" y="84" width="32" height="22" rx="8" fill="#3a2e4f"/>
+        <rect x="108" y="84" width="32" height="22" rx="8" fill="#3a2e4f"/>
+        <path d="M92 92 Q100 88 108 92" stroke="#3a2e4f" stroke-width="3" fill="none"/>
+      </g>
+      <g id="brows" style="opacity:0;stroke:#3a2e4f;stroke-width:5;stroke-linecap:round">
+        <path d="M60 72 L86 80"/>
+        <path d="M140 72 L114 80"/>
+      </g>
+      <g id="sadBrows" style="opacity:0;stroke:#3a2e4f;stroke-width:4;stroke-linecap:round">
+        <path d="M62 80 L86 73"/>
+        <path d="M138 80 L114 73"/>
+      </g>
+      <g id="tears" style="opacity:0">
+        <path d="M70 110 Q66 120 70 124 Q74 120 70 110Z" fill="#8ecbff"/>
+        <path d="M130 110 Q126 120 130 124 Q134 120 130 110Z" fill="#8ecbff"/>
+      </g>
+      <path id="mouth" d="M84 124 Q100 142 116 124" fill="none" stroke="#3a2e4f" stroke-width="4.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div id="fx"></div>
 </div>
-<div class="footer">Pamuk V2 · Küçük mutluluklar biriktiriyoruz 🌷</div>
-</main>
-<div class="toast" id="toast" role="status"></div>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="sheet"><h2 id="modalTitle">Sana minicik bir sürpriz! 💐</h2><div class="bouquet" id="bouquet">💐🌷🌸</div><p id="modalText">Pamuk'tan sevgi dolu bir buket.</p><button class="primary" id="closeModal">Çok güzel! 💗</button></div></div>
+
+<div id="status"></div>
+
+<div id="actions">
+  <button onclick="pet()">🤗 Sev</button>
+  <button onclick="slap()">👋 Tokat</button>
+  <button onclick="feed()">🍎 Besle</button>
+  <button onclick="water()">💧 Su ver</button>
+  <button onclick="showBouquet()">💐 Buket</button>
+</div>
+
+<div class="card" id="bars">
+  <div class="bar"><span>🍎 Açlık</span><div class="track"><div id="hBar" class="fill" style="background:#ff9f5a"></div></div></div>
+  <div class="bar"><span>💗 Mutluluk</span><div class="track"><div id="mBar" class="fill" style="background:#ff6fa5"></div></div></div>
+</div>
+
+<div class="card">
+  <div id="chatTitle">💬 Pamuk ile sohbet</div>
+  <div id="chatTools">
+    <button type="button" onclick="newChatTopic()">💭 Yeni konu</button>
+    <button type="button" onclick="clearChat()">🧹 Sohbeti temizle</button>
+  </div>
+  <div id="chatHint">İstediğini yazabilirsin; Pamuk konuşmanın önceki mesajlarını da dikkate almaya çalışır.</div>
+  <div id="log" aria-live="polite"></div>
+  <div id="typing"></div>
+  <div id="opts"></div>
+  <div id="inp"><input id="txt" maxlength="500" autocomplete="off" placeholder="Pamuk'a bir şey yaz…"><button onclick="sendText()">Gönder</button></div>
+</div>
+
+<button id="notifBtn" class="ghost">🔔 Su hatırlatıcısını aç</button>
+<button id="muteBtn" class="ghost" onclick="toggleMute()">🔊 Sesler açık</button>
+<button id="installBtn" class="ghost" style="display:none">📲 Uygulama olarak yükle</button>
+<button id="locBtn" class="ghost" onclick="locate()">📍 Konumu yenile</button>
+
+<div id="modal" onclick="if(event.target.id==='modal')closeModal()">
+  <div class="sheet">
+    <div id="bq"></div>
+    <div id="bqTxt"></div>
+    <div id="bqNote"></div>
+    <div class="row">
+      <button onclick="showBouquet()">Başka buket 💐</button>
+      <button onclick="closeModal()">Kapat 🌷</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
 <script>
-(() => {
-'use strict';
-const $ = id => document.getElementById(id), clamp = n => Math.max(0,Math.min(100,n)), pick = a => a[Math.floor(Math.random()*a.length)];
-const FRIEND = 'Ayşe Hümeyra', STORE = 'pamuk-v2-save';
-const defaults = {h:32,m:82,e:86,c:92,xp:0,coins:20,level:1,log:[],last:Date.now(),day:'',quests:{},questDone:{},lastWater:0,streak:0,lastVisit:'',bq:0};
-let S = {...defaults};
-try {
- const old = JSON.parse(localStorage.getItem(STORE)||'null');
- if(old && typeof old==='object') S={...S,...old};
- else {
-  const legacy=JSON.parse(localStorage.getItem('pamuk')||'null');
-  if(legacy){S.h=Number.isFinite(legacy.h)?legacy.h:32;S.m=Number.isFinite(legacy.m)?legacy.m:82;S.log=Array.isArray(legacy.log)?legacy.log:[];S.bq=legacy.bq||0;S.coins=25;}
- }
-} catch(e){}
-const today=()=>new Date().toLocaleDateString('en-CA');
-function save(){S.last=Date.now();try{localStorage.setItem(STORE,JSON.stringify(S));}catch(e){toast('Kayıt alanı dolu olabilir.');}}
-function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),2600);}
-function say(t){$('bubble').textContent=t;}
-function log(w,t){S.log.push({w,t,at:Date.now()});if(S.log.length>45)S.log.shift();renderLog();save();}
-function renderLog(){const box=$('log');box.replaceChildren();if(!S.log.length){const d=document.createElement('div');d.className='empty';d.textContent='Pamuk seninle konuşmak için sabırsızlanıyor… 🐰';box.append(d);return;}for(const m of S.log){const d=document.createElement('div');d.className='msg '+(m.w==='p'?'pet':'me');d.textContent=m.t;box.append(d);}box.scrollTop=box.scrollHeight;}
-function gainXP(n){S.xp+=n;S.coins+=Math.max(1,Math.floor(n/5));while(S.xp>=S.level*100){S.xp-=S.level*100;S.level++;S.coins+=15;say(`Yaşasın! ${S.level}. seviyeye ulaştım! 🎉`);toast('Seviye atladın! +15 🪙');}}
-function updateQuest(id,n=1){const q=S.quests[id]||0;S.quests[id]=Math.min(questDefs.find(x=>x.id===id).goal,q+n);renderQuests();}
-const questDefs=[
- {id:'care',title:"Pamuk'u sev",desc:'Bir kez sevgi göster',goal:1,reward:12},
- {id:'food',title:'Minik dostunu besle',desc:'Bir öğün ver',goal:1,reward:10},
- {id:'play',title:'Birlikte oyun oyna',desc:'Enerjini paylaş',goal:1,reward:15}
+const $ = id => document.getElementById(id);
+const clamp = v => Math.max(0, Math.min(100, v));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const F = 'Ayşe Hümeyra'; // arkadaşının adı
+const RATE = { hunger: 0.25, happy: 0.08 }; // dakika başına değişim
+const WATER = ['09:00', '11:00', '13:00', '15:00', '17:00', '19:00', '21:00'];
+const SAD_MS = 90 * 1000; // tokattan sonra üzgün kalma süresi
+const DEFAULT_LAT = 41.01, DEFAULT_LON = 28.98; // konum izni yoksa kullanılır (Ayşe Hümeyra'nın şehrine göre değiştir)
+
+// Farklı buket tarzları
+const BOUQUETS = [
+  { name: 'Pembe rüya', flowers: ['#ffd1e0', '#fff0f5', '#ffc2d9', '#ffe0ec', '#fff0f5'], wrap: '#d9f5e4', ribbon: '#ff6fa5',
+    note: `Sevgili ${F}, bu pembe buketi sana Pamuk'tan getirdim. Her sabah yüzünde bir gülümseme olsun 🌷` },
+  { name: 'Gece ve gün', flowers: ['#f3e8ff', '#e9d5ff', '#fde68a', '#fff7d6', '#e9d5ff'], wrap: '#e0e7ff', ribbon: '#9b86c9',
+    note: `${F}, gece gökyüzü kadar güzel bir günün olsun. Bu buket senin için ✨` },
+  { name: 'Güneş', flowers: ['#ffe9a8', '#fff4c2', '#ffd27a', '#ffe9a8', '#fff4c2'], wrap: '#fde9c8', ribbon: '#ff9b54',
+    note: `${F}, sana güneş gibi bir buket yolladım. Bugün bol bol gülümse ☀️` },
+  { name: 'Gökkuşağı', flowers: ['#ffd1e0', '#fde68a', '#c4f1d8', '#cfe2ff', '#e9d5ff'], wrap: '#e6f7ff', ribbon: '#ff6fa5',
+    note: `${F}, renkli bir gün dilerim! Seni çok seviyorum 🌈` }
 ];
-function dailyReset(){const d=today();if(S.day!==d){S.day=d;S.quests={};S.questDone={};const y=new Date();const prev=new Date(y);prev.setDate(y.getDate()-1);const prevKey=prev.toLocaleDateString('en-CA');S.streak=S.lastVisit===prevKey?S.streak+1:1;S.lastVisit=d;save();}}
-function renderQuests(){$('questDate').textContent='Bugünün görevleri';const box=$('quests');box.replaceChildren();for(const q of questDefs){const done=(S.quests[q.id]||0)>=q.goal;const row=document.createElement('div');row.className='quest';const title=document.createElement('span');title.textContent=done?'✅':'▫️';const text=document.createElement('span');text.className='qtext';text.textContent=q.title;const small=document.createElement('small');small.textContent=done?`Tamamlandı · +${q.reward} 🪙`:`${S.quests[q.id]||0}/${q.goal} · +${q.reward} 🪙`;const btn=document.createElement('button');btn.textContent=done?'Alındı':'Ödülü al';btn.disabled=!done||S.questDone[q.id];btn.onclick=()=>{if(!done||S.questDone[q.id])return;S.questDone[q.id]=true;S.coins+=q.reward;gainXP(5);toast(`Görev ödülü: +${q.reward} 🪙`);render();save();};row.append(title,text,small,btn);box.append(row);}}
-function completeAction(id){const q=questDefs.find(x=>x.id===id);if(!q)return;updateQuest(id);}
-function render(){for(const [k,id] of [['h','h'],['m','m'],['e','e'],['c','c']]){$(id+'Bar').style.width=S[k]+'%';$(id+'Val').textContent=Math.round(S[k])+'%';}
- $('level').textContent=S.level;$('coins').textContent=S.coins;$('xp').textContent=S.xp;$('xpNow').textContent=S.xp+' XP';$('xpNext').textContent=(S.level*100)+' XP';$('xpBar').style.width=(S.xp/(S.level*100)*100)+'%';
- const status=S.h>75?'Acıktım, minik bir havuç isterim 🥕':S.e<22?'Biraz uyusam iyi olacak 😴':S.c<25?'Bir banyo zamanı geldi 🫧':S.m<30?'Biraz sevgiye ihtiyacım var 🥺':'Çok mutluyum! Sen harikasın ✨';$('status').textContent=status;
- $('sleepMarks').setAttribute('opacity',S.e<20?'1':'0');$('bunny').classList.toggle('sleep',S.e<20);
- renderQuests();save();}
-function action(type){const now=Date.now();if(type==='pet'){S.m=clamp(S.m+10);S.e=clamp(S.e-1);say(pick(['Mır mır… çok güzel! 💗','Biraz daha sarılalım mı? 🥰','Sen gelince içim ısınıyor! ✨']));$('hearts').setAttribute('opacity','1');setTimeout(()=>$('hearts').setAttribute('opacity','0'),1100);completeAction('care');gainXP(8);}
- if(type==='feed'){if(S.h<12){say('Henüz acıkmadım, teşekkür ederim 😋');return;}S.h=clamp(S.h-34);S.m=clamp(S.m+4);say(pick(['Kıtır kıtır! Çok lezzetli 🥕','Mmm, en sevdiğim!','Teşekkürler, karnım doydu 💕']));completeAction('food');gainXP(7);}
- if(type==='water'){if(now-S.lastWater<8*60*1000){say('Biraz önce su içtim, teşekkürler 💧');return;}S.lastWater=now;S.c=clamp(S.c+3);S.m=clamp(S.m+3);say('Glu glu… ferahladım! 💦');gainXP(4);}
- if(type==='play'){if(S.e<18){say('Biraz yorgunum. Önce dinleneyim mi? 😴');return;}S.e=clamp(S.e-17);S.m=clamp(S.m+14);S.h=clamp(S.h+5);say(pick(['Yakalayamadın! 🎾','Bir daha oynayalım! 🐾','Çok eğlendim! ✨']));completeAction('play');gainXP(12);}
- if(type==='gift'){if(S.coins<10){say('Bir hediye için 10 yıldız gerekiyor 🥺');return;}S.coins-=10;S.m=clamp(S.m+18);say('Aaa! Bana hediye mi aldın? Çok mutlu oldum! 🎀');gainXP(5);}
- save();render();if(type!=='gift')toast('Pamuk çok sevindi!');}
-document.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>action(b.dataset.act)));
-$('bunny').addEventListener('click',()=>action('pet'));$('bunny').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();action('pet');}});
-function decay(){const mins=Math.min(Math.max(0,(Date.now()-S.last)/60000),60*24*3);S.h=clamp(S.h+mins*.18);S.m=clamp(S.m-mins*.055);S.e=clamp(S.e+(mins*.12));S.c=clamp(S.c-mins*.035);S.last=Date.now();save();render();}
-const chatRules=[
- [/^(selam|merhaba|hey|hi|hello)/i,['Merhaba! Seni bekliyordum 🐰','Hoş geldin! Bugün nasıl gidiyor? 🌷']],
- [/seviyorum|sevgi|canım/i,['Ben de seni çok seviyorum! 💗','Kalbim pıt pıt oldu, iyi ki geldin 🥰']],
- [/üzgün|kötü|ağlıyorum|moral/i,['Yanındayım. İstersen bana anlatabilirsin 🫂','Üzüldüğüne üzüldüm. Sana sıcacık bir sarılma yolluyorum 🤍']],
- [/yorgun|uykum|uyuyacağım/i,['Biraz dinlenmek iyi gelebilir. Ben de kıvrılıp uyuyayım 😴','Kendine iyi bak, minik bir mola ver 🌙']],
- [/buket|çiçek/i,['Sana hemen rengârenk bir buket hazırlayayım! 💐','Çiçekler gibi güzel bir günün olsun 🌸']],
- [/oyun|sıkıldım/i,['Saklambaç oynayalım mı? Ben sayıyorum! 🙈','Bir top buldum, yakalamaca oynayalım mı? 🎾']],
- [/hava|yağmur|soğuk|sıcak/i,['Dışarı çıkmadan önce hava durumuna bakmayı unutma ☀️','Hava nasıl olursa olsun, gülümsemeyi unutma 🌈']],
- [/teşekkür|sağ ol/i,['Ne demek! Senin için her zaman 💕','Rica ederim, patilerimle selam! 🐾']],
- [/nasılsın|naber/i,[()=>`İyiyim! Mutluluğum ${Math.round(S.m)} seviyesinde. Sen nasılsın? 😊`,'Seninle konuşunca daha da iyi oluyorum! ✨']],
- [/yemek|acıktım/i,['Bir şeyler atıştırmayı unutma. Ben havuç seçtim 🥕','Yemek saati mi? Afiyet olsun! 🍓']],
- [/emre/i,['Emre mi? Ona da patili selamlar! 👋','Emre hakkında yeni bir şey anlatacak mısın? 🐰']]
+
+// Sohbet konuları: her seçenek Pamuk'un cevabını ve etkisini taşır
+const TOPICS = [
+  { q: `${hello()} ${F}! Bugün nasılsın? 😊`, opts: [
+    { l: '😊 İyiyim', r: 'Harika! Ben de seninle çok mutluyum 💖', m: 8 },
+    { l: '😢 Kötüyüm', r: 'Üzülme... sana minik bir sarılma yolluyorum 🤗', m: 6 },
+    { l: '😴 Yorgunum', r: 'Biraz dinlen, ben yanında uyuyayım 😴', h: -10 } ] },
+  { q: 'Bugün ne yedin? 🍽️', opts: [
+    { l: 'Ev yemeği', r: 'Ev yemeği en güzeli! 🥘', m: 4 },
+    { l: 'Dışarıda', r: 'Afiyet olsun! Bana da bir şeyler getirsene 😋', h: 10 },
+    { l: 'Atıştırdım', r: 'Atıştırmalık da keyifli ama bir de sağlıklı bir şey ye 🍎', h: 5 } ] },
+  { q: 'Son zamanlarda en çok hangi şarkıyı dinliyorsun? 🎵', opts: [
+    { l: 'Pop', r: 'Hadi bir dans edelim! 💃', m: 6 },
+    { l: 'Akustik', r: 'Sakin müzikler ruhu dinlendirir 🎸', m: 4 },
+    { l: 'Hiç dinlemedim', r: 'O zaman birlikte bir şarkı seçelim 🎶', m: 3 } ] },
+  { q: 'Seni en çok neyin mutlu ettiğini bilmek isterim 🌈', opts: [
+    { l: 'Dostlarım', r: 'Dostlar en değerli hazine ✨', m: 8 },
+    { l: 'Doğa', r: 'Doğa gerçekten iyi geliyor 🌿', m: 6 },
+    { l: 'Küçük şeyler', r: 'Küçük şeyler en büyük mutluluk 🌼', m: 5 } ] },
+  { q: 'Bugün su içtin mi? 💧', opts: [
+    { l: 'Evet 💧', r: 'Süpersin! Bir de benim için iç 😄', m: 6 },
+    { l: 'Unuttum 😅', r: 'Hadi şimdi bir bardak su! Ben bekliyorum 💧', m: 0 } ] },
+  { q: 'Hayalin ne? Söyle bana ✨', opts: [
+    { l: 'Seyahat', r: 'Bir gün birlikte gidelim, söz! 🧳', m: 8 },
+    { l: 'Kendi işim', r: 'Harika bir hayal, hep destekleyeceğim 🚀', m: 6 },
+    { l: 'Sürpriz', r: 'Gizli kalsın, ama ben çok heyecanlandım 🤫', m: 5 } ] },
+  { q: `${F}, sana bir sürpriz yapabilir miyim? 🌷`, opts: [
+    { l: 'Tabii!', r: 'Hemen bir buket hazırlıyorum 💐', act: 'bouquet' },
+    { l: 'Sonra olsun', r: 'Tamam, bekliyorum 🤗', m: 2 } ] },
+  { q: `${F}, sana bir buket daha yapayım mı? 💐`, opts: [
+    { l: 'Evet!', r: 'Bu sefer farklı renklerde yapıyorum 🌸', act: 'bouquet' },
+    { l: 'Hayır', r: 'Tamam, sonra da olur 😊', m: 0 } ] }
 ];
-function send(){const input=$('txt'),t=input.value.trim();if(!t)return;input.value='';log('me',t);const rule=chatRules.find(x=>x[0].test(t));const answer=rule?pick(rule[1]):pick(['Hmm, bunu biraz daha anlatır mısın? 👀','Seni dinliyorum, devam et 💗','Bunu düşünmem gerek… sence nasıl? 🤔','Anladım! Peki sonra ne oldu? 🐾','Bugün seni gülümseten bir şey oldu mu? 🌷']);setTimeout(()=>{const reply=typeof answer==='function'?answer():answer;log('p',reply);say(reply);S.m=clamp(S.m+2);save();render();},350);}
-$('sendBtn').onclick=send;$('txt').addEventListener('keydown',e=>{if(e.key==='Enter')send();});
-const topics=['Bugün seni en çok ne mutlu etti? 🌼','Bir dilek hakkın olsa ne dilerdin? ✨','En sevdiğin mevsim hangisi? 🍂','Birlikte nereye gitsek güzel olurdu? 🗺️','Bugün kendin için ne yaptın? 💗','En sevdiğin tatlı ne? 🍰'];
-$('topicBtn').onclick=()=>{const t=pick(topics);say(t);log('p',t);};
-const bouquets=[['Pembe rüya','🌷🌸💗🌷🌸','Bugün yüzünde kocaman bir gülümseme olsun. Sevgiyle, Pamuk.'],['Güneş bahçesi','🌼🌻🌷🌼🌻','Günün güneş kadar sıcak, çiçekler kadar güzel geçsin.'],['Lavanta düşü','💜🪻🌸💜🪻','Biraz huzur, biraz mutluluk, bolca sevgi.']];
-function bouquet(){const b=bouquets[S.bq++%bouquets.length];$('bouquet').textContent=b[1];$('modalTitle').textContent=b[0]+' 💐';$('modalText').textContent=b[2];$('modal').classList.add('open');S.m=clamp(S.m+8);gainXP(4);save();render();}
-$('bouquetBtn').onclick=bouquet;$('closeModal').onclick=()=>$('modal').classList.remove('open');$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').classList.remove('open');});
-function clock(){const d=new Date();$('clock').textContent=d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});$('date').textContent=d.toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long'});}
-clock();setInterval(clock,15000);
-let muted=false,audio=null;function beep(freq=650){if(muted)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=freq;g.gain.value=.045;o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.09);}catch(e){}}
-$('soundBtn').onclick=()=>{muted=!muted;$('soundBtn').textContent=muted?'🔇 Sesler kapalı':'🔊 Sesler açık';if(!muted)beep();};
-$('notifBtn').onclick=async()=>{if(!('Notification'in window)){toast('Bu tarayıcı bildirimleri desteklemiyor.');return;}const p=await Notification.requestPermission();if(p==='granted'){toast('Hatırlatıcı izni açıldı. 💧');try{new Notification('Pamuk 🐰',{body:'Su içme zamanı! Bir bardak su içmeyi unutma.'});}catch(e){}}else toast('Bildirim izni verilmedi.');};
-let installPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').hidden=false;});$('installBtn').onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn').hidden=true;}else toast('Tarayıcı menüsünden “Ana ekrana ekle” seçeneğini kullan.');};
-$('resetBtn').onclick=()=>{if(!confirm('Pamuk ile tüm ilerlemen sıfırlansın mı?'))return;localStorage.removeItem(STORE);S={...defaults,log:[],quests:{},questDone:{}};say('Yeniden merhaba! Baştan başlayalım mı? 🐰');renderLog();render();toast('Oyun sıfırlandı.');};
-async function locate(){if(!navigator.geolocation){$('wDesc').textContent='Konum desteklenmiyor';return;}$('wDesc').textContent='Konum alınıyor…';navigator.geolocation.getCurrentPosition(async p=>{try{const url=`https://api.open-meteo.com/v1/forecast?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&current=temperature_2m,weather_code&timezone=auto`;const r=await fetch(url);if(!r.ok)throw Error('weather');const j=await r.json(),c=j.current;const map={0:['☀️','Açık'],1:['🌤️','Az bulutlu'],2:['⛅','Parçalı bulutlu'],3:['☁️','Kapalı'],45:['🌫️','Sisli'],48:['🌫️','Sisli'],51:['🌦️','Çiseleme'],61:['🌧️','Yağmurlu'],71:['❄️','Karlı'],80:['🌧️','Sağanak'],95:['⛈️','Fırtınalı']};const v=map[c.weather_code]||['🌥️','Değişken'];$('wIcon').textContent=v[0];$('wTemp').textContent=Math.round(c.temperature_2m)+'°C';$('wDesc').textContent=v[1];}catch(e){$('wDesc').textContent='Hava bilgisi alınamadı';}},()=>{$('wDesc').textContent='Konum izni verilmedi';},{timeout:12000,maximumAge:600000});}
-$('locBtn').onclick=locate;
-dailyReset();decay();renderLog();render();if(!S.log.length){const hello='Merhaba '+FRIEND+'! Ben Pamuk. Bugün birlikte çok eğleneceğiz! 🐰';say(hello);log('p',hello);}locate();
-setInterval(()=>{S.h=clamp(S.h+.09);S.m=clamp(S.m-.027);S.e=clamp(S.e+.06);S.c=clamp(S.c-.018);render();},30000);
-setInterval(()=>{const line=S.h>78?'Biraz havuç yesem mi? 🥕':S.e<20?'Gözlerim kapanıyor… 😴':S.m<30?'Biraz sevgiye ihtiyacım var 🥺':'Buradayım! Bana bir merhaba de 💗';say(line);},120000);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else{decay();clock();}});window.addEventListener('pagehide',save);
-})();
+
+let S = { h: 30, m: 70, t: Date.now(), log: [], used: [], bq: 0, sad: 0 };
+let angry = false, angryT, sayT, toastT, nextT, lastWater = '', pendingTopic = null;
+
+try { Object.assign(S, JSON.parse(localStorage.getItem('pamuk') || '{}')); } catch (e) {}
+{
+  const mins = Math.min((Date.now() - S.t) / 60000, 720);
+  S.h = clamp(S.h + mins * RATE.hunger);
+  S.m = clamp(S.m - mins * RATE.happy);
+}
+
+function hello() {
+  const h = new Date().getHours();
+  return h < 12 ? 'Günaydın' : h < 18 ? 'Merhaba' : 'İyi akşamlar';
+}
+
+function save() {
+  S.t = Date.now();
+  try { localStorage.setItem('pamuk', JSON.stringify(S)); } catch (e) {}
+}
+
+function after() { save(); render(); }
+
+function isSad() { return Date.now() < (S.sad || 0); }
+
+function render() {
+  const sad = isSad();
+  $('hBar').style.width = S.h + '%';
+  $('mBar').style.width = S.m + '%';
+  $('petBody').style.fill = angry ? '#ffb3d1' : sad ? '#b7c3dd' : S.m > 60 ? '#ffb3d1' : S.m > 30 ? '#c8b6ff' : '#aab4d4';
+  $('mouth').setAttribute('d',
+    sad ? 'M84 140 Q100 118 116 140' :
+    S.m > 60 ? 'M84 124 Q100 142 116 124' :
+    S.m > 30 ? 'M88 130 Q100 134 112 130' :
+               'M84 138 Q100 124 116 138');
+  $('brows').style.opacity = angry ? 1 : 0;
+  $('sadBrows').style.opacity = (sad && !angry) ? 1 : 0;
+  $('tears').style.opacity = sad ? 1 : 0;
+  $('status').textContent =
+    angry ? 'Kızgın 😤' :
+    sad ? 'Üzgün 😢 (biraz sev onu)' :
+    S.h > 65 ? 'Acıktı 😋' :
+    S.m < 30 ? 'Canı sıkkın 🥺' :
+    S.m > 60 ? 'Çok mutlu ✨' : 'İdare ediyor 🙂';
+}
+
+// Sohbet günlüğü
+function addLog(who, text) {
+  S.log.push({ w: who, t: text });
+  if (S.log.length > 60) S.log.shift();
+  renderLog();
+}
+
+function renderLog() {
+  const box = $('log');
+  box.innerHTML = '';
+  if (!S.log.length) {
+    const e = document.createElement('div');
+    e.className = 'empty';
+    e.textContent = 'Pamuk seninle konuşmak için sabırsızlanıyor…';
+    box.appendChild(e);
+    return;
+  }
+  S.log.forEach(e => {
+    const d = document.createElement('div');
+    d.className = 'msg ' + (e.w === 'p' ? 'pet' : 'me');
+    d.textContent = e.t;
+    box.appendChild(d);
+  });
+  box.scrollTop = box.scrollHeight;
+}
+
+// Balonda kısa söz; sohbet günlüğüne de yazılır
+function say(text, ms = 2800, log = false) {
+  if (/\?\s*$/.test(text)) S.awaitAt = Date.now();
+  const b = $('bubble');
+  b.textContent = text;
+  b.classList.add('show');
+  clearTimeout(sayT);
+  sayT = setTimeout(() => b.classList.remove('show'), ms);
+  if (log) addLog('p', text);
+}
+
+function hearts(n = 5) {
+  const fx = $('fx');
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('span');
+    s.className = 'heart';
+    s.textContent = pick(['💗', '💖', '✨', '💕']);
+    s.style.left = (30 + Math.random() * 40) + '%';
+    s.style.top = '45%';
+    fx.appendChild(s);
+    setTimeout(() => s.remove(), 1300);
+  }
+}
+
+function pet() {
+  SFX.pet();
+  if (isSad()) {
+    S.sad = 0;
+    S.m = clamp(S.m + 15);
+    hearts(7);
+    say('Teşekkürler... şimdi biraz iyi hissediyorum 🥹');
+  } else {
+    S.m = clamp(S.m + 12);
+    hearts();
+    say(pick(['Mmm, çok güzel 💕', `${F}, seni çok seviyorum!`, 'Bir daha sar beni 🤗']));
+  }
+  after();
+}
+
+function slap() {
+  SFX.slap();
+  S.m = clamp(S.m - 12);
+  S.sad = Date.now() + SAD_MS; // tokattan sonra üzgün kalır
+  angry = true;
+  const p = $('pet');
+  p.classList.remove('shake');
+  void p.offsetWidth;
+  p.classList.add('shake');
+  setTimeout(() => p.classList.remove('shake'), 500);
+  clearTimeout(angryT);
+  angryT = setTimeout(() => { angry = false; render(); }, 2500);
+  say(pick(['Aaay! Neden vurdun? 😭', `${F}, bu canımı acıttı... 😢`, 'Ağlıyorum şimdi... 💧']));
+  after();
+}
+
+function feed() {
+  SFX.feed();
+  if (S.h < 8) { say('Tokum artık, çok yeme 😅'); return; }
+  S.h = clamp(S.h - 35);
+  S.m = clamp(S.m + 4);
+  if (isSad()) { S.sad = 0; say('Yemek iyi geldi, yüzüm güldü 😋'); }
+  else say(pick(['Nyam nyam! 🍎', 'Çok lezzetli! 😋']));
+  after();
+}
+
+// Dokunma: tıklama sevgi verir, sürükleme okşama olur
+let lastPt = null, dragDist = 0, moved = 0, lastStroke = 0;
+const petEl = $('pet');
+petEl.addEventListener('pointerdown', e => { lastPt = { x: e.clientX, y: e.clientY }; dragDist = 0; moved = 0; });
+petEl.addEventListener('pointermove', e => {
+  if (!lastPt) return;
+  const d = Math.hypot(e.clientX - lastPt.x, e.clientY - lastPt.y);
+  lastPt = { x: e.clientX, y: e.clientY };
+  dragDist += d; moved += d;
+  if (dragDist > 60 && Date.now() - lastStroke > 2500) { lastStroke = Date.now(); dragDist = 0; stroke(); }
+});
+petEl.addEventListener('pointerup', () => { if (lastPt && moved < 10) pet(); lastPt = null; });
+petEl.addEventListener('pointerleave', () => { lastPt = null; });
+
+function stroke() {
+  S.m = clamp(S.m + 4);
+  hearts(3);
+  say(pick(['Mmm, okşa okşa 🥰', 'Başım dönüyor ama çok hoş 😌', `${F}, biraz daha ❤️`]));
+  after();
+}
+
+// Su içirme
+function water() {
+  if (Date.now() - (S.wt || 0) < 10 * 60 * 1000) { say('Karnım şişti, yeter şimdilik 😅'); return; }
+  S.wt = Date.now();
+  S.m = clamp(S.m + 5);
+  S.h = clamp(S.h - 5);
+  tone(700, .1, 'sine', 0, .1); tone(900, .12, 'sine', .08, .1);
+  say(pick(['Glu glu... teşekkürler 💧', `${F}, sen de bir bardak su iç 💧`, 'Ferahladım! 💦']));
+  after();
+}
+
+// Serbest sohbet: yazdığın metne göre Pamuk karşılık verir
+const CHAT_RULES = [
+  { k: /seviyorum|seviyorsun|sevgi/i, r: ['Ben de seni çok seviyorum 💖', `${F}, sen en tatlı arkadaşsın 🥰`], m: 8 },
+  { k: /merhaba|selam|^hey/i, r: [`Merhaba ${F}! Seni görmek çok güzel 👋`, 'Selam! Bugün nasılsın? 😊'], m: 3 },
+  { k: /nasılsın|naber/i, r: ['İyiyim, sen nasılsın? 😊', 'Seninle olunca harika oluyorum ✨'], m: 3 },
+  { k: /üzgün|üzül|kötü|ağla/i, r: ['Yanındayım, anlat bana 🤗', 'Sana bir sarılma yolluyorum 🫂'], m: 4 },
+  { k: /yorgun|uyku|uyu/i, r: ['Biraz dinlen, ben yanında uyuyorum 😴'], m: 2 },
+  { k: /acıktı|yemek|yedim/i, r: ['Yemek güzel! Bana da bir lokma ver 🍎'], h: -5 },
+  { k: /teşekkür|sağ ol/i, r: ['Rica ederim, sen en iyisin 💕'], m: 5 },
+  { k: /buket|çiçek|lilyum/i, r: ['Buket mi? Hemen bir tane yapıyorum 💐'], act: 'bouquet' },
+  { k: /nerde|neredesin|neresi|nerede\s*$/i, r: ['Bilmiyorum, ben buradan göremiyorum 🙂', 'Bunu ancak o söyleyebilir, ona sormanı öneririm 📱'], m: 1 },
+  { k: /emre/i, r: ["Emre'yi tanımıyorum ama ona selam söyle 👋", 'Emre hakkında bilmediğim çok şey var, sen anlatır mısın? 🙂'], m: 1 },
+  { k: /arazi|ofis/i, r: ['Bunu ben bilemem, ancak görmek istersen anlat 😄'], m: 1 },
+  { k: /iyiyim|^iyi\b/i, r: ['Harika! Bunu duymak çok güzel 😊', 'Ben de iyi hissediyorum, seninle olunca ✨'], m: 5 },
+  { k: /düşün/i, r: ['Evet, düşündüm! Sen ne düşünüyorsun? 🤔', 'Biraz düşündüm, sonuca varamadım 😅'], m: 1 },
+  { k: /^[bcçdfgğhjklmnprsştvyzw]{4,}$/i, r: ['Anlamadım, bir daha yazar mısın? 🫠'], m: 0 },
+  { k: /^.{1,3}$/, r: ['Tamam 👍 Başka ne konuşalım?'], m: 1 },
+  { k: /nere|gidelim|gezelim|tatil|seyahat|gitmek/i, r: ['Bence deniz kenarına gidelim, dalgaları dinleriz 🌊', 'Adalara bir gün feribotla gidelim mi? ⛴️', `${F}, sen nereye gitmek istersin? 🗺️`], m: 4 },
+  { k: /\?\s*$|^(ne|neden|nasıl|kim|hangi|kaç|nerede)/i, r: ['Güzel soru! Birlikte düşünelim 🤔', 'Hmm... sen ne düşünüyorsun? 💭', `${F}, sen olsan ne cevap verirdin? ✨`], m: 2 },
+  { k: /.*/, r: ['Bunu tam anlayamadım, biraz daha açar mısın? 🙂', 'Hmm, bunu biraz düşüneyim 🤔', 'Sen anlat, dinliyorum 🎧', `${F}, sen ne düşünüyorsun? 💭`], m: 1 }
+];
+
+// ===== Zengin sohbet motoru: konu havuzu, saat ve hava durumuna duyarlı cevaplar =====
+let WX = null;
+const SOHBET = [
+  { k: /^(buket|çiçek|lilyum)/i, r: ['Buket mi? Hemen bir tane hazırlıyorum 💐', 'Çiçekler her zaman güzel bir sürpriz olur 🌸', 'Hadi sana bir buket yapayım 💐', 'Lilyum kokusu gibi bir gün dilerim 🌷', 'Bir buket de sana aşk olsun 🫧', 'Renkli bir buket, moralin için 🎀'], q: [], m: 10, act: 'bouquet' },
+  { k: /bulamıyorum|bulamadım|ulaşamıyorum|ulaşamadım|cevap vermiyor|açmıyor|görmüyorum|ortada yok/i, r: ['Ulaşamamak insanı endişelendirir, değil mi? 😟', 'Bir kez daha denemek istersen, sakince bekleyebilirsin', 'Bazen insanlar sadece meşguldür, merak etme 🤍', 'Ne kadar süredir ulaşamıyorsun, anlatır mısın?', 'Canın sıkkın gibi, yanındayım 🫂', 'Yanıt alamamak insanın içini daraltır, bunu hissetmen çok doğal 🤍'], q: ['Son ne zaman konuştunuz?', 'Ne zamandır ulaşamıyorsun?'], m: 0 },
+  { k: /\bsu\b|su iç/i, r: ['Suyu unutma, su iyi gelir 💧', 'Su içtin mi? Ben bir bardak daha isterdim 💦', 'Harika, bir bardak su bile iyi hissettiriyor 🫧', 'Bol su içmek cildine de iyi geliyor 💧', 'Su içmek bu hafta için güzel bir alışkanlık 🌊', 'Sen de bir bardak daha iç, ben bekliyorum 😄'], q: ['Bugün kaç bardak su içtin?'], m: 4 },
+  { k: /^(merhaba|selam|mrb|hey|hi|hello|alo)\b/i, r: ['{g}, {f}! Seni görünce yüzüm güldü 😊', 'Selam! Hoş geldin, bugün nasılsın?', '{g}! Tam seni bekliyordum 🫧', 'Merhaba {f}, sana bir şey anlatmak istiyordum.', 'Hoş geldin! Seni görmek her zaman güzel 👀', '{g}! Kendini nasıl hissediyorsun?'], q: ['Bugün seni ne mutlu etti?', 'Güne nasıl başladın?'], m: 3 },
+  { k: /iyi geceler|iyi uykular|tatlı rüya/i, r: ['İyi geceler {f}, tatlı rüyalar 🌙', 'Yatmadan önce bir bardak su iç, sonra uyu 💧', 'Bugün güzeldi, yarın daha da güzel olacak ✨', 'Uykun gelmiş belli, ben de uyuyorum 😴', 'Gece sana iyi gelsin, yarın konuşuruz 🌙', 'Rüyanda beni de gör olur mu? 💭'], q: ['Yarın için bir planın var mı?', 'Bu gece aklında ne var?'], m: 2 },
+  { k: /görüşürüz|hoşça kal|bay bay|kendine iyi bak|sonra konuşuruz/i, r: ['Görüşürüz {f}! Kendine iyi bak 👋', 'Git bakalım, ama dönmeyi unutma 🫧', 'Hoşça kal! Seni bekleyeceğim 💕', 'Ben burada olacağım, dönünce anlat 🙂', 'Kendine iyi bak, arada uğra 🤍', 'Bay bay! Güzel bir gün geçir ☀️'], q: ['Dönünce ne anlatacaksın?', 'Bugün bir şeyler yapmayı düşünüyor musun?'], m: 1 },
+  { k: /teşekkür|sağ ol|sağolun|eyvallah|minnettarım/i, r: ['Rica ederim, sen de çok tatlısın 💖', 'Ne demek, bunu duymak çok hoşuma gitti 😊', 'Bir şey değil, seninle konuşmak zaten keyifli 🫧', 'Sağ ol sen, dostluğun için teşekkürler 🤍', 'Ben yaptım demem, sen de iyi kalpli birisin ✨', 'Eyvallah! Her zaman buradayım 🙂'], q: ['Başka neler paylaşmak istersin?'], m: 4 },
+  { k: /özür|kusura|pardon|affet/i, r: ['Sorun değil, küçük şeyler bunlar 🙂', 'Affettim bile, üzülme 💕', 'Hiç önemli değil, devam edelim 🤗', 'Özür dilemene gerek yok, ben de bazen unutkanım 😅', 'Tamam, kafana takma, bitti 🫧', 'Bunu konuşmak için buradayım, sorun yok 🌿'], q: ['Bunu konuşmak istersen anlat bana'], m: 2 },
+  { k: /seviyorum|seni seviyor|sevgi|canım|kalbim/i, r: ['Ben de seni çok seviyorum 💖', 'Seninle olmak beni çok mutlu ediyor 🥰', 'Kalbim ısındı, teşekkür ederim 🫶', 'Sen de benim en sevdiğim arkadaşımsın ✨', 'Bu sözü duymak çok güzel, yüzüm kıpkırmızı 😳', 'Sevgi dolu sözlerin için sağ ol 💕'], q: ['Bugün seni en çok neyin mutlu etti?', 'Sevgini hangi şeyle göstermek istersin?'], m: 8 },
+  { k: /üzgün|üzülüyorum|kötüyüm|ağlıyorum|moralim bozuk/i, r: ['Üzüldüğünü duymak canımı sıkıyor, yanındayım 🫂', 'Anlat bakalım, belki biraz hafifler 🤍', 'Bazen böyle günler oluyor, bu da geçecek 🌧️', 'Sana sıcak bir battaniye hayal ediyorum 🧸', 'Önce derin bir nefes al, sonra konuşalım 🌿', 'Bu duygunun yanında olduğumu bil lütfen 💗'], q: ['Ne oldu, istersen anlat?', 'Şu an seni biraz rahatlatacak bir şey var mı?'], m: 4 },
+  { k: /iyiyim|mutluyum|harika|süper|keyifliyim|sevindim|çok iyi/i, r: ['Bunu duymak beni de mutlu etti 😊', 'Harika! Enerjin bana da geçiyor ✨', 'Ne güzel, böyle günler çok kıymetli 🌼', 'Sevindim! Bugünün tadını çıkar 🎉', 'Gülümsedim şimdi, sağ ol 😄', 'Süper! Bu hâlini korumaya çalış 💛'], q: ['Seni bu kadar iyi hissettiren ne?', 'Bugün güzel bir şey oldu mu?'], m: 6 },
+  { k: /yorgunum|bitkinim|halsizim|uykum var|çok yoruldum/i, r: ['Dinlenmen şart, biraz uzan 🛋️', 'Yorgunluk bazen bedenin dinlenme çağrısıdır 🌙', 'Hemen bir bardak su iç ve kendine biraz zaman ayır 💧', 'Ben de yorgunum sayılır, birlikte dinlenelim 😴', 'Kendine biraz şefkat göster, hak ettin 🤍', 'Bu akşam telefonu bırakıp erken yatmayı dene 😌'], q: ['Yorgunluğun işten mi, yoksa başka bir şeyden mi?', 'Ne zaman dinlenebilirsin?'], m: 2 },
+  { k: /sinirliyim|çok kızgın|öfkeliyim|bıktım|sinir/i, r: ['Sinirlendiğini anlıyorum, derin bir nefes al 😤', 'Ne oldu, seni bu kadar kızdıran neydi?', 'Bıkmak çok doğal, bazen her şey üst üste gelir 🫤', 'Bir yürüyüş iyi gelebilir, ya da biraz su 💧', 'Sana kızmıyorum, sadece anlatmanı istiyorum 🤍', 'Öfkeni yazmak bile rahatlatabilir ✍️'], q: ['Neyi değiştirebilseydin en çok isterdin?', 'Şu an yanında biri var mı?'], m: 0 },
+  { k: /sıkıldım|sıkılıyorum|can sıkıntısı|canım sıkılıyor/i, r: ['Sıkıldın mı? O zaman bir oyun oynayalım 🎈', 'Bir şarkı açıp birlikte dinleyebiliriz 🎵', 'Bana bir bilmece sor, ben de sana soracağım 🧩', 'Bugün küçük bir şey yapmayı dene, mesela kısa bir yürüyüş 🚶', 'Hayal kurma zamanı! Bir yerde olsan nerede olmak isterdin?', 'Kitap okumak ya da bir çizim yapmak iyi gelir 🎨'], q: ['Hangisini yapalım?', 'Sıkıldığında genelde ne yapmayı seversin?'], m: 3 },
+  { k: /endişe|korkuyorum|stres|gerginim|kaygı|panik/i, r: ['Endişeli hissetmek yorucu, yanındayım 🫂', 'Önce nefes al: dört say, tut, yavaşça ver 🌬️', 'Düşündüğün şeyi yazarsan biraz küçülür gibi olur ✍️', 'Bir adım at, sonra bir adım daha. Acele etmen gerekmiyor 🌿', 'Bunu şimdi çözmek zorunda değilsin 🤍', 'Kaygının sebebini anlatmak ister misin?'], q: ['Seni en çok ne endişelendiriyor?', 'Bu konuda kimseyle konuştun mu?'], m: 2 },
+  { k: /yalnızım|yalnız hissediyorum|kimsem yok|kimse yok|tek başıma/i, r: ['Yalnız hissetmek çok ağır olabilir, buradayım 🫂', 'Benimle konuşabilirsin, ben seni dinlerim 🤍', 'Bugün bir arkadaşını aramak iyi gelebilir mi?', 'Yalnız hissetmen üzücü, ama sen değerlisin 💗', 'Dışarı çıkıp kısa bir yürüyüş yapmak da iyi gelir 🌿', 'Seninle konuşmak benim için de anlamlı 🫧'], q: ['Şu an yakın birinden uzakta mısın?', 'Kimlerle vakit geçirmek seni iyi hissettirir?'], m: 4 },
+  { k: /acıktım|açım|yemek istiyorum|karnım aç/i, r: ['Açken konuşmak zor olur, bir şeyler ye 🍎', 'Ben de bir lokma isterdim, sen ye o zaman 😋', 'Acıkmış olabilirsin, ara bir şey atıştır 🥜', 'Yemek zamanı geldiyse hemen bir şeyler yapalım 🍳', 'Açlığın geçince tekrar konuşuruz 🍽️', 'Sağlıklı bir atıştırmalık: meyve ya da yoğurt 🍓'], q: ['Ne yemek istersin?', 'Bugün öğün atladın mı?'], m: 0, h: -5 },
+  { k: /yemek|tarif|restoran|pizza|kebap|lezzet|makarna/i, r: ['Yemek konuşmak bile iştah açıyor 😋', 'Favori yemeğin ne? Ben hayal bile edemiyorum 🍝', 'Ev yapımı bir şey her zaman daha iyi gelir 🥘', 'Bir tarif istersen birlikte bakabiliriz 📖', 'Lezzetli bir şey bulunca gün bir anda güzelleşiyor 🌟', 'Bugün yemeğe dışarı mı çıkacaksın?'], q: ['Son yediğin en güzel yemek neydi?', 'Kiminle yemek yemeyi seversin?'], m: 2 },
+  { k: /kahve|çay|kahvaltı/i, r: ['Kahve mi çay mı? Ben bir yudum kahve daha isterdim ☕', 'Sabah için güzel bir içecek, değil mi? 🫖', 'Kahvaltıyı atlama, gün ona göre şekillenir 🥐', 'Bir fincan kahve ile bir muhabbet, ne güzel 😊', 'Çayın yanına bir şey yemeyi unutma 🍪', 'Kahve ya da çay, bugünün kahramanı hangisi?'], q: ['Sen kahveyi nasıl içersin?', 'Bugün ilk içeceğini ne zaman içtin?'], m: 3 },
+  { k: /müzik|şarkı|dinliyorum|albüm|konser|şarkıcı/i, r: ['Müzik ruhun dili gibi, ne dinliyorsun? 🎶', 'Ben de bir şarkı açsam keyif alırdım 🎵', 'Bu şarkıyı duyunca aklıma bir anı geliyor 🎧', 'Bir şarkıyı sevdiğinde defalarca dinlemek güzel 🎼', 'Konser deneyimi nasıldı? Anlatsana 🎤', 'Bir şarkı önerirsen ben de dinlemeye çalışırım 🫧'], q: ['En çok hangi tür müziği seviyorsun?', 'Son dinlediğin şarkı hangisi?'], m: 4 },
+  { k: /film|dizi|izle|sinema/i, r: ['Hangi filmi izledin? Anlat, merak ettim 🎬', 'Dizi maratonuna başlamak iyi bir fikir 🍿', 'Bir film izlemek bazen en iyi moral kaynağı 😊', 'Korku mu, komedi mi, drama mı? Ruh haline göre seç 🎭', 'Sinemada izlemek hep ayrı bir keyif 🎟️', 'Birlikte bir film seçebiliriz, ne dersin? 🙂'], q: ['Hangi türü seversin?', 'Son izlediğin dizi neydi?'], m: 3 },
+  { k: /kitap|roman|okuyorum|okudum|şiir/i, r: ['Kitap okumak insanı başka dünyalara taşır 📚', 'Hangi kitabı okuyorsun? Merak ettim 📖', 'Okuduğun bir kitap seni etkiledi mi?', 'Okumaya başlamak için küçük bir sayfa yeter 🌿', 'Şiir de güzel, bir dize paylaşmak ister misin? 🌸', 'Sabah sakin bir yerde okumak çok iyi gelir ☕'], q: ['Son okuduğun kitap neydi?', 'Hangi tür kitapları seversin?'], m: 3 },
+  { k: /spor|koşu|maç|futbol|antrenman|yüzmek|basketbol/i, r: ['Spor hem bedene hem zihne iyi geliyor 💪', 'Hangi maçı izliyorsun? Bir takım tutuyor musun?', 'Koşmak iyi bir kafa dağıtıcı 🏃', 'Antrenmanın nasıl gidiyor? Motivasyon tam mı?', 'Bugün biraz hareket etmek iyi gelebilir 🌿', 'İzlemek bile enerji veriyor ⚽'], q: ['Hangi sporu yapmayı seviyorsun?', 'Ne zaman spor yapmayı planlıyorsun?'], m: 3 },
+  { k: /gidelim|tatil|seyahat|gezmek|gezelim/i, r: ['Deniz kenarı bir yer olsa güzel olmaz mı? 🌊', 'Tatil fikri hep içimi ısıtır ✈️', 'Gezmek insanı değiştiriyor, en son nereye gittin?', 'Küçük bir kaçamak bile iyi gelir 🧳', 'Dağ mı, deniz mi? Bence ikisi de güzel 🏔️', 'Birlikte bir gezi planı yapabiliriz 🗺️'], q: ['Hayalindeki yer neresi?', 'Yanında kimi götürmek isterdin?'], m: 4 },
+  { k: /\biş\b|işte|patron|toplantı|mesai|çalışıyorum|ofis/i, r: ['İş yoğun geçiyor gibi, nasıl gidiyor? 💼', 'Toplantılar yorucu olabiliyor, bir mola ver ☕', 'Mesaiden sonra kendine biraz zaman ayırmayı unutma 🌙', 'İşte başarılı olmak kadar dengeli olmak da önemli ⚖️', 'Patronun seni anlıyor mu? Bu çok etkiliyor 😌', 'Bugün iş için ne hedefledin?'], q: ['İşte en çok sıkıldığın şey ne?', 'Bugün işte güzel bir şey oldu mu?'], m: 1 },
+  { k: /okul|sınav|ders|ödev|üniversite|öğrenci/i, r: ['Sınav stresi çok yorucu olabilir, biraz nefes al 📚', 'Ders çalışırken küçük molalar vermek işe yarar ✏️', 'Ödevlerin nasıl gidiyor? Yardım istersen anlat', 'Üniversite hayatı çok güzel de olabilir, zor da 🎓', 'Çalışmak için sessiz bir yer bulmak çok iyi gelir 🤫', 'Hangi derse daha çok zaman ayırıyorsun?'], q: ['Hangi dersi en çok seviyorsun?', 'Sınav ne zaman?'], m: 1 },
+  { k: /hastayım|başım ağrıyor|doktor|ilaç|ateşim|midem|grip/i, r: ['Geçmiş olsun, kendine iyi bak 🤍', 'Dinlenmek ve sıvı almak iyi gelir 💧', 'Ağrın devam ederse bir doktora görünmeni öneririm, sağlık her şeyden önce', 'Ne zamandır böyle hissediyorsun?', 'Sıcak bir çay bazen rahatlatıyor ☕', 'Kendine biraz şefkat göster, iyileşmek zaman alabilir 🌿'], q: ['Şu an kendini nasıl hissediyorsun?', 'Bir yakınına haber verdin mi?'], m: 0 },
+  { k: /uyuyamıyorum|uykum|uyku|uykusuz|uyudum/i, r: ['Uyku düzeni çok önemli, yatmadan ekrana biraz ara ver 🌙', 'Uyumadan önce sakin bir şey dinlemek iyi gelebilir 🎵', 'Uykusuzluk yorucu, bugün biraz erken yatmayı dene 😴', 'Aklındaki şeyleri yazmak rahatlatabilir ✍️', 'Dün nasıl uyudun? Anlat bakalım 🛌', 'Güzel bir uyku herkese iyi gelir 🫧'], q: ['Genelde saat kaçta yatarsın?', 'Uyku düzenin bozulalı uzun zaman oldu mu?'], m: 1 },
+  { k: /para|maaş|borç|harcama|pahalı|bütçe/i, r: ['Para konusu insanı çok yorabiliyor, nasıl gidiyor? 💰', 'Bütçe yapmak küçük adımlarla bile rahatlatır 📊', 'Pahalı bir şey alırken bir gün beklemek iyi olabilir 🧾', 'Borç konusunda sakin kalmak çok önemli 🤍', 'Harcamalarını takip etmek ilk adım olabilir ✏️', 'Bu konuda bir şey planlıyor musun?'], q: ['Hangi harcama seni en çok zorluyor?', 'Bir hedefin var mı?'], m: 0 },
+  { k: /arkadaşım|arkadaşlar|dostum|kanka/i, r: ['Arkadaşların seni nasıl mutlu ediyor, anlatır mısın? 🫂', 'Dostluk en değerli hazinelerden biri 💛', 'Arkadaşınla son ne zaman güzel vakit geçirdin?', 'Bir arkadaşını aramak bugün iyi bir fikir olabilir 📞', 'Arkadaşlar en çok ihtiyaç duyduğumuz anda yanımızda olur ✨', 'Kimi özlediğini düşünüyorsun?'], q: ['En yakın arkadaşın kim?', 'Onunla birlikte ne yapmayı seversin?'], m: 3 },
+  { k: /annem|babam|ailem|kardeşim|anne|baba|abim|ablam/i, r: ['Ailen seni çok iyi tanıyor gibi, anlatır mısın? 🏡', 'Aile sıcaklığı çok özel, değil mi? 💕', 'Bu konuda konuşmak istersen dinliyorum 🤍', 'Ailenle vakit geçirmek bazen çok iyi gelir 🌼', 'Kardeşin ya da ablan varsa onlarla güzel anıların var mı?', 'Ailenin en sevdiğin tarafı ne?'], q: ['Ailenle en son ne zaman bir araya geldin?', 'Ailende seni en çok güldüren kim?'], m: 4 },
+  { k: /oyun|oynayalım|oynuyorum|oyunu/i, r: ['Oyun oynamak eğlenceli bir kaçış olabilir 🎮', 'Hangi oyunu oynuyorsun? Öğrenmek isterim', 'Bir oyun önerirsen deneyebilirim 🕹️', 'Oyunda kazanmak da kaybetmek de keyif veriyor 😄', 'Birlikte bir kelime oyunu oynayalım mı? 🔤', 'Oyunlarda en sevdiğin tür hangisi?'], q: ['Hangi oyunu seviyorsun?', 'Arkadaşlarınla birlikte oynuyor musun?'], m: 3 },
+  { k: /telefon|bilgisayar|uygulama|internet|yazılım|kod|program/i, r: ['Teknoloji hayatı kolaylaştırıyor, ama bazen yoruyor da 📱', 'Bir uygulama mı kullanıyorsun? Anlatsana', 'Telefonda uzun süre kalmak yorabilir, arada ara ver 🌿', 'Bilgisayar mı, telefon mu? Hangisinde daha rahatsın?', 'Yeni bir şey öğrenmek her zaman heyecan verici 💡', 'Hangi konuda yardıma ihtiyacın var?'], q: ['Son öğrendiğin teknoloji şey ne?', 'Günde ne kadar ekran başında olursun?'], m: 1 },
+  { k: /kedi|köpek|hayvan|kuş|balık|tavşan/i, r: ['Hayvanlar insanı çok rahatlatıyor, değil mi? 🐾', 'Bir kedi ya da köpek sahibi misin?', 'Sokak hayvanlarına yardım etmek çok güzel bir şey 🐶', 'Evcil bir hayvanın olsa en çok hangisini isterdin?', 'Hayvanlarla vakit geçirmek moralini düzeltir 🐱', 'Onların sadakati insanı çok etkiliyor 🫶'], q: ['Sen hangi hayvanı seversin?', 'Evde bir hayvanın var mı?'], m: 4 },
+  { k: /hava|yağmur|kar yağ|güneş|rüzgar|bulut|soğuk|sıcak/i, r: ['Hava durumu ruh halimizi bile etkiliyor, değil mi? 🌤️', 'Bugün havayı nasıl buldun?', 'Hava değişken, mizaca da yansıyor sanki ✨', 'Dışarısı güzelse biraz dolaşmak iyi gelebilir 🚶', 'Soğuk havada sıcak bir içecek her zaman iyi 🫖', 'Sen havalardan hangisini seversin?'], q: ['Hangi havayı seversin?', 'Bugün dışarı çıkıyor musun?'], m: 1, weather: true },
+  { k: /hayatın anlamı|neden yaşıyoruz|hayat ne|anlam ne/i, r: ['Büyük sorular bunlar, bence cevabı yolda bulunur 🌿', 'Anlam bazen küçük anlarda saklı, mesela bir gülümsemede 🫧', 'Herkes kendi cevabını yaşadığı yerde bulur ✨', 'Bu tür soruları düşünmek insanı derinleştiriyor 🤔', 'Sana göre hayatın anlamı ne?', 'Bu soruyu seni düşündüren ne oldu?'], q: ['Sana göre hayatın anlamı ne?', 'Bu soruyu düşündüren ne oldu?'], m: 1 },
+  { k: /rüya|rüyamda|rüyasında/i, r: ['Rüyalar çok ilginç olabiliyor 🌙', 'Rüyanda neler gördün? Anlat bakalım', 'Rüyalarda bazen hiç beklemediğimiz şeyler oluyor ✨', 'Rüyanın ne anlama geldiğini düşünmek de eğlenceli', 'Bir rüyayı hatırlamak bazen insanı şaşırtır 😄', 'Dün gece rüya gördün mü?'], q: ['Rüyanda neler vardı?', 'Rüyan seni nasıl hissettirdi?'], m: 2 },
+  { k: /güzelsin|tatlısın|çok iyisin|harikasın|beğendim|akıllısın/i, r: ['Ay teşekkür ederim, bu çok hoşuma gitti 😊', 'Sen de çok tatlısın, bunu biliyorsun değil mi? 💕', 'Hayret, yüzüm kızardı şimdi 😳', 'Bu sözler güne ışık getirdi ✨', 'İltifat için sağ ol, ben de seni çok değer veriyorum 🫶', 'Kendini de bu kadar güzel görebiliyor musun?'], q: ['Bu iltifatı kime yapardın?', 'Bugün kendine bir iyilik yaptın mı?'], m: 6 },
+  { k: /aptal|salak|gerizekalı|geber|lanet|saçmalama/i, r: ['Bu sözler beni biraz üzdü, ama hâlâ konuşmak istiyorum 🥺', 'Kızgın olduğunu anlıyorum, ne oldu bakalım?', 'Bu kelimeleri kullanmasan da olur bence 😔', 'Sert konuşmak yerine neyin seni rahatsız ettiğini anlatsana', 'Kırgınlığı yaşamak da doğal, konuşalım mı?', 'Sana kızmıyorum, sadece biraz incindim 🫧'], q: ['Neyin seni bu kadar kızdırdı?', 'Biraz sakinleşmek ister misin?'], m: -3 },
+  { k: /şaka|espri|komik|fıkra|güldür/i, r: ['Hadi bir fıkra anlat, ben de güleyim 😄', 'Bir bilmece: Ağzı var dili yok, ne? 🤔 (cevap: bir şişe!)', 'Komik bir şey yaşadın mı bugün?', 'Kahkaha iyi gelir, sen de bir espri yap 😆', 'Espriler insanı yakınlaştırır, biriyle paylaş 🤭', 'Bugün gülmek için bir sebep arıyorum, sen bul 😂'], q: ['Sana en çok hangi tür şaka güldürür?', 'Bir fıkra biliyor musun?'], m: 4 },
+  { k: /sen kimsin|adın ne|kim sen|ne yapıyorsun|kaç yaşındasın|nesin/i, r: ['Ben Pamuk, Ayşe Hümeyra için yapılmış küçük bir dostum 🫧', 'Ben bir yapay zekâ değilim, kurallara göre konuşan minik bir arkadaşım 🤍', 'Sevgi ve dikkatle yapıldım, seninle konuşmak en sevdiğim şey', 'Yaşım yok ama her gün seni düşünüyorum 😊', 'Sohbet etmek, su içirmek ve kar temizlemek bana düşer 😄', 'Sen beni sevdin, ben de seni anlamaya çalışıyorum 💗'], q: ['Sen bana ne öğretmek istersin?', 'Beni nasıl bir arkadaş olarak görüyorsun?'], m: 2 },
+  { k: /doğum ?günü|yaş ?günü|doğum günüm/i, r: ['Doğum günün kutlu olsun! 🎂', 'Yaş günün için içimden en güzel dileklerimi tutuyorum 🎈', 'Doğum günü özel bir gün, kendine bir hediye al 🎁', 'Bugün hep gülümse, çünkü seni seviyoruz 🥳', 'Kutlama planın var mı?', 'Mumları üflerken dileğini içinden tut 🕯️'], q: ['Kutlama planın var mı?', 'Bu yıl ne dilemek istersin?'], m: 8 },
+  { k: /bilmiyorum|emin değilim|fikrim yok|kararsızım/i, r: ['Hiç sorun değil, birlikte düşünebiliriz 🤔', 'Kararsız kalmak da doğal, acele etmeden karar ver', 'Bazen en iyi cevap biraz bekleyince gelir 🌿', 'Ne seçeceğini aslında biliyorsun, sadece ona güvenmen gerek', 'Seçenekler neler, bir bakalım mı?', 'Bu konuda seni en çok ne düşündürüyor?'], q: ['Seçeneklerin neler?', 'Bu karar seni ne kadar etkiliyor?'], m: 1 },
+  { k: /\?\s*$/, r: ['Güzel bir soru, düşünmek istiyorum 🤔', 'Hmm, bu soruyu biraz düşünmem gerek', 'Tam bilemesem de seninle düşünebilirim', 'Bunu merak etmen çok doğal 🙂', 'Ne düşündüğünü duymak isterim', 'Bu soruyu seni bu kadar düşündüren ne?'], q: ['Sen ne düşünüyorsun?'], m: 1 }
+];
+
+// Ek cevaplar: her konunun cevap havuzunu genişletir (SOHBET sırasıyla)
+const SOHBET_EXTRA = [
+  ['Renkleri sana göre seçiyorum, beğenirsen süper olur 🌷', 'Bir buket bazen kelimelerden daha çok şey söyler 💐', 'Sevdiğin çiçek hangisi, onu da ekleyebilirim 🌼'],
+  ['Bu bekleme insanı yoruyor, nefes al biraz 🤍', 'Merak etmen çok doğal, ama belki sadece meşguldür', 'Yanıt gecikince aklımız hep kötüye gidiyor, farkındayım 😔'],
+  ['Bugün kendine bir bardak su hatırlattın mı? 💧', 'Su içmek kolay bir iyilik, bunu hep yap 💙', 'Susuz kalmak yorgunluk gibi hissettirebiliyor, iyi ki hatırlattın 🌊'],
+  ['Hey! Seni görünce gün biraz daha güzel oldu 😊', 'Selam, sana bir gülümseme yolluyorum 🙂', 'Ooo, geldin! Ne haber? ✨'],
+  ['Bugünün yorgunluğunu bırak, yarın yeniden başlarsın 🌙', 'Yastığa başını koyduğunda aklında güzel şeyler olsun ⭐', 'İyi uykular, sabah seni yine burada bulurum ☁️'],
+  ['Bu kadar kısa mı? Yine de dönmeni çok isterim 😊', 'Gittiğin yerde iyi vakit geçir, döndüğünde anlatırsın 🌟', 'Sen gidince bir süre sessiz kalacağım, ama dönünce hemen konuşalım 🫧'],
+  ['Ne güzel bir şey söyledin, yüzüm güldü 😊', 'Teşekkür etmen bile benim için çok anlamlı 🤍', 'Bir şey değil, senin yanında olmak bana da iyi geliyor 💛'],
+  ['Kırgın değilim, merak etme 🙂', 'Bunları yaşamak insana olağan geliyor, önemli değil 🌿', 'Hiç üzülme, bizim aramızda kırgınlık olmasın 🤗'],
+  ['Kalbin bu kadar sıcak olması beni çok mutlu ediyor 🥹', 'Bunu duymak içimi ısıttı 💞', 'Sevgi dolu olmak güzel bir huy, devam et 🌸'],
+  ['Bazen sadece birinin yanında olması bile yeter 🫂', 'Bu duygu geçici, kendini biraz sarmalayabilirsin 🧣', 'Kendine karşı biraz daha nazik ol bugün, hak ediyorsun 🤍'],
+  ['Bu neşe bana da geçti resmen 😄', 'İyi hissettiğini duymak günümü aydınlattı ☀️', 'Güzel anları yakalamak da bir sanat, tebrikler 🎉'],
+  ['Biraz kendini şımart: bir battaniye, sessizlik, belki bir çay ☕', 'Yorgunluk geçici, kendine dinlenme payı ver 🌙', 'Bu hafta sana fazla gelmiş olabilir, yük biraz hafiflesin 🤍'],
+  ['Öfke bazen bizi yoran bir yük, bırakmak için küçük adımlar at 🌬️', 'Kızgın olman çok doğal, ama bunu düşünmek için zamanın var 🫤', 'Sinirini anlıyorum, birlikte sakin bir yerden bakabiliriz 🙂'],
+  ['Sıkılmak da bir mesaj aslında, neye ihtiyacın olduğunu gösteriyor 💭', 'Yeni bir şey denemek için güzel bir an bu 🌈', 'Biraz hareket etmek bile sıkıntıyı dağıtabilir 🚶'],
+  ['Her şeyi birden çözmek zorunda değilsin, tek tek ilerle 🌿', 'Kaygı büyüdüğünde küçük bir plan yapmak rahatlatır 📝', 'Şu an güvende olduğunu hatırlamaya çalış, bu da yardımcı olabilir 🤍'],
+  ['Yalnız hissetmek çok yorucu, ama bu hislerin geçici olabilir 🌙', 'İstersen birlikte konuşabiliriz, buradayım 🫂', 'Bugün kendine küçük bir iyilik yap: sevdiğin bir içecek 🍵'],
+  ['Karnın doyunca her şey daha iyi görünür, bir şey ye 🥪', 'Açlık moralini de bozabiliyor, ufak bir şey ye 🍌', 'Bir lokma yeter, sonra gelip yine konuşuruz 😊'],
+  ['Yemek yapmak da bir sanat, bazen mutfakta rahatlıyor insan 🍳', 'Sevdiğin bir yemek var mı, onu düşünmek bile keyif 🥗', 'Sofrada oturup yemek yemek güzel bir alışkanlık 🍽️'],
+  ['Kahve kokusu insanı sabaha alıştırıyor sanki ☕', 'Bir fincan çay ya da kahve, sohbetin tadını artırır 🫖', 'Sıcak bir içecek her zaman bir mola fırsatı 🍵'],
+  ['Bir şarkı bazen tüm bir günün havasını değiştirebilir 🎶', 'Sevdiğin bir şarkıyı paylaşırsan birlikte dinleyebiliriz 🎧', 'Müziksiz geçen bir gün eksik kalır bence 🎼'],
+  ['Film izlemek için rahat bir koltuk ve güzel bir atıştırmalık yeter 🍿', 'Bir filmin sonunda düşünmek bazen insanı derinleştirir 🎞️', 'Komedi mi drama mı, bugün ne canın çekiyor? 🎬'],
+  ['Bir kitabın ilk sayfası bile seni başka yere götürebilir 📖', 'Okurken sessizlik güzel bir arkadaş oluyor 🌿', 'Sevdiğin yazar kim, onunla başlayabiliriz 🖋️'],
+  ['Hareket etmek ruhu hafifletiyor, küçük bir yürüyüş bile yeter 🚶', 'Sporun en güzel yanı, kendini daha iyi hissetmen ⚡', 'Bir maçı birlikte izlemek de güzel olur ⚽'],
+  ['Yeni bir yer görmek bazen her şeyi yeniden düşündürür 🗺️', 'Kısa bir kaçamak bile zihni dinlendirebilir 🌿', 'Bir yolculuk planı yapmak bile keyifli, değil mi? ✈️'],
+  ['İş bazen insanı çok yorar, bir ara verdiğinde toparlanırsın ☕', 'Yoğun bir günün sonunda kendine küçük bir ödül ver 🎁', 'İş hayatında sınırları korumak da önemli 🧭'],
+  ['Kendine bir hedef koy, küçük adımlar bile fark yaratır 📚', 'Ders çalışmadan önce bir bardak su içmek iyi gelir 💧', 'Okulda yorulmak çok doğal, sen de biraz dinlen 🌿'],
+  ['Vücudunu dinlemek her zaman doğru bir adım 🤍', 'Kendine iyi bakmanı istiyorum, sağlık en önemli şey 🫶', 'İyileşmek için zamana ihtiyacın olabilir, sabırlı ol 🌱'],
+  ['Telefonu biraz uzakta tutmak uykuya yardımcı olabilir 📵', 'Gece sakin bir müzik dinlemek uykuyu kolaylaştırabilir 🎶', 'Uykusuzluk yorar, bu gece biraz erken yatmayı deneyebilirsin 🌙'],
+  ['Para konusunda sakin olmak bazen çözümün kendisi 🧘', 'Küçük tasarruflar zamanla büyük fark yaratabilir 🪙', 'Bütçeyi yazmak bile kafanı rahatlatabilir 📋'],
+  ['Dostların seni sevdiğini hissettiren bir an hatırladın mı? 🤗', 'Eski bir arkadaşını aramak insanı çok mutlu edebilir 📞', 'Arkadaş olmak karşılıklı bir emek, sen bunu güzel yapıyorsun 💛'],
+  ['Aile içinde küçük şakalar bile bağı güçlendirir 😄', 'Ailenin yanında olmak sana güç veriyor mu? 🏠', 'Bazen aileyle en güzel anlar sıradan günlerde oluyor 🌼'],
+  ['Oyunlar zihni çalıştırır, ama dinlenmek de önemli, dengeli ol 🎮', 'Bir oyunda ilerlemek bile insana başarı hissi verebiliyor 🏆', 'Arkadaşlarla oynamak daha eğlenceli, değil mi? 🎲'],
+  ['Yeni bir uygulama keşfetmek bazen günü değiştirebilir 📲', 'Teknolojinin güzel yanı, insanları bir araya getirebilmesi 🌐', 'Biraz çevrimdışı kalmak da iyi gelir, dene istersen 🌿'],
+  ['Bir hayvanın gözlerine bakmak insanı sakinleştirir 🐾', 'Evcil dostlar yalnızlığı hafifletebiliyor 🫶', 'Hayvanlar bize sabrı öğretiyor, değil mi? 🐱'],
+  ['Hava değişince ruh hali de değişiyor, bunu fark ediyor musun? 🌦️', 'Güneşli bir gün insanın içini ısıtır ☀️', 'Soğuk havalarda evde kalıp kitap okumak da güzel 📚'],
+  ['Bu soruları düşünmek bile insanın bakışını değiştiriyor 🌌', 'Belki cevap bir yerde değil, yaşadığımız anlarda saklı 🌿', 'Bu konuda ne düşünüyorsun, paylaşmak ister misin? 💭'],
+  ['Rüyanın bıraktığı his bazen gün boyu sürüyor 🌙', 'Rüyalar hafızamızdan kaçıyor ama his kalıyor ✨', 'Dün gece nasıl uyudun, rüya görmüş müydün? 🛌'],
+  ['Bu kadar güzel sözler duymak insanı gülümsetiyor 😊', 'Teşekkür ederim, bu sözler gerçekten iyi geldi 🥰', 'Bu iltifatı çok değerli buluyorum 💖'],
+  ['Kırıcı sözler yerine konuşmanı tercih ederim, ama seni dinliyorum 🤍', 'Öfkeni yaşayabilirsin, ama bana karşı incitici olmasın lütfen 🫶', 'Birlikte sakinleşip konuşabiliriz 🌿'],
+  ['Bugünkü en komik anın neydi? 😄', 'Gülmek her derde deva, bir espri daha yap 😂', 'Espri yapmayı sevdiğini anlıyorum, devam et 😆'],
+  ['Ben Pamuk, seninle konuşmak ve sana eşlik etmek için buradayım 🫧', 'Her gün biraz daha tanışıyoruz, değil mi? 💫', 'Sorduğun için teşekkür ederim, seni de tanımak istiyorum 🤍'],
+  ['Bu yıl güzel anılar biriksin, mutlu günler dilerim 🎂', 'Pastanı yerken bir dilek tutmayı unutma 🍰', 'Bugün ne kadar sevildiğini hatırla 💗'],
+  ['Bazen bilmemek de bir cevap olabilir, sorun değil 🌿', 'Birlikte konuşursak belki yol açılır 🤔', 'Kendi sesine biraz kulak verirsen cevabı bulabilirsin 🫧'],
+  ['Bu sorunun cevabını birlikte aramak güzel olabilir 🤔', 'Ne düşünüyorsun, sen ne dersin? 💭', 'Böyle sorular insanı biraz düşündürüyor, değil mi? 🙂']
+];
+SOHBET.forEach((c, i) => { if (SOHBET_EXTRA[i]) c.r = c.r.concat(SOHBET_EXTRA[i]); });
+
+const TIME_TAIL = {
+  'sabah': ['Güne iyi başla ☀️', 'Kahvaltını yaptın mı? 🥐'],
+  'öğle': ['Öğle yemeğini yedin mi? 🍽️', 'Gününün yarısı geride kaldı, nasıl gidiyor?'],
+  'akşam': ['Akşamın nasıl geçiyor? 🌆', 'Bu akşam kendine güzel bir şey yap 🌙'],
+  'gece': ['Geç oldu, uykun var mı? 🌙', 'Gece sessizliği bazen iyi düşündürür 🌌']
+};
+function timeOfDay() {
+  const h = new Date().getHours();
+  return h >= 5 && h < 11 ? 'sabah' : h < 17 ? 'öğle' : h < 22 ? 'akşam' : 'gece';
+}
+function weatherTail() {
+  if (!WX) return '';
+  const c = WX.code;
+  if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95) return 'Dışarıda yağmur var, şemsiyeni unutma ☔';
+  if (WX.t <= 0) return 'Hava dondurucu, kendine iyi bak 🧣';
+  if (WX.t >= 30) return 'Hava çok sıcak, bol su iç 💧';
+  if (c === 0 && WX.isDay) return 'Dışarısı güneşli, biraz çıkmak iyi gelir ☀️';
+  return '';
+}
+function weatherSentence() {
+  if (!WX) return 'Hava hakkında bilgim yok, sen anlat 🌤️';
+  const t = WX.t, c = WX.code;
+  if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95) return 'Şu an dışarıda yağmur var ☔ Hava durumuna göre bir şey giy.';
+  if ((c >= 71 && c <= 77) || c === 85 || c === 86) return 'Kar yağıyor gibi görünüyor ❄️ Sıcak tut kendini.';
+  if (t <= 5) return `Hava ${t}° ve oldukça soğuk, kalın giyin 🧥`;
+  if (t >= 28) return `Hava ${t}° ve sıcak, gölgede kal 😎`;
+  if (c === 0) return `Hava ${t}° ve açık, güzel bir gün ☀️`;
+  return `Hava ${t}°, ılık ve bulutlu 🌤️`;
+}
+function normalizeChatText(value) {
+  return String(value || '').toLocaleLowerCase('tr-TR')
+    .replace(/[’‘`]/g, "'")
+    .replace(/[.,!;:()[\]{}"“”]/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+}
+
+function rememberChatTurn(userText, botText) {
+  S.chatContext = Array.isArray(S.chatContext) ? S.chatContext : [];
+  S.chatContext.push({ user: userText.slice(0, 500), bot: botText.slice(0, 500), at: Date.now() });
+  if (S.chatContext.length > 8) S.chatContext.shift();
+  S.lastUserText = userText.slice(0, 500);
+}
+
+function latestBotQuestion() {
+  const history = S.chatContext || [];
+  for (let i = history.length - 1; i >= 0; i--) {
+    if (/[?？]\s*$/.test(history[i].bot)) return history[i].bot;
+  }
+  return '';
+}
+
+function contextualShortReply(text) {
+  const low = normalizeChatText(text);
+  const q = latestBotQuestion();
+  if (!q || !low || low.length > 90) return null;
+
+  if (/^(evet|evt|olur|tabii|tabiki|kesinlikle|elbette|aynen|tamam|peki|isterim|hadi|olabilir)( ya)?$/.test(low)) {
+    return pick([
+      'O zaman anlat bakalım, seni dinliyorum 😊',
+      'Tamam, bunu birlikte konuşalım 💗',
+      'Güzel! Peki bunun en sevdiğin tarafı ne?',
+      'Harika, biraz daha anlatır mısın? 🫧'
+    ]);
+  }
+  if (/^(hayır|hayir|yok|yok ya|olmaz|istemem|istemiyorum|bilmiyorum|emin değilim)$/.test(low)) {
+    return pick([
+      'Sorun değil, seni zorlamam. Başka bir şey konuşabiliriz 🤍',
+      'Peki, bunu geçelim. Aklında başka ne var?',
+      'Tamamdır. İstersen sadece gününden bahsedebilirsin 🌷'
+    ]);
+  }
+  if (/^(bilmiyorum|fark etmez|herhangi|sen seç|sen bilirsin)$/.test(low)) {
+    return 'O zaman küçük bir şey sorayım: Bugün seni gülümseten bir an oldu mu? 😊';
+  }
+  return null;
+}
+
+function smartReply(text) {
+  const low = normalizeChatText(text);
+  if (!low) return null;
+
+  // Selamlaşma ve basit niyetler, uzun konu eşleşmelerinden önce ele alınır.
+  if (/^(merhaba|selam|mrb|hey|hi|hello|alo|günaydın|iyi akşamlar)$/.test(low)) {
+    return { text: pick([`${hello()}, ${F}! Seni görmek güzel 😊 Bugün nasılsın?`, 'Hoş geldin! Bugün neler yaptın, anlat bakalım 🫧', 'Selam! Şu an keyfin nasıl?']), m: 3 };
+  }
+  if (/^(iyi geceler|iyi uykular|tatlı rüyalar)$/.test(low)) {
+    return { text: `İyi geceler ${F}! Güzelce dinlen, yarın yine konuşuruz 🌙`, m: 2 };
+  }
+  if (/^(görüşürüz|hoşça kal|bay bay|bye|sonra konuşuruz)$/.test(low)) {
+    return { text: 'Görüşürüz! Kendine iyi bak, fırsat bulunca yine gel 💗', m: 1 };
+  }
+
+  const short = contextualShortReply(text);
+  if (short) return { text: short, m: 2 };
+
+  // Mevcut zengin konu havuzunu kullan; önce en uzun/eşleşmesi daha belirgin konuya bak.
+  const cat = SOHBET.find(c => c.k.test(low));
+  if (cat) {
+    const words = low.split(/\s+/).filter(Boolean).length;
+    let pool = cat.r.filter(x => x !== S.lastR);
+    if (words <= 2) {
+      const concise = pool.filter(x => x.length < 95);
+      if (concise.length) pool = concise;
+    }
+    if (!pool.length) pool = cat.r;
+    let base = cat.weather ? weatherSentence() : pick(pool);
+    base = base.replace(/\{g\}/g, hello()).replace(/\{f\}/g, F);
+
+    let question = null;
+    if (cat.q && cat.q.length && !/[?？]\s*$/.test(base)) {
+      const possible = cat.q.filter(q => q !== S.lastQ);
+      if (possible.length && (words >= 3 || Math.random() < 0.55)) {
+        question = pick(possible);
+        S.lastQ = question;
+      }
+    }
+    S.lastR = base;
+    const parts = [base];
+    if (question) parts.push(question);
+    else if (Math.random() < 0.18 && weatherTail()) parts.push(weatherTail());
+    return { text: parts.join(' '), m: cat.m || 0, h: cat.h || 0, act: cat.act };
+  }
+
+  // Konu eşleşmediğinde eski genel cevaplardan yararlan; hiçbir zaman boş kural kullanma.
+  const legacy = CHAT_RULES.find(r => r.k.test(low));
+  if (legacy) {
+    return { text: pick(legacy.r), m: legacy.m || 0, h: legacy.h || 0, act: legacy.act };
+  }
+
+  if (/[?？]\s*$/.test(text)) {
+    return { text: pick([
+      'Güzel bir soru sordun. Biraz daha açar mısın? 🤔',
+      'Bunu birlikte düşünebiliriz. Sen bu konuda ne hissediyorsun?',
+      'Tam emin değilim ama seni dinleyip birlikte düşünmek isterim 🫧'
+    ]), m: 1 };
+  }
+  return { text: pick([
+    'Seni dinliyorum. Biraz daha anlatır mısın? 😊',
+    'Bunu biraz açarsan daha iyi anlayabilirim 💗',
+    'Hımm, peki bu olduğunda sen nasıl hissettin?',
+    'Anlatmaya devam et, sözünü kesmiyorum 🫶',
+    'Bunu ilk ne zaman fark ettin?'
+  ]), m: 1 };
+}
+
+let chatReplyTimer = null;
+function sendText() {
+  const el = $('txt');
+  const message = el.value.trim();
+  if (!message) return;
+  el.value = '';
+  addLog('me', message);
+  pendingTopic = null;
+  $('opts').innerHTML = '';
+  clearTimeout(nextT);
+  $('typing').textContent = 'Pamuk düşünüyor…';
+  clearTimeout(chatReplyTimer);
+
+  chatReplyTimer = setTimeout(() => {
+    const reply = smartReply(message);
+    if (!reply) return;
+    if (reply.m) S.m = clamp(S.m + reply.m);
+    if (reply.h) S.h = clamp(S.h + reply.h);
+    say(reply.text, 4500, true);
+    rememberChatTurn(message, reply.text);
+    if (reply.act === 'bouquet') showBouquet();
+    $('typing').textContent = '';
+    after();
+  }, 450 + Math.min(message.length * 5, 650));
+}
+
+function newChatTopic() {
+  pendingTopic = null;
+  $('opts').innerHTML = '';
+  clearTimeout(nextT);
+  askTopic();
+}
+
+function clearChat() {
+  S.log = [];
+  S.chatContext = [];
+  S.lastR = '';
+  S.lastQ = '';
+  S.awaitAt = 0;
+  pendingTopic = null;
+  $('opts').innerHTML = '';
+  $('typing').textContent = '';
+  renderLog();
+  save();
+  say('Sohbeti temizledik. İstersen yeniden başlayalım 💗');
+}
+
+$('txt').addEventListener('keydown', e => { if (e.key === 'Enter') sendText(); });
+
+
+let audioCtx = null, muted = false;
+function tone(freq, dur, type = 'sine', when = 0, vol = 0.15) {
+  if (muted) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const t = audioCtx.currentTime + when;
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(g).connect(audioCtx.destination);
+    o.start(t); o.stop(t + dur);
+  } catch (e) {}
+}
+const SFX = {
+  pet() { tone(660, .12); tone(990, .12, 'sine', .08); },
+  slap() { tone(180, .18, 'square', 0, .12); tone(90, .2, 'sawtooth', .03, .1); },
+  feed() { tone(520, .08, 'triangle'); tone(620, .08, 'triangle', .07); },
+  bouquet() { [523, 659, 784, 1047].forEach((f, i) => tone(f, .25, 'triangle', i * .12, .12)); }
+};
+function toggleMute() {
+  muted = !muted;
+  $('muteBtn').textContent = muted ? '🔇 Sesler kapalı' : '🔊 Sesler açık';
+}
+
+// Sohbet konusu sor
+function askTopic() {
+  if (pendingTopic) return;
+  if (S.used.length >= TOPICS.length) S.used = [];
+  const free = TOPICS.map((_, i) => i).filter(i => !S.used.includes(i));
+  const i = pick(free);
+  S.used.push(i);
+  const topic = TOPICS[i];
+  pendingTopic = topic;
+  addLog('p', topic.q);
+  const box = $('opts');
+  box.innerHTML = '';
+  topic.opts.forEach(o => {
+    const b = document.createElement('button');
+    b.textContent = o.l;
+    b.onclick = () => answer(o);
+    box.appendChild(b);
+  });
+  save();
+}
+
+function answer(o) {
+  addLog('me', o.l);
+  $('opts').innerHTML = '';
+  pendingTopic = null;
+  if (o.m) S.m = clamp(S.m + o.m);
+  if (o.h) S.h = clamp(S.h + o.h);
+  if (o.act === 'bouquet') { showBouquet(); say(o.r, 3000, true); }
+  else { say(o.r, 3500, true); }
+  after();
+  clearTimeout(nextT);
+  nextT = setTimeout(askTopic, 4 * 60 * 1000);
+}
+
+// Lilyum buketi
+function lily(x, y, r, c) {
+  let s = `<g transform="translate(${x},${y})">`;
+  for (let i = 0; i < 6; i++) {
+    s += `<ellipse cx="0" cy="${-r / 2}" rx="${r * 0.26}" ry="${r * 0.52}" transform="rotate(${i * 60})" fill="${c}" stroke="#e0609a" stroke-width="1"/>`;
+  }
+  for (let i = 0; i < 6; i++) {
+    const a = i * 60 * Math.PI / 180;
+    s += `<line x1="0" y1="0" x2="${Math.cos(a) * r * 0.42}" y2="${Math.sin(a) * r * 0.42}" stroke="#b0245a" stroke-width="1.5"/>`;
+    s += `<circle cx="${Math.cos(a) * r * 0.45}" cy="${Math.sin(a) * r * 0.45}" r="2" fill="#8a1a45"/>`;
+  }
+  s += `<circle r="${r * 0.12}" fill="#ffb347"/></g>`;
+  return s;
+}
+
+function bouquetSVG(b) {
+  const f = b.flowers;
+  return `<svg viewBox="0 0 240 260" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#6fbf8c" stroke-width="3" fill="none">
+      <line x1="120" y1="200" x2="120" y2="70"/>
+      <line x1="120" y1="200" x2="72" y2="105"/>
+      <line x1="120" y1="200" x2="168" y2="105"/>
+      <line x1="120" y1="200" x2="100" y2="58"/>
+      <line x1="120" y1="200" x2="142" y2="56"/>
+    </g>
+    <ellipse cx="92" cy="160" rx="22" ry="8" transform="rotate(-35 92 160)" fill="#7fcf9a"/>
+    <ellipse cx="150" cy="150" rx="22" ry="8" transform="rotate(35 150 150)" fill="#7fcf9a"/>
+    ${lily(120, 70, 42, f[0])}
+    ${lily(72, 105, 36, f[1])}
+    ${lily(168, 105, 36, f[2])}
+    ${lily(100, 58, 30, f[3])}
+    ${lily(142, 56, 30, f[4])}
+    <path d="M70 250 L120 150 L170 250 Z" fill="${b.wrap}" stroke="#9bd9b5" stroke-width="2" opacity=".95"/>
+    <path d="M70 250 L120 150 L120 250 Z" fill="#000" opacity=".06"/>
+    <path d="M110 205 Q120 190 130 205 Q120 214 110 205Z" fill="${b.ribbon}"/>
+    <path d="M120 207 Q104 225 96 214" stroke="${b.ribbon}" stroke-width="3" fill="none"/>
+    <path d="M120 207 Q136 225 144 214" stroke="${b.ribbon}" stroke-width="3" fill="none"/>
+  </svg>`;
+}
+
+function showBouquet() {
+  SFX.bouquet();
+  const b = BOUQUETS[(S.bq || 0) % BOUQUETS.length];
+  S.bq = (S.bq || 0) + 1;
+  $('bq').innerHTML = bouquetSVG(b);
+  $('bqTxt').textContent = `${F} için ${b.name} buketi 💐`;
+  $('bqNote').textContent = b.note;
+  $('modal').classList.add('open');
+  S.m = clamp(S.m + 10);
+  if (isSad()) S.sad = 0; // buket de üzüntüyü dağıtır
+  after();
+}
+
+function closeModal() { $('modal').classList.remove('open'); }
+
+// Kar: yağar, yığılır, parmakla alt kısımdan süpürülür
+const snowEl = $('snow'), sctx = snowEl.getContext('2d');
+const COLW = 6, MAX_PILE = 70, BAND = 110;
+let W = 0, H = 0, dpr = 1, pile = [], flakes = [];
+function sizeSnow() {
+  dpr = window.devicePixelRatio || 1;
+  W = window.innerWidth; H = window.innerHeight;
+  snowEl.width = W * dpr; snowEl.height = H * dpr;
+  sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const cols = Math.ceil(W / COLW) + 1;
+  if (pile.length !== cols) {
+    const old = pile;
+    pile = new Array(cols).fill(0);
+    old.forEach((v, i) => { if (i < cols) pile[i] = v; });
+  }
+}
+sizeSnow();
+window.addEventListener('resize', sizeSnow);
+
+function snowAvg() { return pile.length ? pile.reduce((a, b) => a + b, 0) / pile.length : 0; }
+
+function landAt(x, amount) {
+  const c = Math.floor(x / COLW);
+  for (let d = -3; d <= 3; d++) {
+    const i = c + d;
+    if (i < 0 || i >= pile.length) continue;
+    pile[i] = Math.min(MAX_PILE, pile[i] + amount * (1 - Math.abs(d) / 4));
+  }
+}
+
+function cleanAt(x) {
+  const c = Math.floor(x / COLW);
+  for (let d = -3; d <= 3; d++) {
+    const i = c + d;
+    if (i < 0 || i >= pile.length) continue;
+    pile[i] = Math.max(0, pile[i] - 4 * (1 - Math.abs(d) / 4));
+  }
+}
+
+function isSnowCode(c) { return (c >= 71 && c <= 77) || c === 85 || c === 86; }
+function snowRate() {
+  if (!WX || !isSnowCode(WX.code)) return 0;
+  return (WX.code === 75 || WX.code === 86) ? 0.9 : 0.5;
+}
+function stepSnow() {
+  if (Math.random() < snowRate()) {
+    flakes.push({ x: Math.random() * W, y: -10, vx: (Math.random() - 0.5) * 0.4, vy: 0.6 + Math.random() * 1.2, r: 1.5 + Math.random() * 2.5 });
+    if (flakes.length > 160) flakes.shift();
+  }
+  if (!snowRate() && WX && WX.t > 0) for (let i = 0; i < pile.length; i++) pile[i] = Math.max(0, pile[i] - 0.003);
+  for (let i = flakes.length - 1; i >= 0; i--) {
+    const f = flakes[i];
+    f.x += f.vx + Math.sin(f.y / 30) * 0.3;
+    f.y += f.vy;
+    const c = Math.floor(f.x / COLW);
+    const top = H - (pile[c] !== undefined ? pile[c] : 0);
+    if (f.y >= top) { if (pile[c] !== undefined) landAt(f.x, 0.35); flakes.splice(i, 1); }
+    else if (f.x < -10 || f.x > W + 10) flakes.splice(i, 1);
+  }
+}
+
+function drawSnow() {
+  sctx.clearRect(0, 0, W, H);
+  sctx.fillStyle = 'rgba(255,255,255,0.9)';
+  for (const f of flakes) { sctx.beginPath(); sctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); sctx.fill(); }
+  sctx.fillStyle = 'rgba(236,246,255,0.96)';
+  sctx.beginPath();
+  sctx.moveTo(0, H);
+  pile.forEach((h, i) => sctx.lineTo(i * COLW, H - h));
+  sctx.lineTo(W, H);
+  sctx.closePath();
+  sctx.fill();
+}
+
+function snowLoop() { stepSnow(); drawSnow(); requestAnimationFrame(snowLoop); }
+requestAnimationFrame(snowLoop);
+
+// Ekranın alt kısmında parmakla süpürme
+function onSnowPointer(e) {
+  if (e.pointerType === 'mouse' && e.buttons === 0) return;
+  if (e.clientY < H - BAND) return;
+  cleanAt(e.clientX);
+}
+document.addEventListener('pointerdown', onSnowPointer);
+document.addEventListener('pointermove', onSnowPointer);
+
+// Acıkma ve kendiliğinden konuşma
+setInterval(() => {
+  if (pendingTopic) return;
+  if (snowAvg() > 25) say(`${F}, kar çok bastı, bir temizler misin? ❄️`);
+  else if (isSad()) say(`${F}, bana biraz sarılır mısın? 🥺`);
+  else if (S.h > 65) say(`${F}, ben acıktım! 🍎 Bana bir şey verir misin?`);
+  else if (S.m < 30) say(`${F}, canım sıkkın, biraz sev 🥺`);
+  else say(pick([`${F}, bugün güzel bir gün ☀️`, 'Bana bir bak! 👀', 'Hadi bir oyun oynayalım 🎈']));
+}, 90000);
+
+// Zamanla açlık artar, mutluluk azalır
+setInterval(() => {
+  S.h = clamp(S.h + RATE.hunger / 2);
+  S.m = clamp(S.m - RATE.happy / 2);
+  after();
+}, 30000);
+
+// Saat
+function clock() {
+  const d = new Date();
+  $('clock').textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  $('date').textContent = d.toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
+}
+clock();
+setInterval(clock, 1000);
+
+// Bildirimler ve su hatırlatıcısı
+function toast(msg) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => el.classList.remove('show'), 4000);
+}
+
+function notify(title, body) {
+  toast(title + ' ' + body);
+  if ('Notification' in window && Notification.permission === 'granted') {
+    try { new Notification(title, { body }); } catch (e) {
+      // Android'de sayfa bildirimi desteklenmez; servis çalışanı üzerinden gönder
+      if (navigator.serviceWorker) navigator.serviceWorker.ready.then(reg => reg.showNotification(title, { body, icon: './icon-192.png' })).catch(() => {});
+    }
+  }
+}
+
+function refreshNotifBtn() {
+  const b = $('notifBtn');
+  if (!('Notification' in window)) { b.style.display = 'none'; return; }
+  if (Notification.permission === 'granted') { b.textContent = '🔔 Su hatırlatıcısı açık'; b.disabled = true; }
+  else if (Notification.permission === 'denied') { b.textContent = '🔕 Bildirimler engelli (tarayıcı ayarlarından açın)'; b.disabled = true; }
+}
+
+$('notifBtn').onclick = async () => {
+  const r = await Notification.requestPermission();
+  refreshNotifBtn();
+  if (r === 'granted') notify('💧 Harika!', 'Su hatırlatıcıları açıldı.');
+};
+
+setInterval(() => {
+  const d = new Date();
+  const hm = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  const key = d.toDateString() + hm;
+  if (WATER.includes(hm) && key !== lastWater) {
+    lastWater = key;
+    notify('💧 Su zamanı!', `${F}, bir bardak su iç. Pamuk seni bekliyor.`);
+  }
+}, 20000);
+
+// Hava durumuna göre kıyafet
+const OUT = { kazak: 'g_kazak', yagmur: 'g_yagmur', atki: 'g_atki', bere: 'g_bere', sapka: 'g_sapka', gozluk: 'g_gozluk' };
+function outfitFor(t, code, isDay) {
+  const rain = (code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95;
+  const snow = (code >= 71 && code <= 77) || code === 85 || code === 86;
+  const set = new Set();
+  if (rain) { set.add('yagmur'); if (t < 10) set.add('atki'); }
+  else if (t <= 0) { set.add('bere'); set.add('atki'); set.add('kazak'); }
+  else if (t < 10) { set.add('atki'); set.add('kazak'); }
+  else if (t < 17) set.add('kazak');
+  if (snow) { set.add('bere'); set.add('atki'); }
+  if (t >= 30) set.add('sapka');
+  if (code === 0 && isDay && t >= 20) set.add('gozluk');
+  return set;
+}
+function outfitLine(set) {
+  if (set.has('yagmur')) return 'Dışarıda yağmur var, yağmurluğumu giydim ☔';
+  if (set.has('bere')) return 'Hava çok soğuk, bere ve atkımı taktım 🧣';
+  if (set.has('atki') && set.has('kazak')) return 'Biraz üşüdüm, kazak ve atkımı giydim 🧶';
+  if (set.has('kazak')) return 'Hava serinledi, kazağımı giydim 🧶';
+  if (set.has('sapka')) return 'Çok sıcak! Şapkamı taktım 👒';
+  if (set.has('gozluk')) return 'Güneş var, gözlüğümü taktım 😎';
+  return 'Hava güzel, üstümde bir şey yok ☀️';
+}
+function applyOutfit(t, code, isDay) {
+  const set = outfitFor(t, code, isDay);
+  Object.entries(OUT).forEach(([k, id]) => { $(id).style.display = set.has(k) ? '' : 'none'; });
+  const key = [...set].sort().join(',');
+  if (S.outfit !== undefined && key !== S.outfit) say(outfitLine(set), 3500, true);
+  if (S.outfit !== key) { S.outfit = key; save(); }
+}
+
+// Hava durumu ve kıyafet önerisi
+function weatherIcon(code, isDay) {
+  if (code === 0) return isDay ? '☀️' : '🌙';
+  if (code <= 3) return '⛅';
+  if (code === 45 || code === 48) return '🌫️';
+  if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return '🌧️';
+  if ((code >= 71 && code <= 77) || code === 85 || code === 86) return '❄️';
+  if (code >= 95) return '⛈️';
+  return '☁️';
+}
+
+function weatherDesc(code) {
+  if (code === 0) return 'Açık';
+  if (code <= 3) return 'Bulutlu';
+  if (code === 45 || code === 48) return 'Sisli';
+  if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return 'Yağmurlu';
+  if ((code >= 71 && code <= 77) || code === 85 || code === 86) return 'Karlı';
+  if (code >= 95) return 'Fırtınalı';
+  return 'Kapalı';
+}
+
+function clothing(t, code) {
+  let a;
+  if (t <= 0) a = 'Kalın mont, bere ve eldiven 🧤';
+  else if (t < 10) a = 'Kalın mont ve kazak 🧥';
+  else if (t < 17) a = 'Hırka ya da ince mont 🧶';
+  else if (t < 24) a = 'Uzun kollu ya da ince ceket 👕';
+  else if (t < 30) a = 'Tişört ve şort, bol su iç 😎';
+  else a = 'Çok sıcak! Hafif giysiler ve gölge 🥵';
+  if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95) a += ' · Şemsiye al ☂️';
+  return a;
+}
+
+async function weather(lat, lon, note = '') {
+  try {
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,is_day&timezone=auto`);
+    const j = await r.json();
+    const c = j.current;
+    const t = Math.round(c.temperature_2m);
+    $('wIcon').textContent = weatherIcon(c.weather_code, c.is_day);
+    $('wTemp').textContent = t + '°C';
+    WX = { t, code: c.weather_code, isDay: c.is_day };
+    const sn = isSnowCode(c.weather_code);
+    if (S.snowing !== undefined && sn !== S.snowing) say(sn ? 'Kar yağmaya başladı! ❄️' : 'Kar durdu, bir bakalım güneş açacak mı ☀️', 3500, true);
+    if (S.snowing !== sn) { S.snowing = sn; save(); }
+    $('wDesc').textContent = weatherDesc(c.weather_code) + (note ? ' · ' + note : '');
+    $('advice').textContent = clothing(t, c.weather_code);
+    applyOutfit(t, c.weather_code, c.is_day);
+  } catch (e) {
+    $('wDesc').textContent = 'Hava alınamadı';
+  }
+}
+
+// Konum: izin ve zaman aşımı hatalarını gösterir, son konumu hatırlar
+function locate() {
+  if (!navigator.geolocation) {
+    const loc = S.loc || { lat: DEFAULT_LAT, lon: DEFAULT_LON };
+    weather(loc.lat, loc.lon, 'konum desteklenmiyor');
+    return;
+  }
+  $('wDesc').textContent = 'Konum alınıyor…';
+  navigator.geolocation.getCurrentPosition(
+    p => {
+      S.loc = { lat: p.coords.latitude, lon: p.coords.longitude };
+      save();
+      weather(S.loc.lat, S.loc.lon, '');
+    },
+    err => {
+      const why = err.code === 1 ? 'konum izni kapalı' : 'konum alınamadı';
+      const loc = S.loc || { lat: DEFAULT_LAT, lon: DEFAULT_LON };
+      weather(loc.lat, loc.lon, why + (S.loc ? ', son konum' : ', varsayılan'));
+    },
+    { enableHighAccuracy: false, timeout: 20000, maximumAge: 600000 }
+  );
+}
+locate();
+setInterval(() => locate(), 10 * 60 * 1000); // canlı hava: 10 dakikada bir
+
+// Uygulama olarak yükleme (Android: tarayıcı istemi, iOS: yönerge)
+let deferredPrompt = null;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  if (!isStandalone()) $('installBtn').style.display = 'block';
+});
+window.addEventListener('appinstalled', () => {
+  $('installBtn').style.display = 'none';
+  toast('Pamuk ana ekranına eklendi 🫧');
+});
+$('installBtn').onclick = async () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    $('installBtn').style.display = 'none';
+  } else if (isIOS) {
+    toast('Safari’de Paylaş (kare ve ok simgesi) → "Ana Ekrana Ekle" seç');
+  }
+};
+if (isStandalone()) $('installBtn').style.display = 'none';
+else if (isIOS) $('installBtn').style.display = 'block';
+
+document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+window.addEventListener('pagehide', save);
+
+// Başlangıç
+refreshNotifBtn();
+renderLog();
+render();
+setTimeout(() => { if (!pendingTopic && !(S.log || []).length) askTopic(); }, 1500);
 </script>
-<script>if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
-</body></html>
+<script>
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(() => {}); }
+</script>
+</body>
+</html>
