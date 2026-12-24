@@ -52,6 +52,7 @@ button:disabled{opacity:.6;cursor:default}
 #opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 #opts button{flex:1 1 auto;font-size:14px;padding:10px}
 #chatTitle{font-weight:700;margin-bottom:8px}
+#chatHint{font-size:11px;opacity:.62;margin:-3px 0 8px}
 #inp{display:flex;gap:8px;margin-top:10px}
 #inp input{flex:1;min-width:0;font:inherit;border:0;border-radius:14px;padding:10px 12px;background:#fff;color:#3a2e4f;outline:none;user-select:text}
 #inp button{padding:10px 14px}
@@ -157,9 +158,10 @@ button:disabled{opacity:.6;cursor:default}
 
 <div class="card">
   <div id="chatTitle">💬 Pamuk ile sohbet</div>
+  <div id="chatHint">İnternetsiz sohbet · Pamuk önemli paylaşımlarını bu cihazda hatırlar.</div>
   <div id="log"></div>
   <div id="opts"></div>
-  <div id="inp"><input id="txt" maxlength="120" placeholder="Pamuk'a bir şey yaz…"><button onclick="sendText()">Gönder</button></div>
+  <div id="inp"><input id="txt" maxlength="500" autocomplete="off" placeholder="Pamuk'a bir şey yaz…"><button onclick="sendText()">Gönder</button></div>
 </div>
 
 <button id="notifBtn" class="ghost">🔔 Su hatırlatıcısını aç</button>
@@ -236,10 +238,12 @@ const TOPICS = [
     { l: 'Hayır', r: 'Tamam, sonra da olur 😊', m: 0 } ] }
 ];
 
-let S = { h: 30, m: 70, t: Date.now(), log: [], used: [], bq: 0, sad: 0 };
+let S = { h: 30, m: 70, t: Date.now(), log: [], used: [], bq: 0, sad: 0, localMem: [], chatContext: [] };
 let angry = false, angryT, sayT, toastT, nextT, lastWater = '', pendingTopic = null;
 
 try { Object.assign(S, JSON.parse(localStorage.getItem('pamuk') || '{}')); } catch (e) {}
+S.localMem = Array.isArray(S.localMem) ? S.localMem.slice(-20) : [];
+S.chatContext = Array.isArray(S.chatContext) ? S.chatContext.slice(-12) : [];
 {
   const mins = Math.min((Date.now() - S.t) / 60000, 720);
   S.h = clamp(S.h + mins * RATE.hunger);
@@ -553,68 +557,229 @@ function weatherSentence() {
   if (c === 0) return `Hava ${t}° ve açık, güzel bir gün ☀️`;
   return `Hava ${t}°, ılık ve bulutlu 🌤️`;
 }
+// Pamuk'un sohbet motoru tamamen cihazda çalışır. Harici API, sunucu veya internet isteği kullanmaz.
+function chatNormalize(value) {
+  return String(value || '').toLocaleLowerCase('tr-TR')
+    .replace(/[’‘`]/g, "'").replace(/[.,!;:()[\]{}"“”]/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+}
+
+function chatRemember(text, reply) {
+  S.chatContext.push({ user: String(text).slice(0, 500), bot: String(reply).slice(0, 500), at: Date.now() });
+  S.chatContext = S.chatContext.slice(-12);
+}
+
+function addLocalMemory(fact) {
+  if (!fact) return false;
+  const normalized = chatNormalize(fact);
+  if (!normalized || S.localMem.some(x => chatNormalize(x) === normalized)) return false;
+  S.localMem.push(fact);
+  S.localMem = S.localMem.slice(-20);
+  save();
+  return true;
+}
+
+// Yalnızca sohbet içinde açıkça söylenen, sıradan tercih ve tanışma bilgileri saklanır.
+// Sağlık, din, siyaset, kimlik gibi hassas konular otomatik hafızaya alınmaz.
+function learnLocalMemory(text) {
+  const t = String(text || '').trim();
+  let m;
+  if ((m = t.match(/\b(?:benim adım|adım)\s+([\p{L}][\p{L}'-]{1,24})/iu)))
+    return addLocalMemory('Kullanıcının adı ' + m[1] + '.');
+  if ((m = t.match(/\b(?:en sevdiğim|favori(?:m)?|en çok sevdiğim)\s+(şey|renk|yemek|film|dizi|şarkı|müzik|oyun|kitap|hayvan|şehir|hobi)?\s*(?:ise|:)?\s*(.{2,55})$/iu)))
+    return addLocalMemory('Favorisi: ' + (m[1] ? m[1] + ' — ' : '') + m[2].replace(/[.!?]+$/, '') + '.');
+  if ((m = t.match(/\b(?:ben|benim)\s+([\p{L} ]{2,24})\s+(?:seviyorum|çok seviyorum|bayılıyorum)\b/iu)))
+    return addLocalMemory('Sevdiği şey: ' + m[1].trim() + '.');
+  if ((m = t.match(/\b(?:hobim|ilgi alanım)\s+(?:ise\s+)?(.{2,60})$/iu)))
+    return addLocalMemory('Hobisi: ' + m[1].replace(/[.!?]+$/, '') + '.');
+  if ((m = t.match(/\b(?:ben|benim)\s+(?:şu an )?(?:[a-zçğıöşü]+ )?(?:öğrenciyim|öğretmenim|mühendisim|tasarımcıyım|yazılımcıyım|çalışıyorum)\b/iu)))
+    return addLocalMemory('Kullanıcının paylaştığı meslek/eğitim bilgisi: ' + m[0] + '.');
+  return false;
+}
+
+function memoryReply(text) {
+  const q = chatNormalize(text);
+  if (/^(hafızanı sil|hafızanı unut|hatıralarını sil|beni unut|hafızayı temizle)$/.test(q)) {
+    S.localMem = [];
+    S.chatContext = [];
+    save();
+    return 'Tamam, bu cihazda sakladığım kişisel notları temizledim. Sohbet geçmişin ayrı duruyor; istersen onu da ayrıca temizleyebilirsin 🤍';
+  }
+  if (/bunu hatırla|aklında tut|unutma bunu/.test(q)) {
+    const previous = S.log.filter(x => x.w === 'me').slice(-2, -1)[0];
+    if (previous && addLocalMemory(previous.t)) return 'Tamam, söylediğini bu cihazdaki hafızama ekledim. İnternet olmasa da hatırlayacağım 💗';
+    return 'Elbette. Hatırlamamı istediğin bilgiyi bir cümleyle tekrar yazar mısın?';
+  }
+  if (/ne hatırlıyorsun|beni tanıyor musun|benim hakkımda ne biliyorsun|hafızanda ne var|neleri biliyorsun/.test(q)) {
+    if (!S.localMem.length) return 'Henüz senin hakkında kaydettiğim bir not yok. Bana sevdiğin şeyleri veya hobilerini anlatırsan, bu cihazda hatırlayabilirim 🌷';
+    return 'Şimdiye kadar bana anlattıklarından hatırladıklarım: ' + S.localMem.slice(-8).join(' ') + ' İstersen bunları düzeltebilir ya da “hafızanı sil” diyebilirsin 💗';
+  }
+  if (/adım ne|ismim ne|benim adım ne/.test(q)) {
+    const name = S.localMem.find(x => x.startsWith('Kullanıcının adı '));
+    return name ? name.replace('Kullanıcının adı ', 'Adının ').replace(/\.$/, ' olduğunu hatırlıyorum 😊') : 'Adını henüz hafızama kaydetmemişim. Bana “Benim adım …” diye söyleyebilirsin 🌸';
+  }
+  if (/en sevdiğim|favorim|neyi seviyorum|nelerden hoşlanıyorum/.test(q)) {
+    const favs = S.localMem.filter(x => /Favorisi:|Sevdiği şey:/.test(x));
+    return favs.length ? 'Bana daha önce şunları anlatmıştın: ' + favs.join(' ') : 'Favorilerini henüz öğrenemedim. Bana anlat, bir dahaki sefere hatırlayayım 💕';
+  }
+  return null;
+}
+
+
+// ===== İnternetsiz bilgi kütüphanesi: yemek, doğa, bilim ve genel kültür =====
+const PAMUK_BILGI = [
+  { k: /menemen/, a: 'Menemen için 2 domates, 2 yeşil biber ve 2-3 yumurta kullanabilirsin. Önce doğranmış biberleri az yağda yumuşat, domatesleri ekleyip suyunu biraz çektir. Sonra yumurtaları kırıp karıştırarak pişir. Tuzunu damak tadına göre ayarla. Afiyet olsun! 🍳' },
+  { k: /mercimek çorbası|kırmızı mercimek çorbası/, a: 'Kırmızı mercimek çorbası için 1 su bardağı mercimeği yıka. Tencerede soğanı ve istersen havucu az yağda çevir; mercimeği ve yaklaşık 5 su bardağı suyu ekle. Yumuşayana kadar pişir, blenderdan geçir ve tuzunu ayarla. Kıvamı koyuysa sıcak su ekleyebilirsin. 🍲' },
+  { k: /makarna|spagetti|penne/, a: 'Makarna yapmak için suyu kaynatıp tuz ekle. Makarnayı pakette yazan süre kadar haşla, süzmeden önce bir kepçe makarna suyunu ayır. Zeytinyağı, sarımsak ve domatesle hızlı bir sos hazırlayıp makarnayla karıştırabilirsin. Biraz makarna suyu sosu güzelce bağlar. 🍝' },
+  { k: /pirinç pilavı|pilav nasıl|pilav yap/, a: 'Tane tane pirinç pilavı için pirinci nişastası azalıncaya kadar yıka ve süz. Tencerede az tereyağı veya sıvı yağla birkaç dakika kavur. 1 ölçü pirince yaklaşık 1,5 ölçü sıcak su ekle; kısık ateşte suyunu çekene kadar pişir. Altını kapatıp 10-15 dakika demlendir. 🍚' },
+  { k: /bulgur pilavı/, a: 'Bulgur pilavında soğanı ve istersen biberi az yağda kavur. 1 su bardağı pilavlık bulgur, 1,5-2 su bardağı sıcak su ve domates salçası ekle. Kısık ateşte bulgur yumuşayıp suyunu çekene kadar pişir, sonra 5-10 dakika dinlendir. 🌾' },
+  { k: /köfte/, a: 'Ev köftesi için kıyma, rendelenmiş soğan, galeta unu veya bayat ekmek içi, tuz, karabiber ve kimyonu yoğur. Şekil verip buzdolabında biraz dinlendir. Tavada veya fırında içi tamamen pişene kadar pişir. Yanına patates ve salata çok yakışır. 🧆' },
+  { k: /patates/, a: 'Patatesle fırında baharatlı patates, patates püresi, patatesli omlet veya patates yemeği yapabilirsin. Fırın için patatesleri doğra; az yağ, tuz, kekik ve kırmızı toz biberle harmanlayıp 200°C civarında yumuşayıp kızarana kadar pişir. 🥔' },
+  { k: /kısır/, a: 'Kısır için ince bulguru sıcak suyla ıslatıp kapağı kapalı şekilde şişir. Salça, zeytinyağı, limon ve nar ekşisiyle karıştır. İnce doğranmış maydanoz, taze soğan, salatalık ve sevdiğin yeşillikleri ekle. Baharatını damak tadına göre ayarla. 🥗' },
+  { k: /pankek|pancake/, a: 'Pankek için 1 yumurta, 1 su bardağı süt, 1 su bardağı un, 1 yemek kaşığı şeker ve 1 tatlı kaşığı kabartma tozunu pürüzsüz olana kadar karıştır. Hafif yağlanmış tavaya küçük kepçeler dök; üstünde kabarcıklar oluşunca çevir. 🥞' },
+  { k: /kek nasıl|kek tarifi|sade kek/, a: 'Sade kek için 3 yumurta ve 1 su bardağı şekeri çırp. 1 su bardağı süt, yarım su bardağı sıvı yağ, 2 su bardağı un ve kabartma tozu ekleyip karıştır. Yağlanmış kalıba dök; önceden ısıtılmış 170-180°C fırında kürdan temiz çıkana kadar pişir. Fırınlar farklı pişirebilir. 🍰' },
+  { k: /omlet|yumurta nasıl|yumurta yap/, a: 'Kolay omlet için 2 yumurtayı az tuzla çırp. Tavada tereyağını eritip yumurtayı dök. Kısık-orta ateşte altı pişince ikiye katla. Peynir, maydanoz veya biber de ekleyebilirsin. 🥚' },
+  { k: /çoban salata|salata/, a: 'Çoban salata için domates, salatalık, yeşil biber ve soğanı küçük doğra. Maydanoz ekle; zeytinyağı, limon suyu ve tuzla tatlandır. Servisten hemen önce karıştırırsan daha diri kalır. 🥒' },
+  { k: /tost/, a: 'Kaşarlı tost için ekmeğin arasına kaşar peyniri koy. İstersen domates veya biber de ekle. Tost makinesinde peynir eriyip ekmek kızarana kadar pişir. Dışını çok az tereyağıyla yağlamak da güzel olur. 🥪' },
+  { k: /mercimek köftesi/, a: 'Mercimek köftesi için kırmızı mercimeği yumuşayana kadar haşla; ince bulguru ekleyip kapağı kapalı şekilde şişir. Soğanı salçayla kavurup karışıma ekle. Ilıyınca limon, kimyon, pul biber, maydanoz ve taze soğanla yoğurup şekil ver. 🌿' },
+  { k: /kuru fasulye/, a: 'Kuru fasulyeyi önceden ıslatıp yumuşayana kadar haşla. Ayrı tencerede soğanı kavur, salça ekle; fasulyeyi ve sıcak suyu ilave edip kısık ateşte lezzetler birleşene kadar pişir. Pişirme süresi fasulyenin cinsine ve ön haşlamaya göre değişir. 🫘' },
+  { k: /çay nasıl|çay demle|çay demleme/, a: 'Çay demlemek için demliğe kuru çay koy. Alttaki suyu kaynat; kaynar suyun bir kısmını demliğe ekle ve alt demlikte suyu sıcak tut. Çayın türüne göre yaklaşık 10-15 dakika demlenmesini bekle. Çok uzun beklerse acılaşabilir. 🫖' },
+  { k: /kahve| türk kahvesi|turk kahvesi/, a: 'Türk kahvesi için fincan başına bir fincan soğuk su ve isteğe göre 1-2 çay kaşığı kahveyi cezvede karıştır. Kısık ateşte köpük yükselirken fincanlara paylaştır; taşırmadan pişir. Şeker miktarını baştan ayarlayabilirsin. ☕' },
+  { k: /ne pişir|ne yemek yap|yemek öner|akşama ne|öğlene ne|bugün ne yesek|ne yesem/, a: 'Bugün ne pişireceğine birlikte karar verelim! Pratik bir şey istersen menemen veya makarna; doyurucu olsun dersen mercimek çorbası yanında pilav; sebzeli olsun dersen fırında patates ve salata önerebilirim. Evde hangi malzemeler var? 🍽️' },
+  { k: /yemekte ne var|evde ne yemek var|bugün yemekte ne var/, a: 'Keşke mutfağı görebilsem! 😄 Evde bugün ne piştiğini kendiliğimden bilemem. Ama menüyü veya malzemeleri söylersen yemeğin içeriğini anlatabilir, yanına ne yakışacağını önerebilirim. 🍲' },
+  { k: /yemek hakkında|yemek bilgisi|yemekleri biliyor|tarif biliyor|tarif verebilir/, a: 'Tabii ki! 🍲 Birçok ev yemeği ve pratik tarif hakkında çevrimdışı bilgi verebilirim. Menemen, çorba, pilav, makarna, köfte, salata ve tatlılar gibi. Hangi yemeği merak ediyorsun?' },
+  { k: /güneş sistemi|gezegenler/, a: 'Güneş Sistemi, merkezindeki Güneş ve onun çevresinde dolanan sekiz gezegenden oluşur: Merkür, Venüs, Dünya, Mars, Jüpiter, Satürn, Uranüs ve Neptün. Ayrıca uydular, cüce gezegenler, asteroitler ve kuyruklu yıldızlar da vardır. ☀️' },
+  { k: /yer çekimi|yerçekimi|kütle çekim/, a: 'Yer çekimi, kütlesi olan cisimlerin birbirini çekmesidir. Dünya’nın çekimi bizi yere bağlı tutar ve bıraktığımız nesnelerin yere düşmesine neden olur. Ay’ın Dünya çevresinde dolanmasında da kütle çekimi önemli rol oynar. 🌍' },
+  { k: /fotosentez/, a: 'Fotosentez, bitkilerin ışık enerjisini kullanarak su ve karbondioksitten şeker üretmesi sürecidir. Bu sırada çoğu bitki atmosfere oksijen verir. Güneş ışığı, su ve karbondioksit bu sürecin temel girdileridir. 🌱' },
+  { k: /su döngüsü|yağmur nasıl oluş/, a: 'Su döngüsünde Güneş suyu buharlaştırır. Su buharı yükselip soğuyunca yoğunlaşarak bulutları oluşturur. Damlacıklar büyüyüp ağırlaşınca yağmur veya uygun koşullarda kar olarak yeryüzüne düşer. 💧' },
+  { k: /dünya kaç kıta|kıtalar/, a: 'Yaygın sınıflandırmaya göre yedi kıta vardır: Asya, Afrika, Kuzey Amerika, Güney Amerika, Antarktika, Avrupa ve Okyanusya. Bazı eğitim sistemleri kıtaları farklı biçimde gruplandırabilir. 🗺️' },
+  { k: /türkiye.?nin başkenti|başkentimiz|ankara başkent/, a: 'Türkiye’nin başkenti Ankara’dır. İstanbul en kalabalık şehirlerinden biridir ama başkent değildir. 🇹🇷' },
+  { k: /atatürk kim|mustafa kemal/, a: 'Mustafa Kemal Atatürk, Türkiye Cumhuriyeti’nin kurucusu ve ilk cumhurbaşkanıdır. Millî Mücadele’ye liderlik etmiş, Cumhuriyet’in ilanından sonra ülkenin siyasi, hukuki ve toplumsal dönüşümünde öncü rol oynamıştır. 🇹🇷' },
+  { k: /arılar neden|arılar ne işe|arıların önemi/, a: 'Arılar birçok çiçekli bitkinin tozlaşmasına yardımcı olur. Polen taşırken bitkilerin tohum ve meyve oluşturmasına katkı sağlarlar. Bu yüzden doğal ekosistemler ve tarım için çok önemlidirler. 🐝' },
+  { k: /kediler neden mırlar|kedi mırl/, a: 'Kediler çoğu zaman rahatladıklarında veya kendilerini güvende hissettiklerinde mırlar. Ancak bazen stresli ya da ağrılı olduklarında da mırlayabilirler. Yani mırlama her zaman mutluluk anlamına gelmez. 🐈' },
+  { k: /köpekler neden kuyruk sallar|köpek kuyru/, a: 'Köpeklerin kuyruk sallaması iletişimin bir parçasıdır. Sevinç, heyecan, gerginlik veya kararsızlık gibi farklı duygulara eşlik edebilir. Anlamak için kuyruğun duruşuna ve köpeğin tüm beden diline birlikte bakmak gerekir. 🐕' },
+  { k: /mevsimler neden oluş|mevsimler nasıl/, a: 'Mevsimler, Dünya’nın dönme ekseninin yörünge düzlemine göre eğik olmasından kaynaklanır. Dünya Güneş’in çevresinde dolanırken yarımküreler yılın farklı dönemlerinde farklı miktarda ve açıda güneş ışığı alır. 🌞' },
+  { k: /ışık hızı/, a: 'Işığın boşluktaki hızı saniyede yaklaşık 300 bin kilometredir. Güneş ışığının Dünya’ya ulaşması yaklaşık 8 dakika 20 saniye sürer. ✨' },
+  { k: /insan vücudunda kaç kemik|kaç kemiği var/, a: 'Yetişkin bir insanın iskeletinde genellikle 206 kemik bulunur. Bebeklerde kemik sayısı daha fazladır; büyüme sırasında bazı kemikler birleşir. 🦴' },
+  { k: /okyanuslar|kaç okyanus/, a: 'Genellikle beş okyanus sayılır: Pasifik, Atlas, Hint, Güney ve Arktik Okyanusu. Pasifik, yüzölçümü bakımından en büyüğüdür. 🌊' },
+  { k: /ay neden parlar|ay ışığı/, a: 'Ay kendi ışığını üretmez; Güneş’ten gelen ışığı yansıtır. Ay’ın Dünya çevresindeki konumuna göre aydınlık kısmını farklı şekillerde görürüz. 🌙' },
+  { k: /volkan|yanardağ/, a: 'Volkan, yerin derinliklerindeki magma, gaz ve külün yüzeye çıkabildiği jeolojik yapıdır. Magma yüzeye çıktığında lav adını alır. Her volkan sürekli aktif değildir; bazıları uzun süre sakin kalabilir. 🌋' },
+  { k: /dinozorlar ne zaman|dinozorlar/, a: 'Dinozorlar yaklaşık 230 milyon yıl önce ortaya çıktı ve kuş olmayan dinozorların çoğu yaklaşık 66 milyon yıl önce yok oldu. Günümüzde yaşayan kuşlar, bilimsel sınıflandırmada theropod dinozorların yaşayan soyudur. 🦖' },
+  { k: /renkler nasıl oluş|gökkuşağı/, a: 'Gökkuşağı, Güneş ışığının yağmur damlalarına girerken kırılması, damla içinde yansıması ve çıkarken yeniden kırılmasıyla oluşur. Beyaz ışık farklı renklere ayrılır. 🌈' },
+  { k: /internet nedir|internet nasıl çalış/, a: 'İnternet, dünya çapındaki cihazların ortak kurallar ve ağ altyapısı üzerinden veri alışverişi yapmasını sağlayan ağlar ağıdır. Web siteleri internetin üzerinde çalışan hizmetlerden yalnızca biridir. 🌐' },
+  { k: /yapay zekâ|yapay zeka nedir/, a: 'Yapay zekâ, bilgisayarların dil anlama, örüntü bulma, tahmin yapma veya görsel tanıma gibi görevleri yerine getirmesini sağlayan yöntemlerin genel adıdır. Benim bu sürümüm ise internet kullanmadan, içimdeki sınırlı bilgi ve kurallarla cevap veriyorum. 🤖' }
+];
+
+function localKnowledgeReply(raw) {
+  const q = chatNormalize(raw);
+  if (!q) return null;
+  for (const item of PAMUK_BILGI) {
+    item.k.lastIndex = 0;
+    if (item.k.test(q)) return item.a;
+  }
+  return null;
+}
+
+function bestChatCategory(low) {
+  let best = null, bestScore = 0;
+  for (const cat of SOHBET) {
+    if (!cat.k) continue;
+    cat.k.lastIndex = 0;
+    if (!cat.k.test(low)) continue;
+    // Birden fazla konu eşleştiğinde en belirgin/uzun ifadeyi içeren kategori öne çıkar.
+    const source = cat.k.source.replace(/[\\^$.*+?()[\]{}|]/g, ' ').replace(/\\b/g, ' ');
+    const terms = source.split(/[|\\/ ]+/).filter(x => x.length > 2);
+    let score = 1;
+    for (const term of terms) if (term.length > 3 && low.includes(term)) score += Math.min(term.length, 12) / 4;
+    if (score > bestScore) { best = cat; bestScore = score; }
+  }
+  return best;
+}
+
+function contextualReply(low) {
+  const last = S.chatContext[S.chatContext.length - 1];
+  if (!last || !/[?？]\s*$/.test(last.bot)) return null;
+  if (/^(evet|evt|olur|tabii|tabiki|aynen|kesinlikle|elbette|tamam|isterim)$/.test(low))
+    return pick(['O zaman biraz daha anlat, seni dinliyorum 😊', 'Güzel, peki bununla ilgili en çok ne düşünüyorsun?', 'Tamamdır, birlikte konuşalım 💗']);
+  if (/^(hayır|hayir|yok|olmaz|istemem|istemiyorum)$/.test(low))
+    return pick(['Peki, hiç sorun değil. Başka bir şey konuşabiliriz 🤍', 'Tamam, seni zorlamam. Aklında ne var?', 'Olur, bu konuyu geçelim 🌷']);
+  if (/^(neden|nasıl yani|niye|ne demek)$/.test(low))
+    return 'Şöyle demek istemiştim: ' + last.bot.replace(/[?？]$/, '') + ' Biraz daha açmamı ister misin?';
+  return null;
+}
+
 function smartReply(text) {
-  const low = text.toLocaleLowerCase('tr-TR').trim();
+  const low = chatNormalize(text);
   if (!low) return null;
-  // Pamuk az önce bir soru sorduysa, kısa evet/hayır cevaplarını o soruya göre yorumla
-  const awaiting = S.awaitAt && Date.now() - S.awaitAt < 10 * 60 * 1000;
-  if (awaiting && low.length < 30) {
-    if (/^(evet|olur|tabii|tamam|aynen|kesinlikle|elbette|isterim|çok)\b/.test(low))
-      return { text: pick(['Güzel, o zaman devam edelim 😊', 'Harika! Anlat bakalım 🙂', 'Tamam, dinliyorum 🎧']), m: 2, h: 0 };
-    if (/^(hayır|yok|olmaz|istemiyorum|anlatamam|anlatmak istemiyorum|bilmiyorum|değil)\b/.test(low))
-      return { text: pick(['Tamam, zorlamıyorum 🙂', 'Olur, öyle de olabilir. Başka bir şeyden konuşalım mı?', 'Sorun değil, istediğin zaman anlatırsın 🤍']), m: 0, h: 0 };
+
+  const memory = memoryReply(text);
+  if (memory) return { text: memory, m: 0 };
+
+  const learned = learnLocalMemory(text);
+  const short = contextualReply(low);
+  if (short) return { text: short + (learned ? ' Bunu da hafızama ekledim 💗' : ''), m: 1 };
+
+  // Önce yerel bilgi kütüphanesini kontrol et; genel "yemek" sohbeti tarif yanıtlarını ezmesin.
+  const knowledge = localKnowledgeReply(text);
+  if (knowledge) return { text: knowledge, m: 1 };
+
+  if (/^(merhaba|selam|mrb|hey|hi|hello|alo|günaydın|iyi akşamlar)$/.test(low))
+    return { text: pick([`${hello()}, ${F}! Seni görmek güzel 😊 Bugün nasılsın?`, 'Hoş geldin! Bugün neler yaptın, anlat bakalım 🫧', 'Selam! Şu an keyfin nasıl?']), m: 3 };
+  if (/^(iyi geceler|iyi uykular|tatlı rüyalar)$/.test(low))
+    return { text: `İyi geceler ${F}! Güzelce dinlen, yarın yine konuşuruz 🌙`, m: 2 };
+  if (/^(görüşürüz|hoşça kal|bay bay|bye|sonra konuşuruz)$/.test(low))
+    return { text: 'Görüşürüz! Kendine iyi bak, fırsat bulunca yine gel 💗', m: 1 };
+  if (/^(teşekkür|teşekkürler|sağ ol|sağol|eyvallah)$/.test(low))
+    return { text: 'Her zaman! Seninle sohbet etmek güzel 😊', m: 2 };
+  if (/^(iyiyim|çok iyiyim|harikayım|süperim)$/.test(low))
+    return { text: 'Bunu duyduğuma sevindim! Bugün güzel bir şey mi oldu? 🌼', m: 4 };
+  if (/^(kötüyüm|iyi değilim|moralim bozuk|üzgünüm)$/.test(low))
+    return { text: 'Üzüldüğünü duyduğuma üzüldüm. İstersen neler olduğunu anlat, seni dinliyorum 🤍', m: 2 };
+
+  const cat = bestChatCategory(low);
+  if (cat) {
+    let pool = (cat.r || []).filter(x => x !== S.lastR);
+    if (!pool.length) pool = cat.r || [];
+    let base = cat.weather ? weatherSentence() : pick(pool);
+    base = base.replace(/\{g\}/g, hello()).replace(/\{f\}/g, F);
+    S.lastR = base;
+    const parts = [base];
+    if (cat.q && cat.q.length && !/[?？]\s*$/.test(base)) {
+      const questions = cat.q.filter(x => x !== S.lastQ);
+      if (questions.length && Math.random() < 0.65) { const next = pick(questions); S.lastQ = next; parts.push(next); }
+    }
+    if (learned) parts.push('Bu söylediğini de hatırlayacağım 💗');
+    return { text: parts.join(' '), m: cat.m || 0, h: cat.h || 0, act: cat.act };
   }
-  const cat = SOHBET.find(c => c.k.test(low));
-  if (!cat) return null;
-  const words = low.split(/\s+/).filter(Boolean).length;
-  let pool = cat.r.filter(x => x !== S.lastR);
-  if (words <= 2) pool = pool.filter(x => x.length < 70) || pool;
-  if (!pool.length) pool = cat.r;
-  let base = pick(pool);
-  if (cat.weather) base = weatherSentence();
-  base = base.replace(/\{g\}/g, hello()).replace(/\{f\}/g, F);
-  S.lastR = base;
-  const parts = [base];
-  if (words >= 15 && Math.random() < 0.35) parts.unshift(pick(['Uzun uzun anlattın, dikkatle dinliyorum.', 'Bunları anlatman hoşuma gitti, devam et.']));
-  let question = null;
-  if (cat.q && cat.q.length && !/\?\s*$/.test(base) && Math.random() < 0.7) {
-    const q = pick(cat.q);
-    if (q !== S.lastQ) { S.lastQ = q; question = q; }
-  }
-  // Sorusu olan cevaba saat/hava notu eklenmez: sohbet sade kalsın
-  if (!question) {
-    if (!cat.weather && Math.random() < 0.3 && weatherTail()) parts.push(weatherTail());
-    else if (Math.random() < 0.25) parts.push(pick(TIME_TAIL[timeOfDay()]));
-  }
-  if (S.m < 30 && Math.random() < 0.3) parts.push('(Ben de biraz hüzünlüyüm 🥺)');
-  if (question) parts.push(question);
-  return { text: parts.join(' '), m: cat.m || 0, h: cat.h || 0, act: cat.act };
+
+  // Yerel hafızadaki ilgi alanına değinen mesajlarda önceki bilgiyi konuşmaya dahil et.
+  const memoryHit = S.localMem.find(x => x.toLocaleLowerCase('tr-TR').split(/\s+/).some(w => w.length > 4 && low.includes(w)));
+  if (memoryHit) return { text: 'Bunu konuşurken daha önce anlattığın şeyi hatırladım: ' + memoryHit + ' Bununla ilgili yeni bir şey mi oldu? 😊', m: 1 };
+
+  if (/[?？]\s*$/.test(text) || /^(ne|neden|nasıl|kim|hangi|kaç|nerede)\b/.test(low))
+    return { text: pick(['Bunu şu an kesin olarak bilmiyorum ama birlikte düşünebiliriz. Biraz daha ayrıntı verir misin? 🤔', 'Güzel bir soru. Tam anlayabilmem için biraz daha bağlam anlatır mısın?', 'Bu konuda emin değilim; yanlış bilgi vermek istemem. Ne hakkında olduğunu biraz açar mısın?']), m: 1 };
+  if (learned) return { text: 'Bunu hafızama ekledim, sonra da hatırlayacağım 💗 Biraz daha anlatır mısın?', m: 1 };
+  return { text: pick(['Seni dinliyorum. Biraz daha anlatır mısın? 😊', 'Bunu biraz açarsan daha iyi anlayabilirim 💗', 'Peki, bu olduğunda sen nasıl hissettin?', 'Anlatmaya devam et, sözünü kesmiyorum 🫶', 'Bunu ilk ne zaman fark ettin?']), m: 1 };
 }
 
 function sendText() {
   const el = $('txt');
-  const text = el.value.trim();
-  if (!text) return;
+  const message = el.value.trim();
+  if (!message) return;
   el.value = '';
-  addLog('me', text);
-  const sr = smartReply(text);
+  addLog('me', message);
+  const reply = smartReply(message);
+  $('opts').innerHTML = '';
+  clearTimeout(nextT);
   setTimeout(() => {
-    if (sr) {
-      if (sr.m) S.m = clamp(S.m + sr.m);
-      if (sr.h) S.h = clamp(S.h + sr.h);
-      say(sr.text, 4000, true);
-      if (sr.act === 'bouquet') showBouquet();
-      after();
-      return;
-    }
-    // Eski kurallar yedek olarak çalışır (Emre, nerde, düşün, anlamsız metin vb.)
-    const rule = CHAT_RULES.find(r => r.k.test(text));
-    if (rule.m) S.m = clamp(S.m + rule.m);
-    if (rule.h) S.h = clamp(S.h + rule.h);
-    say(pick(rule.r), 3500, true);
-    if (rule.act === 'bouquet') showBouquet();
+    if (!reply) return;
+    if (reply.m) S.m = clamp(S.m + reply.m);
+    if (reply.h) S.h = clamp(S.h + reply.h);
+    say(reply.text, 4500, true);
+    chatRemember(message, reply.text);
+    if (reply.act === 'bouquet') showBouquet();
     after();
-  }, 600);
+  }, 350 + Math.min(message.length * 4, 450));
 }
 $('txt').addEventListener('keydown', e => { if (e.key === 'Enter') sendText(); });
 
