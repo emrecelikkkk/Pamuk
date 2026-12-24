@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pamuk 🫧 - Ayşe Hümeyra için</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;background:linear-gradient(160deg,#ffd6e8,#c9e4ff 60%,#e4d4ff);color:#3a2e4f;display:flex;flex-direction:column;align-items:center;padding:12px 12px 28px;overflow-x:hidden}
+#top{width:100%;max-width:420px;display:flex;justify-content:space-between;align-items:flex-start;padding:6px}
+#clock{font-size:28px;font-weight:700}
+#date{font-size:12px;opacity:.7;text-transform:capitalize}
+#weather{text-align:right;font-size:13px;line-height:1.35}
+#wTemp{font-size:20px;font-weight:700}
+#advice{font-size:12px;background:rgba(255,255,255,.65);border-radius:10px;padding:4px 8px;margin-top:4px;display:inline-block;max-width:200px;text-align:left}
+#petWrap{position:relative;width:260px;height:260px;margin-top:8px}
+#bubble{position:absolute;top:-4px;left:50%;transform:translateX(-50%);background:#fff;padding:8px 14px;border-radius:16px;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,.1);text-align:center;opacity:0;transition:opacity .3s;white-space:nowrap;z-index:2;max-width:320px;overflow:hidden;text-overflow:ellipsis}
+#bubble.show{opacity:1}
+#petBox{position:absolute;left:20px;top:30px;width:220px;height:220px;animation:bob 2.4s ease-in-out infinite}
+#pet{width:220px;height:220px;cursor:pointer}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px) rotate(-4deg)}75%{transform:translateX(10px) rotate(4deg)}}
+.shake{animation:shake .5s}
+.heart{position:absolute;font-size:22px;pointer-events:none;animation:float 1.2s ease-out forwards}
+@keyframes float{to{transform:translateY(-70px) scale(1.2);opacity:0}}
+#fx{position:absolute;inset:0;pointer-events:none}
+#status{margin-top:4px;font-weight:600;font-size:14px;min-height:20px}
+button{font:inherit;border:0;border-radius:16px;padding:12px 14px;background:#fff;color:#3a2e4f;box-shadow:0 4px 0 rgba(0,0,0,.08);cursor:pointer;font-weight:600}
+button:active{transform:translateY(3px);box-shadow:none}
+button:disabled{opacity:.6;cursor:default}
+#actions{display:flex;gap:8px;margin-top:10px;width:100%;max-width:420px}
+#actions button{flex:1;font-size:14px;padding:12px 6px}
+.card{width:100%;max-width:420px;background:rgba(255,255,255,.7);border-radius:20px;padding:14px;margin-top:12px}
+.bar{display:flex;align-items:center;gap:8px;font-size:13px;margin:6px 0}
+.bar span{width:110px}
+.track{flex:1;height:12px;background:#fff;border-radius:8px;overflow:hidden}
+.fill{height:100%;width:0;transition:width .5s}
+#log{height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-right:4px}
+.msg{max-width:82%;padding:8px 12px;border-radius:14px;font-size:14px;line-height:1.4}
+.msg.pet{background:#fff;align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:#c9b6ff;align-self:flex-end;border-bottom-right-radius:4px}
+.empty{font-size:13px;opacity:.6;text-align:center;margin:auto}
+#opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#opts button{flex:1 1 auto;font-size:14px;padding:10px}
+#chatTitle{font-weight:700;margin-bottom:8px}
+.ghost{margin-top:14px;background:transparent;box-shadow:none;border:2px dashed #9b86c9}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(140px);background:#3a2e4f;color:#fff;padding:12px 18px;border-radius:14px;transition:transform .4s;max-width:90%;text-align:center;font-size:14px;z-index:30}
+#toast.show{transform:translateX(-50%) translateY(0)}
+#modal{position:fixed;inset:0;background:rgba(58,46,79,.45);display:none;align-items:center;justify-content:center;z-index:20;padding:20px}
+#modal.open{display:flex}
+.sheet{background:#fff8fb;border-radius:24px;padding:18px;max-width:340px;width:100%;text-align:center;animation:pop .4s}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1)}}
+#bq svg{width:240px;height:260px}
+#bqTxt{font-weight:700;font-size:16px;margin:6px 0 10px}
+#bqNote{font-size:14px;line-height:1.45;margin-bottom:12px;background:#fff;border-radius:14px;padding:10px}
+.row{display:flex;gap:8px}
+.row button{flex:1}
+</style>
+</head>
+<body>
+
+<div id="top">
+  <div>
+    <div id="clock">--:--</div>
+    <div id="date"></div>
+  </div>
+  <div id="weather">
+    <div><span id="wIcon">⛅</span> <span id="wTemp">--°C</span></div>
+    <div id="wDesc">Konum alınıyor…</div>
+    <div id="advice"></div>
+  </div>
+</div>
+
+<div id="petWrap">
+  <div id="bubble"></div>
+  <div id="petBox">
+    <svg id="pet" viewBox="0 0 200 200">
+      <path id="petBody" d="M100 28 C160 28 176 84 173 120 C170 166 136 180 100 180 C64 180 30 166 27 120 C24 84 40 28 100 28Z" style="fill:#ffb3d1"/>
+      <ellipse cx="60" cy="118" rx="11" ry="7" fill="#ff7aa8" opacity=".55"/>
+      <ellipse cx="140" cy="118" rx="11" ry="7" fill="#ff7aa8" opacity=".55"/>
+      <ellipse class="eye" cx="76" cy="96" rx="9" ry="13" fill="#3a2e4f"/>
+      <ellipse class="eye" cx="124" cy="96" rx="9" ry="13" fill="#3a2e4f"/>
+      <circle cx="79" cy="91" r="3" fill="#fff"/>
+      <circle cx="127" cy="91" r="3" fill="#fff"/>
+      <g id="brows" style="opacity:0;stroke:#3a2e4f;stroke-width:5;stroke-linecap:round">
+        <path d="M60 72 L86 80"/>
+        <path d="M140 72 L114 80"/>
+      </g>
+      <g id="sadBrows" style="opacity:0;stroke:#3a2e4f;stroke-width:4;stroke-linecap:round">
+        <path d="M62 80 L86 73"/>
+        <path d="M138 80 L114 73"/>
+      </g>
+      <g id="tears" style="opacity:0">
+        <path d="M70 110 Q66 120 70 124 Q74 120 70 110Z" fill="#8ecbff"/>
+        <path d="M130 110 Q126 120 130 124 Q134 120 130 110Z" fill="#8ecbff"/>
+      </g>
+      <path id="mouth" d="M84 124 Q100 142 116 124" fill="none" stroke="#3a2e4f" stroke-width="4.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div id="fx"></div>
+</div>
+
+<div id="status"></div>
+
+<div id="actions">
+  <button onclick="pet()">🤗 Sev</button>
+  <button onclick="slap()">👋 Tokat</button>
+  <button onclick="feed()">🍎 Besle</button>
+  <button onclick="showBouquet()">💐 Buket</button>
+</div>
+
+<div class="card" id="bars">
+  <div class="bar"><span>🍎 Açlık</span><div class="track"><div id="hBar" class="fill" style="background:#ff9f5a"></div></div></div>
+  <div class="bar"><span>💗 Mutluluk</span><div class="track"><div id="mBar" class="fill" style="background:#ff6fa5"></div></div></div>
+</div>
+
+<div class="card">
+  <div id="chatTitle">💬 Pamuk ile sohbet</div>
+  <div id="log"></div>
+  <div id="opts"></div>
+</div>
+
+<button id="notifBtn" class="ghost">🔔 Su hatırlatıcısını aç</button>
+
+<div id="modal" onclick="if(event.target.id==='modal')closeModal()">
+  <div class="sheet">
+    <div id="bq"></div>
+    <div id="bqTxt"></div>
+    <div id="bqNote"></div>
+    <div class="row">
+      <button onclick="showBouquet()">Başka buket 💐</button>
+      <button onclick="closeModal()">Kapat 🌷</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = v => Math.max(0, Math.min(100, v));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const F = 'Ayşe Hümeyra'; // arkadaşının adı
+const RATE = { hunger: 0.25, happy: 0.08 }; // dakika başına değişim
+const WATER = ['09:00', '11:00', '13:00', '15:00', '17:00', '19:00', '21:00'];
+const SAD_MS = 90 * 1000; // tokattan sonra üzgün kalma süresi
+
+// Farklı buket tarzları
+const BOUQUETS = [
+  { name: 'Pembe rüya', flowers: ['#ffd1e0', '#fff0f5', '#ffc2d9', '#ffe0ec', '#fff0f5'], wrap: '#d9f5e4', ribbon: '#ff6fa5',
+    note: `Sevgili ${F}, bu pembe buketi sana Pamuk'tan getirdim. Her sabah yüzünde bir gülümseme olsun 🌷` },
+  { name: 'Gece ve gün', flowers: ['#f3e8ff', '#e9d5ff', '#fde68a', '#fff7d6', '#e9d5ff'], wrap: '#e0e7ff', ribbon: '#9b86c9',
+    note: `${F}, gece gökyüzü kadar güzel bir günün olsun. Bu buket senin için ✨` },
+  { name: 'Güneş', flowers: ['#ffe9a8', '#fff4c2', '#ffd27a', '#ffe9a8', '#fff4c2'], wrap: '#fde9c8', ribbon: '#ff9b54',
+    note: `${F}, sana güneş gibi bir buket yolladım. Bugün bol bol gülümse ☀️` },
+  { name: 'Gökkuşağı', flowers: ['#ffd1e0', '#fde68a', '#c4f1d8', '#cfe2ff', '#e9d5ff'], wrap: '#e6f7ff', ribbon: '#ff6fa5',
+    note: `${F}, renkli bir gün dilerim! Seni çok seviyorum 🌈` }
+];
+
+// Sohbet konuları: her seçenek Pamuk'un cevabını ve etkisini taşır
+const TOPICS = [
+  { q: `${hello()} ${F}! Bugün nasılsın? 😊`, opts: [
+    { l: '😊 İyiyim', r: 'Harika! Ben de seninle çok mutluyum 💖', m: 8 },
+    { l: '😢 Kötüyüm', r: 'Üzülme... sana minik bir sarılma yolluyorum 🤗', m: 6 },
+    { l: '😴 Yorgunum', r: 'Biraz dinlen, ben yanında uyuyayım 😴', h: -10 } ] },
+  { q: 'Bugün ne yedin? 🍽️', opts: [
+    { l: 'Ev yemeği', r: 'Ev yemeği en güzeli! 🥘', m: 4 },
+    { l: 'Dışarıda', r: 'Afiyet olsun! Bana da bir şeyler getirsene 😋', h: 10 },
+    { l: 'Atıştırdım', r: 'Atıştırmalık da keyifli ama bir de sağlıklı bir şey ye 🍎', h: 5 } ] },
+  { q: 'Son zamanlarda en çok hangi şarkıyı dinliyorsun? 🎵', opts: [
+    { l: 'Pop', r: 'Hadi bir dans edelim! 💃', m: 6 },
+    { l: 'Akustik', r: 'Sakin müzikler ruhu dinlendirir 🎸', m: 4 },
+    { l: 'Hiç dinlemedim', r: 'O zaman birlikte bir şarkı seçelim 🎶', m: 3 } ] },
+  { q: 'Seni en çok neyin mutlu ettiğini bilmek isterim 🌈', opts: [
+    { l: 'Dostlarım', r: 'Dostlar en değerli hazine ✨', m: 8 },
+    { l: 'Doğa', r: 'Doğa gerçekten iyi geliyor 🌿', m: 6 },
+    { l: 'Küçük şeyler', r: 'Küçük şeyler en büyük mutluluk 🌼', m: 5 } ] },
+  { q: 'Bugün su içtin mi? 💧', opts: [
+    { l: 'Evet 💧', r: 'Süpersin! Bir de benim için iç 😄', m: 6 },
+    { l: 'Unuttum 😅', r: 'Hadi şimdi bir bardak su! Ben bekliyorum 💧', m: 0 } ] },
+  { q: 'Hayalin ne? Söyle bana ✨', opts: [
+    { l: 'Seyahat', r: 'Bir gün birlikte gidelim, söz! 🧳', m: 8 },
+    { l: 'Kendi işim', r: 'Harika bir hayal, hep destekleyeceğim 🚀', m: 6 },
+    { l: 'Sürpriz', r: 'Gizli kalsın, ama ben çok heyecanlandım 🤫', m: 5 } ] },
+  { q: `${F}, sana bir sürpriz yapabilir miyim? 🌷`, opts: [
+    { l: 'Tabii!', r: 'Hemen bir buket hazırlıyorum 💐', act: 'bouquet' },
+    { l: 'Sonra olsun', r: 'Tamam, bekliyorum 🤗', m: 2 } ] },
+  { q: `${F}, sana bir buket daha yapayım mı? 💐`, opts: [
+    { l: 'Evet!', r: 'Bu sefer farklı renklerde yapıyorum 🌸', act: 'bouquet' },
+    { l: 'Hayır', r: 'Tamam, sonra da olur 😊', m: 0 } ] }
+];
+
+let S = { h: 30, m: 70, t: Date.now(), log: [], used: [], bq: 0, sad: 0 };
+let angry = false, angryT, sayT, toastT, nextT, lastWater = '', pendingTopic = null;
+
+try { Object.assign(S, JSON.parse(localStorage.getItem('pamuk') || '{}')); } catch (e) {}
+{
+  const mins = Math.min((Date.now() - S.t) / 60000, 720);
+  S.h = clamp(S.h + mins * RATE.hunger);
+  S.m = clamp(S.m - mins * RATE.happy);
+}
+
+function hello() {
+  const h = new Date().getHours();
+  return h < 12 ? 'Günaydın' : h < 18 ? 'Merhaba' : 'İyi akşamlar';
+}
+
+function save() {
+  S.t = Date.now();
+  try { localStorage.setItem('pamuk', JSON.stringify(S)); } catch (e) {}
+}
+
+function after() { save(); render(); }
+
+function isSad() { return Date.now() < (S.sad || 0); }
+
+function render() {
+  const sad = isSad();
+  $('hBar').style.width = S.h + '%';
+  $('mBar').style.width = S.m + '%';
+  $('petBody').style.fill = angry ? '#ffb3d1' : sad ? '#b7c3dd' : S.m > 60 ? '#ffb3d1' : S.m > 30 ? '#c8b6ff' : '#aab4d4';
+  $('mouth').setAttribute('d',
+    sad ? 'M84 140 Q100 118 116 140' :
+    S.m > 60 ? 'M84 124 Q100 142 116 124' :
+    S.m > 30 ? 'M88 130 Q100 134 112 130' :
+               'M84 138 Q100 124 116 138');
+  $('brows').style.opacity = angry ? 1 : 0;
+  $('sadBrows').style.opacity = (sad && !angry) ? 1 : 0;
+  $('tears').style.opacity = sad ? 1 : 0;
+  $('status').textContent =
+    angry ? 'Kızgın 😤' :
+    sad ? 'Üzgün 😢 (biraz sev onu)' :
+    S.h > 65 ? 'Acıktı 😋' :
+    S.m < 30 ? 'Canı sıkkın 🥺' :
+    S.m > 60 ? 'Çok mutlu ✨' : 'İdare ediyor 🙂';
+}
+
+// Sohbet günlüğü
+function addLog(who, text) {
+  S.log.push({ w: who, t: text });
+  if (S.log.length > 60) S.log.shift();
+  renderLog();
+}
+
+function renderLog() {
+  const box = $('log');
+  box.innerHTML = '';
+  if (!S.log.length) {
+    const e = document.createElement('div');
+    e.className = 'empty';
+    e.textContent = 'Pamuk seninle konuşmak için sabırsızlanıyor…';
+    box.appendChild(e);
+    return;
+  }
+  S.log.forEach(e => {
+    const d = document.createElement('div');
+    d.className = 'msg ' + (e.w === 'p' ? 'pet' : 'me');
+    d.textContent = e.t;
+    box.appendChild(d);
+  });
+  box.scrollTop = box.scrollHeight;
+}
+
+// Balonda kısa söz; sohbet günlüğüne de yazılır
+function say(text, ms = 2800) {
+  const b = $('bubble');
+  b.textContent = text;
+  b.classList.add('show');
+  clearTimeout(sayT);
+  sayT = setTimeout(() => b.classList.remove('show'), ms);
+  addLog('p', text);
+}
+
+function hearts(n = 5) {
+  const fx = $('fx');
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('span');
+    s.className = 'heart';
+    s.textContent = pick(['💗', '💖', '✨', '💕']);
+    s.style.left = (30 + Math.random() * 40) + '%';
+    s.style.top = '45%';
+    fx.appendChild(s);
+    setTimeout(() => s.remove(), 1300);
+  }
+}
+
+function pet() {
+  if (isSad()) {
+    S.sad = 0;
+    S.m = clamp(S.m + 15);
+    hearts(7);
+    say('Teşekkürler... şimdi biraz iyi hissediyorum 🥹');
+  } else {
+    S.m = clamp(S.m + 12);
+    hearts();
+    say(pick(['Mmm, çok güzel 💕', `${F}, seni çok seviyorum!`, 'Bir daha sar beni 🤗']));
+  }
+  after();
+}
+
+function slap() {
+  S.m = clamp(S.m - 12);
+  S.sad = Date.now() + SAD_MS; // tokattan sonra üzgün kalır
+  angry = true;
+  const p = $('pet');
+  p.classList.remove('shake');
+  void p.offsetWidth;
+  p.classList.add('shake');
+  setTimeout(() => p.classList.remove('shake'), 500);
+  clearTimeout(angryT);
+  angryT = setTimeout(() => { angry = false; render(); }, 2500);
+  say(pick(['Aaay! Neden vurdun? 😭', `${F}, bu canımı acıttı... 😢`, 'Ağlıyorum şimdi... 💧']));
+  after();
+}
+
+function feed() {
+  if (S.h < 8) { say('Tokum artık, çok yeme 😅'); return; }
+  S.h = clamp(S.h - 35);
+  S.m = clamp(S.m + 4);
+  if (isSad()) { S.sad = 0; say('Yemek iyi geldi, yüzüm güldü 😋'); }
+  else say(pick(['Nyam nyam! 🍎', 'Çok lezzetli! 😋']));
+  after();
+}
+
+$('pet').onclick = pet;
+
+// Sohbet konusu sor
+function askTopic() {
+  if (pendingTopic) return;
+  if (S.used.length >= TOPICS.length) S.used = [];
+  const free = TOPICS.map((_, i) => i).filter(i => !S.used.includes(i));
+  const i = pick(free);
+  S.used.push(i);
+  const topic = TOPICS[i];
+  pendingTopic = topic;
+  addLog('p', topic.q);
+  const box = $('opts');
+  box.innerHTML = '';
+  topic.opts.forEach(o => {
+    const b = document.createElement('button');
+    b.textContent = o.l;
+    b.onclick = () => answer(o);
+    box.appendChild(b);
+  });
+  save();
+}
+
+function answer(o) {
+  addLog('me', o.l);
+  $('opts').innerHTML = '';
+  pendingTopic = null;
+  if (o.m) S.m = clamp(S.m + o.m);
+  if (o.h) S.h = clamp(S.h + o.h);
+  if (o.act === 'bouquet') { showBouquet(); say(o.r, 3000); }
+  else { say(o.r, 3500); }
+  after();
+  clearTimeout(nextT);
+  nextT = setTimeout(askTopic, 4 * 60 * 1000);
+}
+
+// Lilyum buketi
+function lily(x, y, r, c) {
+  let s = `<g transform="translate(${x},${y})">`;
+  for (let i = 0; i < 6; i++) {
+    s += `<ellipse cx="0" cy="${-r / 2}" rx="${r * 0.26}" ry="${r * 0.52}" transform="rotate(${i * 60})" fill="${c}" stroke="#e0609a" stroke-width="1"/>`;
+  }
+  for (let i = 0; i < 6; i++) {
+    const a = i * 60 * Math.PI / 180;
+    s += `<line x1="0" y1="0" x2="${Math.cos(a) * r * 0.42}" y2="${Math.sin(a) * r * 0.42}" stroke="#b0245a" stroke-width="1.5"/>`;
+    s += `<circle cx="${Math.cos(a) * r * 0.45}" cy="${Math.sin(a) * r * 0.45}" r="2" fill="#8a1a45"/>`;
+  }
+  s += `<circle r="${r * 0.12}" fill="#ffb347"/></g>`;
+  return s;
+}
+
+function bouquetSVG(b) {
+  const f = b.flowers;
+  return `<svg viewBox="0 0 240 260" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#6fbf8c" stroke-width="3" fill="none">
+      <line x1="120" y1="200" x2="120" y2="70"/>
+      <line x1="120" y1="200" x2="72" y2="105"/>
+      <line x1="120" y1="200" x2="168" y2="105"/>
+      <line x1="120" y1="200" x2="100" y2="58"/>
+      <line x1="120" y1="200" x2="142" y2="56"/>
+    </g>
+    <ellipse cx="92" cy="160" rx="22" ry="8" transform="rotate(-35 92 160)" fill="#7fcf9a"/>
+    <ellipse cx="150" cy="150" rx="22" ry="8" transform="rotate(35 150 150)" fill="#7fcf9a"/>
+    ${lily(120, 70, 42, f[0])}
+    ${lily(72, 105, 36, f[1])}
+    ${lily(168, 105, 36, f[2])}
+    ${lily(100, 58, 30, f[3])}
+    ${lily(142, 56, 30, f[4])}
+    <path d="M70 250 L120 150 L170 250 Z" fill="${b.wrap}" stroke="#9bd9b5" stroke-width="2" opacity=".95"/>
+    <path d="M70 250 L120 150 L120 250 Z" fill="#000" opacity=".06"/>
+    <path d="M110 205 Q120 190 130 205 Q120 214 110 205Z" fill="${b.ribbon}"/>
+    <path d="M120 207 Q104 225 96 214" stroke="${b.ribbon}" stroke-width="3" fill="none"/>
+    <path d="M120 207 Q136 225 144 214" stroke="${b.ribbon}" stroke-width="3" fill="none"/>
+  </svg>`;
+}
+
+function showBouquet() {
+  const b = BOUQUETS[(S.bq || 0) % BOUQUETS.length];
+  S.bq = (S.bq || 0) + 1;
+  $('bq').innerHTML = bouquetSVG(b);
+  $('bqTxt').textContent = `${F} için ${b.name} buketi 💐`;
+  $('bqNote').textContent = b.note;
+  $('modal').classList.add('open');
+  S.m = clamp(S.m + 10);
+  if (isSad()) S.sad = 0; // buket de üzüntüyü dağıtır
+  after();
+}
+
+function closeModal() { $('modal').classList.remove('open'); }
+
+// Acıkma ve kendiliğinden konuşma
+setInterval(() => {
+  if (pendingTopic) return;
+  if (isSad()) say(`${F}, bana biraz sarılır mısın? 🥺`);
+  else if (S.h > 65) say(`${F}, acıktın mı benim? 🍎 Bana bir şey ver!`);
+  else if (S.m < 30) say(`${F}, canım sıkkın, biraz sev 🥺`);
+  else say(pick([`${F}, bugün güzel bir gün ☀️`, 'Bana bir bak! 👀', 'Hadi bir oyun oynayalım 🎈']));
+}, 90000);
+
+// Zamanla açlık artar, mutluluk azalır
+setInterval(() => {
+  S.h = clamp(S.h + RATE.hunger / 2);
+  S.m = clamp(S.m - RATE.happy / 2);
+  after();
+}, 30000);
+
+// Saat
+function clock() {
+  const d = new Date();
+  $('clock').textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  $('date').textContent = d.toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
+}
+clock();
+setInterval(clock, 1000);
+
+// Bildirimler ve su hatırlatıcısı
+function toast(msg) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => el.classList.remove('show'), 4000);
+}
+
+function notify(title, body) {
+  toast(title + ' ' + body);
+  if ('Notification' in window && Notification.permission === 'granted') {
+    try { new Notification(title, { body }); } catch (e) {}
+  }
+}
+
+function refreshNotifBtn() {
+  const b = $('notifBtn');
+  if (!('Notification' in window)) { b.style.display = 'none'; return; }
+  if (Notification.permission === 'granted') { b.textContent = '🔔 Su hatırlatıcısı açık'; b.disabled = true; }
+  else if (Notification.permission === 'denied') { b.textContent = '🔕 Bildirimler engelli (tarayıcı ayarlarından açın)'; b.disabled = true; }
+}
+
+$('notifBtn').onclick = async () => {
+  const r = await Notification.requestPermission();
+  refreshNotifBtn();
+  if (r === 'granted') notify('💧 Harika!', 'Su hatırlatıcıları açıldı.');
+};
+
+setInterval(() => {
+  const d = new Date();
+  const hm = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  const key = d.toDateString() + hm;
+  if (WATER.includes(hm) && key !== lastWater) {
+    lastWater = key;
+    notify('💧 Su zamanı!', `${F}, bir bardak su iç. Pamuk seni bekliyor.`);
+  }
+}, 20000);
+
+// Hava durumu ve kıyafet önerisi
+function weatherIcon(code, isDay) {
+  if (code === 0) return isDay ? '☀️' : '🌙';
+  if (code <= 3) return '⛅';
+  if (code === 45 || code === 48) return '🌫️';
+  if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return '🌧️';
+  if ((code >= 71 && code <= 77) || code === 85 || code === 86) return '❄️';
+  if (code >= 95) return '⛈️';
+  return '☁️';
+}
+
+function weatherDesc(code) {
+  if (code === 0) return 'Açık';
+  if (code <= 3) return 'Bulutlu';
+  if (code === 45 || code === 48) return 'Sisli';
+  if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return 'Yağmurlu';
+  if ((code >= 71 && code <= 77) || code === 85 || code === 86) return 'Karlı';
+  if (code >= 95) return 'Fırtınalı';
+  return 'Kapalı';
+}
+
+function clothing(t, code) {
+  let a;
+  if (t <= 0) a = 'Kalın mont, bere ve eldiven 🧤';
+  else if (t < 10) a = 'Kalın mont ve kazak 🧥';
+  else if (t < 17) a = 'Hırka ya da ince mont 🧶';
+  else if (t < 24) a = 'Uzun kollu ya da ince ceket 👕';
+  else if (t < 30) a = 'Tişört ve şort, bol su iç 😎';
+  else a = 'Çok sıcak! Hafif giysiler ve gölge 🥵';
+  if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95) a += ' · Şemsiye al ☂️';
+  return a;
+}
+
+async function weather(lat, lon) {
+  try {
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,is_day&timezone=auto`);
+    const j = await r.json();
+    const c = j.current;
+    const t = Math.round(c.temperature_2m);
+    $('wIcon').textContent = weatherIcon(c.weather_code, c.is_day);
+    $('wTemp').textContent = t + '°C';
+    $('wDesc').textContent = weatherDesc(c.weather_code);
+    $('advice').textContent = clothing(t, c.weather_code);
+  } catch (e) {
+    $('wDesc').textContent = 'Hava alınamadı';
+  }
+}
+
+if (navigator.geolocation) {
+  navigator.geolocation.getCurrentPosition(
+    p => weather(p.coords.latitude, p.coords.longitude),
+    () => weather(41.01, 28.98),
+    { timeout: 6000, maximumAge: 600000 }
+  );
+} else {
+  weather(41.01, 28.98);
+}
+
+// Başlangıç
+refreshNotifBtn();
+renderLog();
+render();
+setTimeout(() => { if (!pendingTopic) askTopic(); }, 1500);
+</script>
+</body>
+</html>
