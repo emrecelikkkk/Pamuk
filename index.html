@@ -52,10 +52,7 @@ button:disabled{opacity:.6;cursor:default}
 #opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 #opts button{flex:1 1 auto;font-size:14px;padding:10px}
 #chatTitle{font-weight:700;margin-bottom:8px}
-#chatTools{display:flex;gap:7px;margin:0 0 9px}
-#chatTools button{font-size:12px;padding:8px 10px;background:rgba(255,255,255,.85);box-shadow:none;border:1px solid rgba(155,134,201,.25)}
-#chatHint{font-size:11px;opacity:.62;margin:0 0 8px}
-#typing{font-size:12px;opacity:.65;min-height:17px;margin-top:4px}
+#chatHint{font-size:11px;opacity:.62;margin:-3px 0 8px}
 #inp{display:flex;gap:8px;margin-top:10px}
 #inp input{flex:1;min-width:0;font:inherit;border:0;border-radius:14px;padding:10px 12px;background:#fff;color:#3a2e4f;outline:none;user-select:text}
 #inp button{padding:10px 14px}
@@ -161,13 +158,8 @@ button:disabled{opacity:.6;cursor:default}
 
 <div class="card">
   <div id="chatTitle">💬 Pamuk ile sohbet</div>
-  <div id="chatTools">
-    <button type="button" onclick="newChatTopic()">💭 Yeni konu</button>
-    <button type="button" onclick="clearChat()">🧹 Sohbeti temizle</button>
-  </div>
-  <div id="chatHint">İstediğini yazabilirsin; Pamuk konuşmanın önceki mesajlarını da dikkate almaya çalışır.</div>
-  <div id="log" aria-live="polite"></div>
-  <div id="typing"></div>
+  <div id="chatHint">İnternetsiz sohbet · Pamuk önemli paylaşımlarını bu cihazda hatırlar.</div>
+  <div id="log"></div>
   <div id="opts"></div>
   <div id="inp"><input id="txt" maxlength="500" autocomplete="off" placeholder="Pamuk'a bir şey yaz…"><button onclick="sendText()">Gönder</button></div>
 </div>
@@ -246,10 +238,12 @@ const TOPICS = [
     { l: 'Hayır', r: 'Tamam, sonra da olur 😊', m: 0 } ] }
 ];
 
-let S = { h: 30, m: 70, t: Date.now(), log: [], used: [], bq: 0, sad: 0 };
+let S = { h: 30, m: 70, t: Date.now(), log: [], used: [], bq: 0, sad: 0, localMem: [], chatContext: [] };
 let angry = false, angryT, sayT, toastT, nextT, lastWater = '', pendingTopic = null;
 
 try { Object.assign(S, JSON.parse(localStorage.getItem('pamuk') || '{}')); } catch (e) {}
+S.localMem = Array.isArray(S.localMem) ? S.localMem.slice(-20) : [];
+S.chatContext = Array.isArray(S.chatContext) ? S.chatContext.slice(-12) : [];
 {
   const mins = Math.min((Date.now() - S.t) / 60000, 720);
   S.h = clamp(S.h + mins * RATE.hunger);
@@ -563,169 +557,171 @@ function weatherSentence() {
   if (c === 0) return `Hava ${t}° ve açık, güzel bir gün ☀️`;
   return `Hava ${t}°, ılık ve bulutlu 🌤️`;
 }
-function normalizeChatText(value) {
+// Pamuk'un sohbet motoru tamamen cihazda çalışır. Harici API, sunucu veya internet isteği kullanmaz.
+function chatNormalize(value) {
   return String(value || '').toLocaleLowerCase('tr-TR')
-    .replace(/[’‘`]/g, "'")
-    .replace(/[.,!;:()[\]{}"“”]/g, ' ')
+    .replace(/[’‘`]/g, "'").replace(/[.,!;:()[\]{}"“”]/g, ' ')
     .replace(/\s+/g, ' ').trim();
 }
 
-function rememberChatTurn(userText, botText) {
-  S.chatContext = Array.isArray(S.chatContext) ? S.chatContext : [];
-  S.chatContext.push({ user: userText.slice(0, 500), bot: botText.slice(0, 500), at: Date.now() });
-  if (S.chatContext.length > 8) S.chatContext.shift();
-  S.lastUserText = userText.slice(0, 500);
+function chatRemember(text, reply) {
+  S.chatContext.push({ user: String(text).slice(0, 500), bot: String(reply).slice(0, 500), at: Date.now() });
+  S.chatContext = S.chatContext.slice(-12);
 }
 
-function latestBotQuestion() {
-  const history = S.chatContext || [];
-  for (let i = history.length - 1; i >= 0; i--) {
-    if (/[?？]\s*$/.test(history[i].bot)) return history[i].bot;
-  }
-  return '';
+function addLocalMemory(fact) {
+  if (!fact) return false;
+  const normalized = chatNormalize(fact);
+  if (!normalized || S.localMem.some(x => chatNormalize(x) === normalized)) return false;
+  S.localMem.push(fact);
+  S.localMem = S.localMem.slice(-20);
+  save();
+  return true;
 }
 
-function contextualShortReply(text) {
-  const low = normalizeChatText(text);
-  const q = latestBotQuestion();
-  if (!q || !low || low.length > 90) return null;
+// Yalnızca sohbet içinde açıkça söylenen, sıradan tercih ve tanışma bilgileri saklanır.
+// Sağlık, din, siyaset, kimlik gibi hassas konular otomatik hafızaya alınmaz.
+function learnLocalMemory(text) {
+  const t = String(text || '').trim();
+  let m;
+  if ((m = t.match(/\b(?:benim adım|adım)\s+([\p{L}][\p{L}'-]{1,24})/iu)))
+    return addLocalMemory('Kullanıcının adı ' + m[1] + '.');
+  if ((m = t.match(/\b(?:en sevdiğim|favori(?:m)?|en çok sevdiğim)\s+(şey|renk|yemek|film|dizi|şarkı|müzik|oyun|kitap|hayvan|şehir|hobi)?\s*(?:ise|:)?\s*(.{2,55})$/iu)))
+    return addLocalMemory('Favorisi: ' + (m[1] ? m[1] + ' — ' : '') + m[2].replace(/[.!?]+$/, '') + '.');
+  if ((m = t.match(/\b(?:ben|benim)\s+([\p{L} ]{2,24})\s+(?:seviyorum|çok seviyorum|bayılıyorum)\b/iu)))
+    return addLocalMemory('Sevdiği şey: ' + m[1].trim() + '.');
+  if ((m = t.match(/\b(?:hobim|ilgi alanım)\s+(?:ise\s+)?(.{2,60})$/iu)))
+    return addLocalMemory('Hobisi: ' + m[1].replace(/[.!?]+$/, '') + '.');
+  if ((m = t.match(/\b(?:ben|benim)\s+(?:şu an )?(?:[a-zçğıöşü]+ )?(?:öğrenciyim|öğretmenim|mühendisim|tasarımcıyım|yazılımcıyım|çalışıyorum)\b/iu)))
+    return addLocalMemory('Kullanıcının paylaştığı meslek/eğitim bilgisi: ' + m[0] + '.');
+  return false;
+}
 
-  if (/^(evet|evt|olur|tabii|tabiki|kesinlikle|elbette|aynen|tamam|peki|isterim|hadi|olabilir)( ya)?$/.test(low)) {
-    return pick([
-      'O zaman anlat bakalım, seni dinliyorum 😊',
-      'Tamam, bunu birlikte konuşalım 💗',
-      'Güzel! Peki bunun en sevdiğin tarafı ne?',
-      'Harika, biraz daha anlatır mısın? 🫧'
-    ]);
+function memoryReply(text) {
+  const q = chatNormalize(text);
+  if (/^(hafızanı sil|hafızanı unut|hatıralarını sil|beni unut|hafızayı temizle)$/.test(q)) {
+    S.localMem = [];
+    S.chatContext = [];
+    save();
+    return 'Tamam, bu cihazda sakladığım kişisel notları temizledim. Sohbet geçmişin ayrı duruyor; istersen onu da ayrıca temizleyebilirsin 🤍';
   }
-  if (/^(hayır|hayir|yok|yok ya|olmaz|istemem|istemiyorum|bilmiyorum|emin değilim)$/.test(low)) {
-    return pick([
-      'Sorun değil, seni zorlamam. Başka bir şey konuşabiliriz 🤍',
-      'Peki, bunu geçelim. Aklında başka ne var?',
-      'Tamamdır. İstersen sadece gününden bahsedebilirsin 🌷'
-    ]);
+  if (/bunu hatırla|aklında tut|unutma bunu/.test(q)) {
+    const previous = S.log.filter(x => x.w === 'me').slice(-2, -1)[0];
+    if (previous && addLocalMemory(previous.t)) return 'Tamam, söylediğini bu cihazdaki hafızama ekledim. İnternet olmasa da hatırlayacağım 💗';
+    return 'Elbette. Hatırlamamı istediğin bilgiyi bir cümleyle tekrar yazar mısın?';
   }
-  if (/^(bilmiyorum|fark etmez|herhangi|sen seç|sen bilirsin)$/.test(low)) {
-    return 'O zaman küçük bir şey sorayım: Bugün seni gülümseten bir an oldu mu? 😊';
+  if (/ne hatırlıyorsun|beni tanıyor musun|benim hakkımda ne biliyorsun|hafızanda ne var|neleri biliyorsun/.test(q)) {
+    if (!S.localMem.length) return 'Henüz senin hakkında kaydettiğim bir not yok. Bana sevdiğin şeyleri veya hobilerini anlatırsan, bu cihazda hatırlayabilirim 🌷';
+    return 'Şimdiye kadar bana anlattıklarından hatırladıklarım: ' + S.localMem.slice(-8).join(' ') + ' İstersen bunları düzeltebilir ya da “hafızanı sil” diyebilirsin 💗';
+  }
+  if (/adım ne|ismim ne|benim adım ne/.test(q)) {
+    const name = S.localMem.find(x => x.startsWith('Kullanıcının adı '));
+    return name ? name.replace('Kullanıcının adı ', 'Adının ').replace(/\.$/, ' olduğunu hatırlıyorum 😊') : 'Adını henüz hafızama kaydetmemişim. Bana “Benim adım …” diye söyleyebilirsin 🌸';
+  }
+  if (/en sevdiğim|favorim|neyi seviyorum|nelerden hoşlanıyorum/.test(q)) {
+    const favs = S.localMem.filter(x => /Favorisi:|Sevdiği şey:/.test(x));
+    return favs.length ? 'Bana daha önce şunları anlatmıştın: ' + favs.join(' ') : 'Favorilerini henüz öğrenemedim. Bana anlat, bir dahaki sefere hatırlayayım 💕';
   }
   return null;
 }
 
+function bestChatCategory(low) {
+  let best = null, bestScore = 0;
+  for (const cat of SOHBET) {
+    if (!cat.k) continue;
+    cat.k.lastIndex = 0;
+    if (!cat.k.test(low)) continue;
+    // Birden fazla konu eşleştiğinde en belirgin/uzun ifadeyi içeren kategori öne çıkar.
+    const source = cat.k.source.replace(/[\\^$.*+?()[\]{}|]/g, ' ').replace(/\\b/g, ' ');
+    const terms = source.split(/[|\\/ ]+/).filter(x => x.length > 2);
+    let score = 1;
+    for (const term of terms) if (term.length > 3 && low.includes(term)) score += Math.min(term.length, 12) / 4;
+    if (score > bestScore) { best = cat; bestScore = score; }
+  }
+  return best;
+}
+
+function contextualReply(low) {
+  const last = S.chatContext[S.chatContext.length - 1];
+  if (!last || !/[?？]\s*$/.test(last.bot)) return null;
+  if (/^(evet|evt|olur|tabii|tabiki|aynen|kesinlikle|elbette|tamam|isterim)$/.test(low))
+    return pick(['O zaman biraz daha anlat, seni dinliyorum 😊', 'Güzel, peki bununla ilgili en çok ne düşünüyorsun?', 'Tamamdır, birlikte konuşalım 💗']);
+  if (/^(hayır|hayir|yok|olmaz|istemem|istemiyorum)$/.test(low))
+    return pick(['Peki, hiç sorun değil. Başka bir şey konuşabiliriz 🤍', 'Tamam, seni zorlamam. Aklında ne var?', 'Olur, bu konuyu geçelim 🌷']);
+  if (/^(neden|nasıl yani|niye|ne demek)$/.test(low))
+    return 'Şöyle demek istemiştim: ' + last.bot.replace(/[?？]$/, '') + ' Biraz daha açmamı ister misin?';
+  return null;
+}
+
 function smartReply(text) {
-  const low = normalizeChatText(text);
+  const low = chatNormalize(text);
   if (!low) return null;
 
-  // Selamlaşma ve basit niyetler, uzun konu eşleşmelerinden önce ele alınır.
-  if (/^(merhaba|selam|mrb|hey|hi|hello|alo|günaydın|iyi akşamlar)$/.test(low)) {
+  const memory = memoryReply(text);
+  if (memory) return { text: memory, m: 0 };
+
+  const learned = learnLocalMemory(text);
+  const short = contextualReply(low);
+  if (short) return { text: short + (learned ? ' Bunu da hafızama ekledim 💗' : ''), m: 1 };
+
+  if (/^(merhaba|selam|mrb|hey|hi|hello|alo|günaydın|iyi akşamlar)$/.test(low))
     return { text: pick([`${hello()}, ${F}! Seni görmek güzel 😊 Bugün nasılsın?`, 'Hoş geldin! Bugün neler yaptın, anlat bakalım 🫧', 'Selam! Şu an keyfin nasıl?']), m: 3 };
-  }
-  if (/^(iyi geceler|iyi uykular|tatlı rüyalar)$/.test(low)) {
+  if (/^(iyi geceler|iyi uykular|tatlı rüyalar)$/.test(low))
     return { text: `İyi geceler ${F}! Güzelce dinlen, yarın yine konuşuruz 🌙`, m: 2 };
-  }
-  if (/^(görüşürüz|hoşça kal|bay bay|bye|sonra konuşuruz)$/.test(low)) {
+  if (/^(görüşürüz|hoşça kal|bay bay|bye|sonra konuşuruz)$/.test(low))
     return { text: 'Görüşürüz! Kendine iyi bak, fırsat bulunca yine gel 💗', m: 1 };
-  }
+  if (/^(teşekkür|teşekkürler|sağ ol|sağol|eyvallah)$/.test(low))
+    return { text: 'Her zaman! Seninle sohbet etmek güzel 😊', m: 2 };
+  if (/^(iyiyim|çok iyiyim|harikayım|süperim)$/.test(low))
+    return { text: 'Bunu duyduğuma sevindim! Bugün güzel bir şey mi oldu? 🌼', m: 4 };
+  if (/^(kötüyüm|iyi değilim|moralim bozuk|üzgünüm)$/.test(low))
+    return { text: 'Üzüldüğünü duyduğuma üzüldüm. İstersen neler olduğunu anlat, seni dinliyorum 🤍', m: 2 };
 
-  const short = contextualShortReply(text);
-  if (short) return { text: short, m: 2 };
-
-  // Mevcut zengin konu havuzunu kullan; önce en uzun/eşleşmesi daha belirgin konuya bak.
-  const cat = SOHBET.find(c => c.k.test(low));
+  const cat = bestChatCategory(low);
   if (cat) {
-    const words = low.split(/\s+/).filter(Boolean).length;
-    let pool = cat.r.filter(x => x !== S.lastR);
-    if (words <= 2) {
-      const concise = pool.filter(x => x.length < 95);
-      if (concise.length) pool = concise;
-    }
-    if (!pool.length) pool = cat.r;
+    let pool = (cat.r || []).filter(x => x !== S.lastR);
+    if (!pool.length) pool = cat.r || [];
     let base = cat.weather ? weatherSentence() : pick(pool);
     base = base.replace(/\{g\}/g, hello()).replace(/\{f\}/g, F);
-
-    let question = null;
-    if (cat.q && cat.q.length && !/[?？]\s*$/.test(base)) {
-      const possible = cat.q.filter(q => q !== S.lastQ);
-      if (possible.length && (words >= 3 || Math.random() < 0.55)) {
-        question = pick(possible);
-        S.lastQ = question;
-      }
-    }
     S.lastR = base;
     const parts = [base];
-    if (question) parts.push(question);
-    else if (Math.random() < 0.18 && weatherTail()) parts.push(weatherTail());
+    if (cat.q && cat.q.length && !/[?？]\s*$/.test(base)) {
+      const questions = cat.q.filter(x => x !== S.lastQ);
+      if (questions.length && Math.random() < 0.65) { const next = pick(questions); S.lastQ = next; parts.push(next); }
+    }
+    if (learned) parts.push('Bu söylediğini de hatırlayacağım 💗');
     return { text: parts.join(' '), m: cat.m || 0, h: cat.h || 0, act: cat.act };
   }
 
-  // Konu eşleşmediğinde eski genel cevaplardan yararlan; hiçbir zaman boş kural kullanma.
-  const legacy = CHAT_RULES.find(r => r.k.test(low));
-  if (legacy) {
-    return { text: pick(legacy.r), m: legacy.m || 0, h: legacy.h || 0, act: legacy.act };
-  }
+  // Yerel hafızadaki ilgi alanına değinen mesajlarda önceki bilgiyi konuşmaya dahil et.
+  const memoryHit = S.localMem.find(x => x.toLocaleLowerCase('tr-TR').split(/\s+/).some(w => w.length > 4 && low.includes(w)));
+  if (memoryHit) return { text: 'Bunu konuşurken daha önce anlattığın şeyi hatırladım: ' + memoryHit + ' Bununla ilgili yeni bir şey mi oldu? 😊', m: 1 };
 
-  if (/[?？]\s*$/.test(text)) {
-    return { text: pick([
-      'Güzel bir soru sordun. Biraz daha açar mısın? 🤔',
-      'Bunu birlikte düşünebiliriz. Sen bu konuda ne hissediyorsun?',
-      'Tam emin değilim ama seni dinleyip birlikte düşünmek isterim 🫧'
-    ]), m: 1 };
-  }
-  return { text: pick([
-    'Seni dinliyorum. Biraz daha anlatır mısın? 😊',
-    'Bunu biraz açarsan daha iyi anlayabilirim 💗',
-    'Hımm, peki bu olduğunda sen nasıl hissettin?',
-    'Anlatmaya devam et, sözünü kesmiyorum 🫶',
-    'Bunu ilk ne zaman fark ettin?'
-  ]), m: 1 };
+  if (/[?？]\s*$/.test(text) || /^(ne|neden|nasıl|kim|hangi|kaç|nerede)\b/.test(low))
+    return { text: pick(['Bunu şu an kesin olarak bilmiyorum ama birlikte düşünebiliriz. Biraz daha ayrıntı verir misin? 🤔', 'Güzel bir soru. Tam anlayabilmem için biraz daha bağlam anlatır mısın?', 'Bu konuda emin değilim; yanlış bilgi vermek istemem. Ne hakkında olduğunu biraz açar mısın?']), m: 1 };
+  if (learned) return { text: 'Bunu hafızama ekledim, sonra da hatırlayacağım 💗 Biraz daha anlatır mısın?', m: 1 };
+  return { text: pick(['Seni dinliyorum. Biraz daha anlatır mısın? 😊', 'Bunu biraz açarsan daha iyi anlayabilirim 💗', 'Peki, bu olduğunda sen nasıl hissettin?', 'Anlatmaya devam et, sözünü kesmiyorum 🫶', 'Bunu ilk ne zaman fark ettin?']), m: 1 };
 }
 
-let chatReplyTimer = null;
 function sendText() {
   const el = $('txt');
   const message = el.value.trim();
   if (!message) return;
   el.value = '';
   addLog('me', message);
-  pendingTopic = null;
+  const reply = smartReply(message);
   $('opts').innerHTML = '';
   clearTimeout(nextT);
-  $('typing').textContent = 'Pamuk düşünüyor…';
-  clearTimeout(chatReplyTimer);
-
-  chatReplyTimer = setTimeout(() => {
-    const reply = smartReply(message);
+  setTimeout(() => {
     if (!reply) return;
     if (reply.m) S.m = clamp(S.m + reply.m);
     if (reply.h) S.h = clamp(S.h + reply.h);
     say(reply.text, 4500, true);
-    rememberChatTurn(message, reply.text);
+    chatRemember(message, reply.text);
     if (reply.act === 'bouquet') showBouquet();
-    $('typing').textContent = '';
     after();
-  }, 450 + Math.min(message.length * 5, 650));
+  }, 350 + Math.min(message.length * 4, 450));
 }
-
-function newChatTopic() {
-  pendingTopic = null;
-  $('opts').innerHTML = '';
-  clearTimeout(nextT);
-  askTopic();
-}
-
-function clearChat() {
-  S.log = [];
-  S.chatContext = [];
-  S.lastR = '';
-  S.lastQ = '';
-  S.awaitAt = 0;
-  pendingTopic = null;
-  $('opts').innerHTML = '';
-  $('typing').textContent = '';
-  renderLog();
-  save();
-  say('Sohbeti temizledik. İstersen yeniden başlayalım 💗');
-}
-
 $('txt').addEventListener('keydown', e => { if (e.key === 'Enter') sendText(); });
 
 
@@ -1141,7 +1137,7 @@ window.addEventListener('pagehide', save);
 refreshNotifBtn();
 renderLog();
 render();
-setTimeout(() => { if (!pendingTopic && !(S.log || []).length) askTopic(); }, 1500);
+setTimeout(() => { if (!pendingTopic) askTopic(); }, 1500);
 </script>
 <script>
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(() => {}); }

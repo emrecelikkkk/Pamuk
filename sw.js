@@ -1,4 +1,4 @@
-const CACHE = 'pamuk-v14-chat';
+const CACHE = 'pamuk-v14-local-chat';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
