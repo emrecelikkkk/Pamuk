@@ -165,6 +165,7 @@ button:disabled{opacity:.6;cursor:default}
 <button id="notifBtn" class="ghost">🔔 Su hatırlatıcısını aç</button>
 <button id="muteBtn" class="ghost" onclick="toggleMute()">🔊 Sesler açık</button>
 <button id="installBtn" class="ghost" style="display:none">📲 Uygulama olarak yükle</button>
+<button id="locBtn" class="ghost" onclick="locate()">📍 Konumu yenile</button>
 
 <div id="modal" onclick="if(event.target.id==='modal')closeModal()">
   <div class="sheet">
@@ -763,7 +764,7 @@ function clothing(t, code) {
   return a;
 }
 
-async function weather(lat, lon) {
+async function weather(lat, lon, note = '') {
   try {
     const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,is_day&timezone=auto`);
     const j = await r.json();
@@ -771,7 +772,7 @@ async function weather(lat, lon) {
     const t = Math.round(c.temperature_2m);
     $('wIcon').textContent = weatherIcon(c.weather_code, c.is_day);
     $('wTemp').textContent = t + '°C';
-    $('wDesc').textContent = weatherDesc(c.weather_code);
+    $('wDesc').textContent = weatherDesc(c.weather_code) + (note ? ' · ' + note : '');
     $('advice').textContent = clothing(t, c.weather_code);
     applyOutfit(t, c.weather_code, c.is_day);
   } catch (e) {
@@ -779,15 +780,29 @@ async function weather(lat, lon) {
   }
 }
 
-if (navigator.geolocation) {
+// Konum: izin ve zaman aşımı hatalarını gösterir, son konumu hatırlar
+function locate() {
+  if (!navigator.geolocation) {
+    const loc = S.loc || { lat: DEFAULT_LAT, lon: DEFAULT_LON };
+    weather(loc.lat, loc.lon, 'konum desteklenmiyor');
+    return;
+  }
+  $('wDesc').textContent = 'Konum alınıyor…';
   navigator.geolocation.getCurrentPosition(
-    p => weather(p.coords.latitude, p.coords.longitude),
-    () => weather(DEFAULT_LAT, DEFAULT_LON),
-    { timeout: 6000, maximumAge: 600000 }
+    p => {
+      S.loc = { lat: p.coords.latitude, lon: p.coords.longitude };
+      save();
+      weather(S.loc.lat, S.loc.lon, '');
+    },
+    err => {
+      const why = err.code === 1 ? 'konum izni kapalı' : 'konum alınamadı';
+      const loc = S.loc || { lat: DEFAULT_LAT, lon: DEFAULT_LON };
+      weather(loc.lat, loc.lon, why + (S.loc ? ', son konum' : ', varsayılan'));
+    },
+    { enableHighAccuracy: false, timeout: 20000, maximumAge: 600000 }
   );
-} else {
-  weather(DEFAULT_LAT, DEFAULT_LON);
 }
+locate();
 
 // Uygulama olarak yükleme (Android: tarayıcı istemi, iOS: yönerge)
 let deferredPrompt = null;
