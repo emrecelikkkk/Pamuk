@@ -1,4 +1,4 @@
-const CACHE = 'pamuk-v15-offline-knowledge';
+const CACHE = 'pamuk-v14';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
