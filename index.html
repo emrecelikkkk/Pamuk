@@ -237,7 +237,7 @@ const TOPICS = [
     { l: 'Hayır', r: 'Tamam, sonra da olur 😊', m: 0 } ] }
 ];
 
-let S = { h: 30, m: 70, t: Date.now(), log: [], used: [], bq: 0, sad: 0 };
+let S = { h: 30, m: 70, t: Date.now(), log: [], used: [], bq: 0, sad: 0, seen: Date.now(), away: false };
 let angry = false, angryT, sayT, toastT, nextT, lastWater = '', pendingTopic = null;
 
 try { Object.assign(S, JSON.parse(localStorage.getItem('pamuk') || '{}')); } catch (e) {}
@@ -333,6 +333,7 @@ function hearts(n = 5) {
 }
 
 function pet() {
+  touch();
   SFX.pet();
   if (isSad()) {
     S.sad = 0;
@@ -348,6 +349,7 @@ function pet() {
 }
 
 function slap() {
+  touch();
   SFX.slap();
   S.m = clamp(S.m - 12);
   S.sad = Date.now() + SAD_MS; // tokattan sonra üzgün kalır
@@ -364,6 +366,7 @@ function slap() {
 }
 
 function feed() {
+  touch();
   SFX.feed();
   if (S.h < 8) { say('Tokum artık, çok yeme 😅'); return; }
   S.h = clamp(S.h - 35);
@@ -388,6 +391,7 @@ petEl.addEventListener('pointerup', () => { if (lastPt && moved < 10) pet(); las
 petEl.addEventListener('pointerleave', () => { lastPt = null; });
 
 function stroke() {
+  touch();
   S.m = clamp(S.m + 4);
   hearts(3);
   say(pick(['Mmm, okşa okşa 🥰', 'Başım dönüyor ama çok hoş 😌', `${F}, biraz daha ❤️`]));
@@ -396,6 +400,7 @@ function stroke() {
 
 // Su içirme
 function water() {
+  touch();
   if (Date.now() - (S.wt || 0) < 10 * 60 * 1000) { say('Karnım şişti, yeter şimdilik 😅'); return; }
   S.wt = Date.now();
   S.m = clamp(S.m + 5);
@@ -441,7 +446,7 @@ const SOHBET = [
   { k: /seviyorum|seni seviyor|sevgi|canım|kalbim/i, r: ['Ben de seni çok seviyorum 💖', 'Seninle olmak beni çok mutlu ediyor 🥰', 'Kalbim ısındı, teşekkür ederim 🫶', 'Sen de benim en sevdiğim arkadaşımsın ✨', 'Bu sözü duymak çok güzel, yüzüm kıpkırmızı 😳', 'Sevgi dolu sözlerin için sağ ol 💕'], q: ['Bugün seni en çok neyin mutlu etti?', 'Sevgini hangi şeyle göstermek istersin?'], m: 8 },
   { k: /üzgün|üzülüyorum|kötüyüm|ağlıyorum|moralim bozuk/i, r: ['Üzüldüğünü duymak canımı sıkıyor, yanındayım 🫂', 'Anlat bakalım, belki biraz hafifler 🤍', 'Bazen böyle günler oluyor, bu da geçecek 🌧️', 'Sana sıcak bir battaniye hayal ediyorum 🧸', 'Önce derin bir nefes al, sonra konuşalım 🌿', 'Bu duygunun yanında olduğumu bil lütfen 💗'], q: ['Ne oldu, istersen anlat?', 'Şu an seni biraz rahatlatacak bir şey var mı?'], m: 4 },
   { k: /iyiyim|mutluyum|harika|süper|keyifliyim|sevindim|çok iyi/i, r: ['Bunu duymak beni de mutlu etti 😊', 'Harika! Enerjin bana da geçiyor ✨', 'Ne güzel, böyle günler çok kıymetli 🌼', 'Sevindim! Bugünün tadını çıkar 🎉', 'Gülümsedim şimdi, sağ ol 😄', 'Süper! Bu hâlini korumaya çalış 💛'], q: ['Seni bu kadar iyi hissettiren ne?', 'Bugün güzel bir şey oldu mu?'], m: 6 },
-  { k: /yorgunum|bitkinim|halsizim|uykum var|çok yoruldum/i, r: ['Dinlenmen şart, biraz uzan 🛋️', 'Yorgunluk bazen bedenin dinlenme çağrısıdır 🌙', 'Hemen bir bardak su iç ve kendine biraz zaman ayır 💧', 'Ben de yorgunum sayılır, birlikte dinlenelim 😴', 'Kendine biraz şefkat göster, hak ettin 🤍', 'Bu akşam telefonu bırakıp erken yatmayı dene 😌'], q: ['Yorgunluğun işten mi, yoksa başka bir şeyden mi?', 'Ne zaman dinlenebilirsin?'], m: 2 },
+  { k: /yorgunum|yoruldum|bitkinim|halsizim|uykum var/i, r: ['Dinlenmen şart, biraz uzan 🛋️', 'Yorgunluk bazen bedenin dinlenme çağrısıdır 🌙', 'Hemen bir bardak su iç ve kendine biraz zaman ayır 💧', 'Ben de yorgunum sayılır, birlikte dinlenelim 😴', 'Kendine biraz şefkat göster, hak ettin 🤍', 'Bu akşam telefonu bırakıp erken yatmayı dene 😌'], q: ['Yorgunluğun işten mi, yoksa başka bir şeyden mi?', 'Ne zaman dinlenebilirsin?'], m: 2 },
   { k: /sinirliyim|çok kızgın|öfkeliyim|bıktım|sinir/i, r: ['Sinirlendiğini anlıyorum, derin bir nefes al 😤', 'Ne oldu, seni bu kadar kızdıran neydi?', 'Bıkmak çok doğal, bazen her şey üst üste gelir 🫤', 'Bir yürüyüş iyi gelebilir, ya da biraz su 💧', 'Sana kızmıyorum, sadece anlatmanı istiyorum 🤍', 'Öfkeni yazmak bile rahatlatabilir ✍️'], q: ['Neyi değiştirebilseydin en çok isterdin?', 'Şu an yanında biri var mı?'], m: 0 },
   { k: /sıkıldım|sıkılıyorum|can sıkıntısı|canım sıkılıyor/i, r: ['Sıkıldın mı? O zaman bir oyun oynayalım 🎈', 'Bir şarkı açıp birlikte dinleyebiliriz 🎵', 'Bana bir bilmece sor, ben de sana soracağım 🧩', 'Bugün küçük bir şey yapmayı dene, mesela kısa bir yürüyüş 🚶', 'Hayal kurma zamanı! Bir yerde olsan nerede olmak isterdin?', 'Kitap okumak ya da bir çizim yapmak iyi gelir 🎨'], q: ['Hangisini yapalım?', 'Sıkıldığında genelde ne yapmayı seversin?'], m: 3 },
   { k: /endişe|korkuyorum|stres|gerginim|kaygı|panik/i, r: ['Endişeli hissetmek yorucu, yanındayım 🫂', 'Önce nefes al: dört say, tut, yavaşça ver 🌬️', 'Düşündüğün şeyi yazarsan biraz küçülür gibi olur ✍️', 'Bir adım at, sonra bir adım daha. Acele etmen gerekmiyor 🌿', 'Bunu şimdi çözmek zorunda değilsin 🤍', 'Kaygının sebebini anlatmak ister misin?'], q: ['Seni en çok ne endişelendiriyor?', 'Bu konuda kimseyle konuştun mu?'], m: 2 },
@@ -470,7 +475,7 @@ const SOHBET = [
   { k: /güzelsin|tatlısın|çok iyisin|harikasın|beğendim|akıllısın/i, r: ['Ay teşekkür ederim, bu çok hoşuma gitti 😊', 'Sen de çok tatlısın, bunu biliyorsun değil mi? 💕', 'Hayret, yüzüm kızardı şimdi 😳', 'Bu sözler güne ışık getirdi ✨', 'İltifat için sağ ol, ben de seni çok değer veriyorum 🫶', 'Kendini de bu kadar güzel görebiliyor musun?'], q: ['Bu iltifatı kime yapardın?', 'Bugün kendine bir iyilik yaptın mı?'], m: 6 },
   { k: /aptal|salak|gerizekalı|geber|lanet|saçmalama/i, r: ['Bu sözler beni biraz üzdü, ama hâlâ konuşmak istiyorum 🥺', 'Kızgın olduğunu anlıyorum, ne oldu bakalım?', 'Bu kelimeleri kullanmasan da olur bence 😔', 'Sert konuşmak yerine neyin seni rahatsız ettiğini anlatsana', 'Kırgınlığı yaşamak da doğal, konuşalım mı?', 'Sana kızmıyorum, sadece biraz incindim 🫧'], q: ['Neyin seni bu kadar kızdırdı?', 'Biraz sakinleşmek ister misin?'], m: -3 },
   { k: /şaka|espri|komik|fıkra|güldür/i, r: ['Hadi bir fıkra anlat, ben de güleyim 😄', 'Bir bilmece: Ağzı var dili yok, ne? 🤔 (cevap: bir şişe!)', 'Komik bir şey yaşadın mı bugün?', 'Kahkaha iyi gelir, sen de bir espri yap 😆', 'Espriler insanı yakınlaştırır, biriyle paylaş 🤭', 'Bugün gülmek için bir sebep arıyorum, sen bul 😂'], q: ['Sana en çok hangi tür şaka güldürür?', 'Bir fıkra biliyor musun?'], m: 4 },
-  { k: /sen kimsin|adın ne|kim sen|ne yapıyorsun|kaç yaşındasın|nesin/i, r: ['Ben Pamuk, Ayşe Hümeyra için yapılmış küçük bir dostum 🫧', 'Ben bir yapay zekâ değilim, kurallara göre konuşan minik bir arkadaşım 🤍', 'Sevgi ve dikkatle yapıldım, seninle konuşmak en sevdiğim şey', 'Yaşım yok ama her gün seni düşünüyorum 😊', 'Sohbet etmek, su içirmek ve kar temizlemek bana düşer 😄', 'Sen beni sevdin, ben de seni anlamaya çalışıyorum 💗'], q: ['Sen bana ne öğretmek istersin?', 'Beni nasıl bir arkadaş olarak görüyorsun?'], m: 2 },
+  { k: /sen kimsin|adın ne|kim sen|ne yapıyorsun|kaç yaşındasın|nesin/i, r: ['Ben Pamuk, Ayşe Hümeyra için yapılmış küçük bir dostum 🫧', 'Ben minik bir dostum, seninle konuşmayı çok seviyorum 🤍', 'Sevgi ve dikkatle yapıldım, seninle konuşmak en sevdiğim şey', 'Yaşım yok ama her gün seni düşünüyorum 😊', 'Sohbet etmek, su içirmek ve kar temizlemek bana düşer 😄', 'Sen beni sevdin, ben de seni anlamaya çalışıyorum 💗'], q: ['Sen bana ne öğretmek istersin?', 'Beni nasıl bir arkadaş olarak görüyorsun?'], m: 2 },
   { k: /doğum ?günü|yaş ?günü|doğum günüm/i, r: ['Doğum günün kutlu olsun! 🎂', 'Yaş günün için içimden en güzel dileklerimi tutuyorum 🎈', 'Doğum günü özel bir gün, kendine bir hediye al 🎁', 'Bugün hep gülümse, çünkü seni seviyoruz 🥳', 'Kutlama planın var mı?', 'Mumları üflerken dileğini içinden tut 🕯️'], q: ['Kutlama planın var mı?', 'Bu yıl ne dilemek istersin?'], m: 8 },
   { k: /bilmiyorum|emin değilim|fikrim yok|kararsızım/i, r: ['Hiç sorun değil, birlikte düşünebiliriz 🤔', 'Kararsız kalmak da doğal, acele etmeden karar ver', 'Bazen en iyi cevap biraz bekleyince gelir 🌿', 'Ne seçeceğini aslında biliyorsun, sadece ona güvenmen gerek', 'Seçenekler neler, bir bakalım mı?', 'Bu konuda seni en çok ne düşündürüyor?'], q: ['Seçeneklerin neler?', 'Bu karar seni ne kadar etkiliyor?'], m: 1 },
   { k: /\?\s*$/, r: ['Güzel bir soru, düşünmek istiyorum 🤔', 'Hmm, bu soruyu biraz düşünmem gerek', 'Tam bilemesem de seninle düşünebilirim', 'Bunu merak etmen çok doğal 🙂', 'Ne düşündüğünü duymak isterim', 'Bu soruyu seni bu kadar düşündüren ne?'], q: ['Sen ne düşünüyorsun?'], m: 1 }
@@ -576,23 +581,20 @@ function smartReply(text) {
   base = base.replace(/\{g\}/g, hello()).replace(/\{f\}/g, F);
   S.lastR = base;
   const parts = [base];
-  if (words >= 15 && Math.random() < 0.35) parts.unshift(pick(['Uzun uzun anlattın, dikkatle dinliyorum.', 'Bunları anlatman hoşuma gitti, devam et.']));
   let question = null;
   if (cat.q && cat.q.length && !/\?\s*$/.test(base) && Math.random() < 0.7) {
     const q = pick(cat.q);
     if (q !== S.lastQ) { S.lastQ = q; question = q; }
   }
-  // Sorusu olan cevaba saat/hava notu eklenmez: sohbet sade kalsın
-  if (!question) {
-    if (!cat.weather && Math.random() < 0.3 && weatherTail()) parts.push(weatherTail());
-    else if (Math.random() < 0.25) parts.push(pick(TIME_TAIL[timeOfDay()]));
-  }
-  if (S.m < 30 && Math.random() < 0.3) parts.push('(Ben de biraz hüzünlüyüm 🥺)');
+  // En fazla iki cümle: cevap + soru, ya da cevap + saat/hava notu
   if (question) parts.push(question);
+  else if (!cat.weather && Math.random() < 0.3 && weatherTail()) parts.push(weatherTail());
+  else if (Math.random() < 0.25) parts.push(pick(TIME_TAIL[timeOfDay()]));
   return { text: parts.join(' '), m: cat.m || 0, h: cat.h || 0, act: cat.act };
 }
 
 function sendText() {
+  touch();
   const el = $('txt');
   const text = el.value.trim();
   if (!text) return;
@@ -668,6 +670,7 @@ function askTopic() {
 }
 
 function answer(o) {
+  touch();
   addLog('me', o.l);
   $('opts').innerHTML = '';
   pendingTopic = null;
@@ -820,6 +823,24 @@ function onSnowPointer(e) {
 }
 document.addEventListener('pointerdown', onSnowPointer);
 document.addEventListener('pointermove', onSnowPointer);
+
+// Kullanıcı ilgilenince çağrılır: döndüğünde Pamuk sevinir, üzüntüsü geçer
+function touch() {
+  S.seen = Date.now();
+  if (S.away) { S.away = false; S.sad = 0; say('Seni özlemiştim! 🥹', 3500, true); }
+}
+// İlgisiz kalındıkça Pamuk'un ruh hali değişir
+function ignoreTick() {
+  const mins = (Date.now() - (S.seen || Date.now())) / 60000;
+  if (mins > 20) S.m = clamp(S.m - 1);
+  if (mins > 45 && !S.away) {
+    S.away = true;
+    S.sad = Date.now() + 365 * 24 * 60 * 60 * 1000;
+    say('Beni unuttun mu? 🥺', 4000, true);
+  }
+  after();
+}
+setInterval(ignoreTick, 60 * 1000);
 
 // Acıkma ve kendiliğinden konuşma
 setInterval(() => {
