@@ -1,4 +1,4 @@
-const CACHE = 'pamuk-v15';
+const CACHE = 'pamuk-v16';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -21,7 +21,11 @@ self.addEventListener('fetch', e => {
     // Sayfa önce ağdan (güncel kalsın), yoksa önbellekten
     e.respondWith(
       fetch(e.request)
-        .then(res => { caches.open(CACHE).then(c => c.put('./index.html', res.clone())); return res; })
+        .then(res => {
+          // Kopya hemen alınmalı: yanıt sayfaya verildikten sonra klonlanamaz
+          if (res.ok) { const copy = res.clone(); e.waitUntil(caches.open(CACHE).then(c => c.put('./index.html', copy))); }
+          return res;
+        })
         .catch(() => caches.match('./index.html'))
     );
     return;

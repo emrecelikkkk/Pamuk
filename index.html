@@ -68,11 +68,121 @@ button:disabled{opacity:.6;cursor:default}
 .row{display:flex;gap:8px}
 .row button{flex:1}
 #snow{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:5}
+/* ===== Eğlence güncellemesi ===== */
+body{--ink:#3a2e4f;padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(28px + env(safe-area-inset-bottom));transition:background .4s}
+#top,#status,.ghost{color:var(--ink)}
+#top #advice{color:#3a2e4f}
+#advice:empty{display:none}
+#reminder{background:rgba(255,255,255,.9);border-radius:12px;padding:4px 10px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.12);margin-bottom:4px}
+#toast{opacity:0;transition:transform .4s,opacity .3s}
+#toast.show{opacity:1}
+#actions{display:grid;grid-template-columns:repeat(3,1fr)}
+#actions button{font-size:14px;padding:12px 4px;white-space:nowrap}
+body.bg-gece{background:linear-gradient(170deg,#1f1b4b,#4a3a86 60%,#8a5fa8);--ink:#fff}
+body.bg-deniz{background:linear-gradient(170deg,#d3f5ff,#8fdcea 60%,#ffe9c2)}
+body.bg-bahar{background:linear-gradient(170deg,#e4f7d4,#b9e8c6 60%,#ffe3ee)}
+body.bg-gunbatimi{background:linear-gradient(170deg,#ffe0a8,#ffb199 55%,#d9a4e0)}
+#garland{position:absolute;top:0;left:0;width:100%;height:26px;pointer-events:none;display:none}
+body.yeniyil{padding-top:calc(28px + env(safe-area-inset-top))}
+body.yeniyil #garland{display:block}
+#garland circle{animation:lamp 1.6s infinite alternate}
+#garland circle:nth-of-type(odd){animation-delay:.8s}
+@keyframes lamp{from{opacity:.35}to{opacity:1}}
+#eyes{transition:transform .12s ease-out}
+@keyframes squish{0%,100%{transform:scale(1)}30%{transform:scale(1.1,.86)}65%{transform:scale(.95,1.07)}}
+.squish{animation:squish .4s;transform-origin:50% 90%}
+@keyframes dance{0%,100%{transform:rotate(0)}20%{transform:rotate(-13deg) translateX(-14px)}40%{transform:rotate(13deg) translateX(14px)}60%{transform:translateY(-22px) scale(.95,1.07)}80%{transform:scale(1.1,.88)}}
+.dance{animation:dance .8s 4;transform-origin:50% 85%}
+#gift{position:absolute;right:-14px;bottom:10px;font-size:34px;padding:6px 10px;background:none;box-shadow:none;display:none;animation:wig 1.4s infinite}
+@keyframes wig{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-14deg) scale(1.1)}85%{transform:rotate(14deg) scale(1.1)}}
+#level{width:100%;max-width:420px;display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px;font-weight:700;color:var(--ink)}
+#level .track{height:10px}
+#xpBar{background:#9b86c9}
+#nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;width:100%;max-width:420px}
+#nav button{position:relative;padding:12px 4px;color:#fff;font-size:15px;background:#c02f6b;box-shadow:0 4px 0 #96204f}
+#nav button:nth-child(2){background:#7257b0;box-shadow:0 4px 0 #533c8b}
+#nav button:nth-child(3){background:#2a7564;box-shadow:0 4px 0 #1c5548}
+#nav button:active,#play .big:active{box-shadow:none}
+#nav .dot{position:absolute;top:-4px;right:-2px;width:16px;height:16px;border-radius:50%;background:#ffcf3f;border:2px solid #fff;display:none}
+#cups{display:flex;gap:4px;margin-top:8px}
+#cups button{flex:1;min-width:0;padding:8px 0;font-size:20px;box-shadow:none;background:rgba(255,255,255,.75);border-radius:12px}
+#cups button:not(.on) span{filter:grayscale(1);opacity:.35}
+.cardHead{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+#chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+#chips button{font-size:13px;padding:9px 4px;background:#eee6ff;box-shadow:none}
+#funOpts{display:flex;gap:8px;flex-wrap:wrap}
+#funOpts:not(:empty){margin-top:10px}
+#funOpts button{flex:1 1 auto;font-size:14px;padding:10px;background:#ffe3a3}
+#play{position:fixed;inset:0;z-index:15;display:none;flex-direction:column;align-items:center;background:#fff3f8;color:#3a2e4f;padding:calc(10px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
+#play.open{display:flex}
+body.locked{overflow:hidden}
+#playBar{width:100%;max-width:460px;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+#playTitle{flex:1;font-size:18px;font-weight:800}
+#playStars{font-weight:700}
+#playX{padding:9px 15px}
+#playBody{flex:1;min-height:0;width:100%;max-width:460px;overflow-y:auto;position:relative;border-radius:20px}
+#play .big{background:#c02f6b;color:#fff;box-shadow:0 4px 0 #96204f}
+.gameCard{display:flex;width:100%;align-items:center;gap:14px;text-align:left;margin-bottom:12px;padding:16px;border-radius:20px}
+.gameCard i{font-style:normal;font-size:42px}
+.gameCard b{display:block;font-size:17px}
+.gameCard small{display:block;font-weight:400;font-size:13px;line-height:1.4;margin-top:2px}
+.gameCard em{display:block;font-style:normal;font-size:12px;color:#7257b0;margin-top:4px}
+#stage{position:absolute;inset:0;width:100%;height:100%;touch-action:none;border-radius:20px;display:block}
+.over{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(58,46,79,.35);border-radius:20px}
+.over .sheet h2{font-size:21px;margin-bottom:8px}
+.over .sheet p{line-height:1.5;margin-bottom:14px}
+.score{font-size:46px;font-weight:800;line-height:1.1}
+#memo{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:400px;margin:12px auto}
+#memo button{aspect-ratio:3/4;font-size:32px;padding:0;background:#c9b6ff;box-shadow:0 3px 0 #a58fe0;transition:transform .2s,background .2s}
+#memo button.up{background:#fff;transform:rotateY(180deg)}
+#memo button.up span{display:inline-block;transform:rotateY(180deg)}
+#memo button.ok{background:#d8f7e4;box-shadow:none}
+.memoInfo{text-align:center;font-weight:700}
+#dress{text-align:center}
+#dress svg{width:150px;height:150px}
+.shopT{font-weight:800;font-size:15px;margin:12px 0 8px}
+.shop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-bottom:4px}
+.shop button{padding:10px 4px;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:4px;border:3px solid transparent}
+.shop button.on{border-color:#c02f6b}
+.shop .sw{width:34px;height:34px;border-radius:50%;font-size:27px;line-height:34px}
+.shop small{color:#7257b0}
+.task{background:#fff;border-radius:16px;padding:12px;margin-bottom:10px;display:flex;align-items:center;gap:10px;font-size:14px}
+.task>div{flex:1}
+.task .track{background:#f1e6f5;height:8px;margin-top:6px}
+.task .fill{background:#c02f6b}
+.task button{padding:9px 12px;font-size:13px}
+.conf{position:fixed;top:-20px;width:9px;height:14px;z-index:40;pointer-events:none;animation:conf 2.6s linear forwards}
+@keyframes conf{to{transform:translate(var(--dx),110vh) rotate(900deg)}}
+button:focus-visible,input:focus-visible{outline:3px solid #7257b0;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#petBox,#gift,.dance,.squish,.shake,#garland circle{animation:none}.conf{display:none}}
+#bubble{top:auto;bottom:calc(100% - 38px)}
+#petWrap{margin-top:16px}
+#toast{width:max-content}
+.over{animation:overIn .5s}
+@keyframes overIn{from{opacity:0;pointer-events:none}99%{pointer-events:none}to{opacity:1;pointer-events:auto}}
+#nav{grid-template-columns:repeat(2,1fr)}
+#nav button:nth-child(4){background:#a94f12;box-shadow:0 4px 0 #7f3a0b}
+.msg{white-space:pre-line}
+#rSearch{width:100%;font:inherit;font-size:16px;border:2px solid #eadcf5;border-radius:14px;padding:11px 14px;background:#fff;color:#3a2e4f;user-select:text;outline-offset:-3px}
+#rCats{display:flex;gap:6px;overflow-x:auto;padding:10px 0 12px}
+#rCats button{flex:none;padding:8px 13px;font-size:13px;box-shadow:none}
+#rCats button.on{background:#7257b0;color:#fff}
+#rList .empty{margin-top:30px;opacity:.75}
+.rMeta{font-weight:700;font-size:14px;margin:2px 0 12px}
+.rBox{background:#fff;border-radius:16px;padding:10px 14px;font-size:15px;line-height:1.5}
+.rBox label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+.rBox input{width:19px;height:19px;margin-top:2px;accent-color:#7257b0;flex:none}
+.rBox input:checked+span{text-decoration:line-through;opacity:.55}
+ol.rBox{padding-left:34px}
+.rBox li{padding:6px 0}
+.rTip{background:#d9f3ea;border-radius:16px;padding:12px 14px;margin:12px 0;font-size:14px;line-height:1.45}
+#playBody .row{padding-bottom:5px}
 </style>
 </head>
 <body>
+<svg id="garland" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true"></svg>
 <canvas id="snow"></canvas>
-<div id="reminder" style="position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:6;background:rgba(255,255,255,.9);border-radius:12px;padding:4px 10px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.12);pointer-events:none;white-space:nowrap">📄 4 Ocak: uzmanlık belgesini al</div>
+<div id="reminder">📄 4 Ocak: uzmanlık belgesini al</div>
 
 <div id="top">
   <div>
@@ -89,7 +199,8 @@ button:disabled{opacity:.6;cursor:default}
 <div id="petWrap">
   <div id="bubble"></div>
   <div id="petBox">
-    <svg id="pet" viewBox="0 0 200 200">
+    <svg id="pet" viewBox="0 0 200 200" overflow="visible">
+      <defs><linearGradient id="gRain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb3d1"/><stop offset=".3" stop-color="#ffe58a"/><stop offset=".55" stop-color="#a8ead0"/><stop offset=".78" stop-color="#a9d8ff"/><stop offset="1" stop-color="#d3bfff"/></linearGradient></defs>
       <path id="petBody" d="M100 28 C160 28 176 84 173 120 C170 166 136 180 100 180 C64 180 30 166 27 120 C24 84 40 28 100 28Z" style="fill:#ffb3d1"/>
       <ellipse cx="60" cy="118" rx="11" ry="7" fill="#ff7aa8" opacity=".55"/>
       <ellipse cx="140" cy="118" rx="11" ry="7" fill="#ff7aa8" opacity=".55"/>
@@ -114,10 +225,12 @@ button:disabled{opacity:.6;cursor:default}
         <path d="M62 62 Q100 14 138 62Z" fill="#ffe082"/>
         <path d="M62 52 Q100 42 138 52" stroke="#ff7aa8" stroke-width="5" fill="none"/>
       </g>
+      <g id="eyes">
       <ellipse class="eye" cx="76" cy="96" rx="9" ry="13" fill="#3a2e4f"/>
       <ellipse class="eye" cx="124" cy="96" rx="9" ry="13" fill="#3a2e4f"/>
       <circle cx="79" cy="91" r="3" fill="#fff"/>
       <circle cx="127" cy="91" r="3" fill="#fff"/>
+      </g>
       <g id="g_gozluk" style="display:none">
         <rect x="60" y="84" width="32" height="22" rx="8" fill="#3a2e4f"/>
         <rect x="108" y="84" width="32" height="22" rx="8" fill="#3a2e4f"/>
@@ -136,19 +249,41 @@ button:disabled{opacity:.6;cursor:default}
         <path d="M130 110 Q126 120 130 124 Q134 120 130 110Z" fill="#8ecbff"/>
       </g>
       <path id="mouth" d="M84 124 Q100 142 116 124" fill="none" stroke="#3a2e4f" stroke-width="4.5" stroke-linecap="round"/>
+      <g id="a_kurdele" style="display:none"><path d="M100 36 L66 16 Q58 36 66 54Z M100 36 L134 16 Q142 36 134 54Z" fill="#e83e7c"/><circle cx="100" cy="36" r="9" fill="#ff7aa8"/></g>
+      <g id="a_noel" style="display:none"><path d="M50 58 Q74 -6 146 14 Q134 24 150 58Z" fill="#e0394f"/><rect x="42" y="50" width="116" height="17" rx="8.5" fill="#fff"/><circle cx="150" cy="18" r="11" fill="#fff"/></g>
+      <g id="a_parti" style="display:none"><path d="M68 46 L100 -2 L132 46 Q100 58 68 46Z" fill="#7fd6c2"/><path d="M84 22 L122 32 M75 36 L130 45" stroke="#ff7aa8" stroke-width="5"/><circle cx="100" cy="6" r="7" fill="#ffd54f"/></g>
+      <g id="a_cicek" style="display:none"><path d="M46 60 Q100 26 154 60" stroke="#6fbf8c" stroke-width="6" fill="none"/><g stroke="#fff" stroke-width="2"><circle cx="54" cy="55" r="10" fill="#ff9dc0"/><circle cx="76" cy="46" r="11" fill="#ffe082"/><circle cx="100" cy="42" r="12" fill="#c9b6ff"/><circle cx="124" cy="46" r="11" fill="#ffe082"/><circle cx="146" cy="55" r="10" fill="#ff9dc0"/></g></g>
+      <g id="a_kedi" style="display:none"><path d="M44 62 L44 12 L84 36Z M156 62 L156 12 L116 36Z" fill="#5b4a78"/><path d="M52 48 L52 26 L70 37Z M148 48 L148 26 L130 37Z" fill="#ff9dc0"/></g>
+      <g id="a_tac" style="display:none"><path d="M62 48 L58 8 L80 26 L100 2 L120 26 L142 8 L138 48 Q100 58 62 48Z" fill="#ffd23f" stroke="#e0a800" stroke-width="2"/><circle cx="100" cy="36" r="6" fill="#e83e7c"/><circle cx="78" cy="38" r="4" fill="#5ab8e8"/><circle cx="122" cy="38" r="4" fill="#5ab8e8"/></g>
+      <g id="a_yuvarlak" style="display:none" fill="rgba(255,255,255,.3)" stroke="#5b4a78" stroke-width="4"><circle cx="76" cy="96" r="20"/><circle cx="124" cy="96" r="20"/><path d="M96 94 Q100 90 104 94" fill="none"/></g>
+      <g id="a_kalp" style="display:none" fill="#e83e7c"><path d="M76 116 C44 94 58 74 76 86 C94 74 108 94 76 116Z M124 116 C92 94 106 74 124 86 C142 74 156 94 124 116Z"/><path d="M66 90 l6 -3 M114 90 l6 -3" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+      <g id="a_papyon" style="display:none"><path d="M100 156 L74 144 L74 168Z M100 156 L126 144 L126 168Z" fill="#7257b0"/><circle cx="100" cy="156" r="6" fill="#c9b6ff"/></g>
+      <g id="a_inci" style="display:none" fill="#fff" stroke="#d9c7e8" stroke-width="1.5"><circle cx="50" cy="143" r="6"/><circle cx="64" cy="150" r="6"/><circle cx="79" cy="155" r="6"/><circle cx="121" cy="155" r="6"/><circle cx="136" cy="150" r="6"/><circle cx="150" cy="143" r="6"/><path d="M100 170 C82 158 92 148 100 155 C108 148 118 158 100 170Z" fill="#e83e7c" stroke="none"/></g>
+      <g id="a_bone" style="display:none"><path d="M42 66 C42 16 66 8 100 8 C134 8 158 16 158 66 Q100 50 42 66Z" fill="#7fd3cc"/><path d="M42 66 Q100 50 158 66 L156 74 Q100 59 44 74Z" fill="#4fada6"/><path d="M100 24 C106 18 117 21 116 32 C115 40 112 42 111 48 C110 52 106 51 105 47 C104 42 96 42 95 47 C94 51 90 52 89 48 C88 42 85 40 84 32 C83 21 94 18 100 24Z" fill="#fff"/></g>
+      <g id="a_onluk" style="display:none"><path d="M28 132 Q60 146 86 148 L100 164 L114 148 Q140 146 172 132 C174 152 168 168 150 178 Q100 188 50 178 C32 168 26 152 28 132Z" fill="#fff" stroke="#c9d6e4" stroke-width="2"/><path d="M100 164 L100 183" stroke="#c9d6e4" stroke-width="2"/><path d="M86 148 L100 164 L114 148 Q100 152 86 148Z" fill="#7fd3cc"/><rect x="124" y="156" width="22" height="16" rx="3" fill="#eef6fb" stroke="#c9d6e4" stroke-width="1.5"/><path d="M131 150 L131 164" stroke="#e83e7c" stroke-width="4" stroke-linecap="round"/></g>
     </svg>
   </div>
   <div id="fx"></div>
+  <button id="gift" aria-label="Günlük hediyeyi aç">🎁</button>
 </div>
 
 <div id="status"></div>
+<div id="level"><span id="lvTxt"></span><div class="track"><div id="xpBar" class="fill"></div></div><span id="streakTxt"></span><span id="starTxt"></span></div>
 
 <div id="actions">
   <button onclick="pet()">🤗 Sev</button>
-  <button onclick="slap()">👋 Tokat</button>
   <button onclick="feed()">🍎 Besle</button>
   <button onclick="water()">💧 Su ver</button>
+  <button onclick="dance()">💃 Dans</button>
   <button onclick="showBouquet()">💐 Buket</button>
+  <button onclick="slap()">👋 Tokat</button>
+</div>
+
+<div id="nav">
+  <button onclick="openGames()">🎮 Oyunlar</button>
+  <button onclick="openShop()">👗 Gardırop</button>
+  <button onclick="openTasks()">🎯 Görevler<span id="taskDot" class="dot"></span></button>
+  <button onclick="openRecipes()">📖 Tarifler</button>
 </div>
 
 <div class="card" id="bars">
@@ -157,9 +292,23 @@ button:disabled{opacity:.6;cursor:default}
 </div>
 
 <div class="card">
+  <div class="cardHead"><span>Bugün içtiğin su</span><span id="cupTxt"></span></div>
+  <div id="cups"></div>
+</div>
+
+<div class="card">
   <div id="chatTitle">💬 Pamuk ile sohbet</div>
   <div id="log"></div>
   <div id="opts"></div>
+  <div id="funOpts"></div>
+  <div id="chips">
+    <button onclick="FUN.cook()">🍳 Ne pişirsem?</button>
+    <button onclick="FUN.clinic()">🦷 Klinik günüm</button>
+    <button onclick="FUN.joke()">😄 Şaka yap</button>
+    <button onclick="FUN.riddle()">🧩 Bilmece sor</button>
+    <button onclick="FUN.fortune()">🥠 Falıma bak</button>
+    <button onclick="FUN.rps()">✊ Taş kâğıt makas</button>
+  </div>
   <div id="inp"><input id="txt" maxlength="120" placeholder="Pamuk'a bir şey yaz…"><button onclick="sendText()">Gönder</button></div>
 </div>
 
@@ -180,7 +329,12 @@ button:disabled{opacity:.6;cursor:default}
   </div>
 </div>
 
-<div id="toast"></div>
+<div id="play" role="dialog" aria-labelledby="playTitle">
+  <div id="playBar"><div id="playTitle"></div><div id="playStars"></div><button id="playX" aria-label="Kapat">✕</button></div>
+  <div id="playBody"></div>
+</div>
+
+<div id="toast" role="status"></div>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -265,7 +419,7 @@ function render() {
   const sad = isSad();
   $('hBar').style.width = S.h + '%';
   $('mBar').style.width = S.m + '%';
-  $('petBody').style.fill = angry ? '#ffb3d1' : sad ? '#b7c3dd' : S.m > 60 ? '#ffb3d1' : S.m > 30 ? '#c8b6ff' : '#aab4d4';
+  $('petBody').style.fill = angry ? skinFill() : sad ? '#b7c3dd' : S.m > 60 ? skinFill() : S.m > 30 ? '#c8b6ff' : '#aab4d4';
   $('mouth').setAttribute('d',
     sad ? 'M84 140 Q100 118 116 140' :
     S.m > 60 ? 'M84 124 Q100 142 116 124' :
@@ -280,6 +434,7 @@ function render() {
     S.h > 65 ? 'Acıktı 😋' :
     S.m < 30 ? 'Canı sıkkın 🥺' :
     S.m > 60 ? 'Çok mutlu ✨' : 'İdare ediyor 🙂';
+  renderFun();
 }
 
 // Sohbet günlüğü
@@ -319,12 +474,12 @@ function say(text, ms = 2800, log = false) {
   if (log) addLog('p', text);
 }
 
-function hearts(n = 5) {
+function hearts(n = 5, set = ['💗', '💖', '✨', '💕']) {
   const fx = $('fx');
   for (let i = 0; i < n; i++) {
     const s = document.createElement('span');
     s.className = 'heart';
-    s.textContent = pick(['💗', '💖', '✨', '💕']);
+    s.textContent = pick(set);
     s.style.left = (30 + Math.random() * 40) + '%';
     s.style.top = '45%';
     fx.appendChild(s);
@@ -335,6 +490,7 @@ function hearts(n = 5) {
 function pet() {
   touch();
   SFX.pet();
+  squish();
   if (isSad()) {
     S.sad = 0;
     S.m = clamp(S.m + 15);
@@ -343,9 +499,9 @@ function pet() {
   } else {
     S.m = clamp(S.m + 12);
     hearts();
-    say(pick(['Mmm, çok güzel 💕', `${F}, seni çok seviyorum!`, 'Bir daha sar beni 🤗']));
+    if (!tickled()) say(pick(['Mmm, çok güzel 💕', `${F}, seni çok seviyorum!`, 'Bir daha sar beni 🤗']));
   }
-  after();
+  did('pet');
 }
 
 function slap() {
@@ -367,13 +523,15 @@ function slap() {
 
 function feed() {
   touch();
+  if (S.h < 8) { say('Tokum artık, patlayacağım 😅'); did('feed'); return; }
   SFX.feed();
-  if (S.h < 8) { say('Tokum artık, çok yeme 😅'); return; }
+  squish();
+  hearts(4, ['🍎', '🍪', '😋']);
   S.h = clamp(S.h - 35);
   S.m = clamp(S.m + 4);
   if (isSad()) { S.sad = 0; say('Yemek iyi geldi, yüzüm güldü 😋'); }
   else say(pick(['Nyam nyam! 🍎', 'Çok lezzetli! 😋']));
-  after();
+  did('feed');
 }
 
 // Dokunma: tıklama sevgi verir, sürükleme okşama olur
@@ -394,6 +552,7 @@ function stroke() {
   touch();
   S.m = clamp(S.m + 4);
   hearts(3);
+  did('pet');
   say(pick(['Mmm, okşa okşa 🥰', 'Başım dönüyor ama çok hoş 😌', `${F}, biraz daha ❤️`]));
   after();
 }
@@ -437,14 +596,14 @@ let WX = null;
 const SOHBET = [
   { k: /^(buket|çiçek|lilyum)/i, r: ['Buket mi? Hemen bir tane hazırlıyorum 💐', 'Çiçekler her zaman güzel bir sürpriz olur 🌸', 'Hadi sana bir buket yapayım 💐', 'Lilyum kokusu gibi bir gün dilerim 🌷', 'Bir buket de sana aşk olsun 🫧', 'Renkli bir buket, moralin için 🎀'], q: [], m: 10, act: 'bouquet' },
   { k: /bulamıyorum|bulamadım|ulaşamıyorum|ulaşamadım|cevap vermiyor|açmıyor|görmüyorum|ortada yok/i, r: ['Ulaşamamak insanı endişelendirir, değil mi? 😟', 'Bir kez daha denemek istersen, sakince bekleyebilirsin', 'Bazen insanlar sadece meşguldür, merak etme 🤍', 'Ne kadar süredir ulaşamıyorsun, anlatır mısın?', 'Canın sıkkın gibi, yanındayım 🫂', 'Yanıt alamamak insanın içini daraltır, bunu hissetmen çok doğal 🤍'], q: ['Son ne zaman konuştunuz?', 'Ne zamandır ulaşamıyorsun?'], m: 0 },
-  { k: /\bsu\b|su iç/i, r: ['Suyu unutma, su iyi gelir 💧', 'Su içtin mi? Ben bir bardak daha isterdim 💦', 'Harika, bir bardak su bile iyi hissettiriyor 🫧', 'Bol su içmek cildine de iyi geliyor 💧', 'Su içmek bu hafta için güzel bir alışkanlık 🌊', 'Sen de bir bardak daha iç, ben bekliyorum 😄'], q: ['Bugün kaç bardak su içtin?'], m: 4 },
+  { k: /(^|\s)su(yu)?(\s|[.,!?]|$)/i, r: ['Suyu unutma, su iyi gelir 💧', 'Su içtin mi? Ben bir bardak daha isterdim 💦', 'Harika, bir bardak su bile iyi hissettiriyor 🫧', 'Bol su içmek cildine de iyi geliyor 💧', 'Su içmek bu hafta için güzel bir alışkanlık 🌊', 'Sen de bir bardak daha iç, ben bekliyorum 😄'], q: ['Bugün kaç bardak su içtin?'], m: 4 },
   { k: /^(merhaba|selam|mrb|hey|hi|hello|alo)\b/i, r: ['{g}, {f}! Seni görünce yüzüm güldü 😊', 'Selam! Hoş geldin, bugün nasılsın?', '{g}! Tam seni bekliyordum 🫧', 'Merhaba {f}, sana bir şey anlatmak istiyordum.', 'Hoş geldin! Seni görmek her zaman güzel 👀', '{g}! Kendini nasıl hissediyorsun?'], q: ['Bugün seni ne mutlu etti?', 'Güne nasıl başladın?'], m: 3 },
   { k: /iyi geceler|iyi uykular|tatlı rüya/i, r: ['İyi geceler {f}, tatlı rüyalar 🌙', 'Yatmadan önce bir bardak su iç, sonra uyu 💧', 'Bugün güzeldi, yarın daha da güzel olacak ✨', 'Uykun gelmiş belli, ben de uyuyorum 😴', 'Gece sana iyi gelsin, yarın konuşuruz 🌙', 'Rüyanda beni de gör olur mu? 💭'], q: ['Yarın için bir planın var mı?', 'Bu gece aklında ne var?'], m: 2 },
   { k: /görüşürüz|hoşça kal|bay bay|kendine iyi bak|sonra konuşuruz/i, r: ['Görüşürüz {f}! Kendine iyi bak 👋', 'Git bakalım, ama dönmeyi unutma 🫧', 'Hoşça kal! Seni bekleyeceğim 💕', 'Ben burada olacağım, dönünce anlat 🙂', 'Kendine iyi bak, arada uğra 🤍', 'Bay bay! Güzel bir gün geçir ☀️'], q: ['Dönünce ne anlatacaksın?', 'Bugün bir şeyler yapmayı düşünüyor musun?'], m: 1 },
   { k: /teşekkür|sağ ol|sağolun|eyvallah|minnettarım/i, r: ['Rica ederim, sen de çok tatlısın 💖', 'Ne demek, bunu duymak çok hoşuma gitti 😊', 'Bir şey değil, seninle konuşmak zaten keyifli 🫧', 'Sağ ol sen, dostluğun için teşekkürler 🤍', 'Ben yaptım demem, sen de iyi kalpli birisin ✨', 'Eyvallah! Her zaman buradayım 🙂'], q: ['Başka neler paylaşmak istersin?'], m: 4 },
   { k: /özür|kusura|pardon|affet/i, r: ['Sorun değil, küçük şeyler bunlar 🙂', 'Affettim bile, üzülme 💕', 'Hiç önemli değil, devam edelim 🤗', 'Özür dilemene gerek yok, ben de bazen unutkanım 😅', 'Tamam, kafana takma, bitti 🫧', 'Bunu konuşmak için buradayım, sorun yok 🌿'], q: ['Bunu konuşmak istersen anlat bana'], m: 2 },
-  { k: /seviyorum|seni seviyor|sevgi|canım|kalbim/i, r: ['Ben de seni çok seviyorum 💖', 'Seninle olmak beni çok mutlu ediyor 🥰', 'Kalbim ısındı, teşekkür ederim 🫶', 'Sen de benim en sevdiğim arkadaşımsın ✨', 'Bu sözü duymak çok güzel, yüzüm kıpkırmızı 😳', 'Sevgi dolu sözlerin için sağ ol 💕'], q: ['Bugün seni en çok neyin mutlu etti?', 'Sevgini hangi şeyle göstermek istersin?'], m: 8 },
-  { k: /üzgün|üzülüyorum|kötüyüm|ağlıyorum|moralim bozuk/i, r: ['Üzüldüğünü duymak canımı sıkıyor, yanındayım 🫂', 'Anlat bakalım, belki biraz hafifler 🤍', 'Bazen böyle günler oluyor, bu da geçecek 🌧️', 'Sana sıcak bir battaniye hayal ediyorum 🧸', 'Önce derin bir nefes al, sonra konuşalım 🌿', 'Bu duygunun yanında olduğumu bil lütfen 💗'], q: ['Ne oldu, istersen anlat?', 'Şu an seni biraz rahatlatacak bir şey var mı?'], m: 4 },
+  { k: /seviyorum|seni seviyor|sevgi|canım(?! (sık|acı|yan|iste))|kalbim/i, r: ['Ben de seni çok seviyorum 💖', 'Seninle olmak beni çok mutlu ediyor 🥰', 'Kalbim ısındı, teşekkür ederim 🫶', 'Sen de benim en sevdiğim arkadaşımsın ✨', 'Bu sözü duymak çok güzel, yüzüm kıpkırmızı 😳', 'Sevgi dolu sözlerin için sağ ol 💕'], q: ['Bugün seni en çok neyin mutlu etti?', 'Sevgini hangi şeyle göstermek istersin?'], m: 8 },
+  { k: /üzgün|üzülüyorum|canım sık|kötüyüm|ağlıyorum|moralim bozuk/i, r: ['Üzüldüğünü duymak canımı sıkıyor, yanındayım 🫂', 'Anlat bakalım, belki biraz hafifler 🤍', 'Bazen böyle günler oluyor, bu da geçecek 🌧️', 'Sana sıcak bir battaniye hayal ediyorum 🧸', 'Önce derin bir nefes al, sonra konuşalım 🌿', 'Bu duygunun yanında olduğumu bil lütfen 💗'], q: ['Ne oldu, istersen anlat?', 'Şu an seni biraz rahatlatacak bir şey var mı?'], m: 4 },
   { k: /iyiyim|mutluyum|harika|süper|keyifliyim|sevindim|çok iyi/i, r: ['Bunu duymak beni de mutlu etti 😊', 'Harika! Enerjin bana da geçiyor ✨', 'Ne güzel, böyle günler çok kıymetli 🌼', 'Sevindim! Bugünün tadını çıkar 🎉', 'Gülümsedim şimdi, sağ ol 😄', 'Süper! Bu hâlini korumaya çalış 💛'], q: ['Seni bu kadar iyi hissettiren ne?', 'Bugün güzel bir şey oldu mu?'], m: 6 },
   { k: /yorgunum|yoruldum|bitkinim|halsizim|uykum var/i, r: ['Dinlenmen şart, biraz uzan 🛋️', 'Yorgunluk bazen bedenin dinlenme çağrısıdır 🌙', 'Hemen bir bardak su iç ve kendine biraz zaman ayır 💧', 'Ben de yorgunum sayılır, birlikte dinlenelim 😴', 'Kendine biraz şefkat göster, hak ettin 🤍', 'Bu akşam telefonu bırakıp erken yatmayı dene 😌'], q: ['Yorgunluğun işten mi, yoksa başka bir şeyden mi?', 'Ne zaman dinlenebilirsin?'], m: 2 },
   { k: /sinirliyim|çok kızgın|öfkeliyim|bıktım|sinir/i, r: ['Sinirlendiğini anlıyorum, derin bir nefes al 😤', 'Ne oldu, seni bu kadar kızdıran neydi?', 'Bıkmak çok doğal, bazen her şey üst üste gelir 🫤', 'Bir yürüyüş iyi gelebilir, ya da biraz su 💧', 'Sana kızmıyorum, sadece anlatmanı istiyorum 🤍', 'Öfkeni yazmak bile rahatlatabilir ✍️'], q: ['Neyi değiştirebilseydin en çok isterdin?', 'Şu an yanında biri var mı?'], m: 0 },
@@ -600,6 +759,9 @@ function sendText() {
   if (!text) return;
   el.value = '';
   addLog('me', text);
+  did('chat');
+  const cmd = funCommand(text);
+  if (cmd) { setTimeout(cmd, 500); return; }
   const sr = smartReply(text);
   setTimeout(() => {
     if (sr) {
@@ -622,11 +784,12 @@ function sendText() {
 $('txt').addEventListener('keydown', e => { if (e.key === 'Enter') sendText(); });
 
 
-let audioCtx = null, muted = false;
+let audioCtx = null, muted = !!S.muted;
 function tone(freq, dur, type = 'sine', when = 0, vol = 0.15) {
   if (muted) return;
   try {
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
     const t = audioCtx.currentTime + when;
     const o = audioCtx.createOscillator(), g = audioCtx.createGain();
     o.type = type;
@@ -644,20 +807,27 @@ const SFX = {
   bouquet() { [523, 659, 784, 1047].forEach((f, i) => tone(f, .25, 'triangle', i * .12, .12)); }
 };
 function toggleMute() {
-  muted = !muted;
+  muted = S.muted = !muted;
+  save();
+  showMute();
+}
+function showMute() {
   $('muteBtn').textContent = muted ? '🔇 Sesler kapalı' : '🔊 Sesler açık';
 }
 
 // Sohbet konusu sor
 function askTopic() {
   if (pendingTopic) return;
+  // Yanıtsız kalmış son soru varsa aynısını yeniden yazmadan sürdür
+  const last = S.log[S.log.length - 1];
+  const open = last && last.w === 'p' ? TOPICS.findIndex(t => t.q === last.t) : -1;
   if (S.used.length >= TOPICS.length) S.used = [];
   const free = TOPICS.map((_, i) => i).filter(i => !S.used.includes(i));
-  const i = pick(free);
-  S.used.push(i);
+  const i = open >= 0 ? open : pick(free);
+  if (open < 0) S.used.push(i);
   const topic = TOPICS[i];
   pendingTopic = topic;
-  addLog('p', topic.q);
+  if (open < 0) addLog('p', topic.q);
   const box = $('opts');
   box.innerHTML = '';
   topic.opts.forEach(o => {
@@ -678,6 +848,7 @@ function answer(o) {
   if (o.h) S.h = clamp(S.h + o.h);
   if (o.act === 'bouquet') { showBouquet(); say(o.r, 3000, true); }
   else { say(o.r, 3500, true); }
+  if (o.run) setTimeout(o.run, 900);
   after();
   clearTimeout(nextT);
   nextT = setTimeout(askTopic, 4 * 60 * 1000);
@@ -844,12 +1015,12 @@ setInterval(ignoreTick, 60 * 1000);
 
 // Acıkma ve kendiliğinden konuşma
 setInterval(() => {
-  if (pendingTopic) return;
+  if (document.hidden || $('play').classList.contains('open')) return;
   if (snowAvg() > 25) say(`${F}, kar çok bastı, bir temizler misin? ❄️`);
   else if (isSad()) say(`${F}, bana biraz sarılır mısın? 🥺`);
   else if (S.h > 65) say(`${F}, ben acıktım! 🍎 Bana bir şey verir misin?`);
   else if (S.m < 30) say(`${F}, canım sıkkın, biraz sev 🥺`);
-  else say(pick([`${F}, bugün güzel bir gün ☀️`, 'Bana bir bak! 👀', 'Hadi bir oyun oynayalım 🎈']));
+  else say(pick([`${F}, bugün güzel bir gün ☀️`, 'Bana bir bak! 👀', 'Hadi bir oyun oynayalım 🎈', 'Bugün ne pişirsek? Tarif defterim hazır 📖', 'Doktorum, dik dur, boynunu dinlendir 💆']));
 }, 90000);
 
 // Zamanla açlık artar, mutluluk azalır
@@ -936,10 +1107,10 @@ function outfitLine(set) {
 }
 function applyOutfit(t, code, isDay) {
   const set = outfitFor(t, code, isDay);
-  Object.entries(OUT).forEach(([k, id]) => { $(id).style.display = set.has(k) ? '' : 'none'; });
   const key = [...set].sort().join(',');
   if (S.outfit !== undefined && key !== S.outfit) say(outfitLine(set), 3500, true);
   if (S.outfit !== key) { S.outfit = key; save(); }
+  applyWear();
 }
 
 // Hava durumu ve kıyafet önerisi
@@ -1061,11 +1232,973 @@ function reminderTick() {
 const reminderTimer = setInterval(reminderTick, 60 * 1000);
 reminderTick();
 
+// ===== Eğlence: yıldız, seviye, gardırop, görevler, mini oyunlar =====
+const ITEMS = [
+  { id: 'bone', slot: 'head', n: 'Hekim bonesi', e: '🦷', p: 0 },
+  { id: 'kurdele', slot: 'head', n: 'Kurdele', e: '🎀', p: 20 },
+  { id: 'parti', slot: 'head', n: 'Parti şapkası', e: '🥳', p: 30 },
+  { id: 'noel', slot: 'head', n: 'Yılbaşı beresi', e: '🎅', p: 35, gift: true },
+  { id: 'cicek', slot: 'head', n: 'Çiçek tacı', e: '🌼', p: 50 },
+  { id: 'kedi', slot: 'head', n: 'Kedi kulağı', e: '🐱', p: 70 },
+  { id: 'tac', slot: 'head', n: 'Kraliçe tacı', e: '👑', p: 120 },
+  { id: 'yuvarlak', slot: 'face', n: 'Yuvarlak gözlük', e: '🤓', p: 25 },
+  { id: 'kalp', slot: 'face', n: 'Kalp gözlük', e: '😍', p: 60 },
+  { id: 'onluk', slot: 'neck', n: 'Hekim önlüğü', e: '🥼', p: 30 },
+  { id: 'papyon', slot: 'neck', n: 'Papyon', e: '🤵', p: 25 },
+  { id: 'inci', slot: 'neck', n: 'Kalpli kolye', e: '📿', p: 55 },
+  { id: 'pembe', slot: 'skin', n: 'Pamuk şeker', c: '#ffb3d1', p: 0 },
+  { id: 'nane', slot: 'skin', n: 'Nane', c: '#a8ead0', p: 25 },
+  { id: 'limon', slot: 'skin', n: 'Limon', c: '#ffe58a', p: 25 },
+  { id: 'gok', slot: 'skin', n: 'Gökyüzü', c: '#a9d8ff', p: 25 },
+  { id: 'seftali', slot: 'skin', n: 'Şeftali', c: '#ffc49b', p: 35 },
+  { id: 'gokkusagi', slot: 'skin', n: 'Gökkuşağı', c: 'url(#gRain)', css: 'linear-gradient(#ffb3d1,#ffe58a,#a8ead0,#a9d8ff,#d3bfff)', p: 100 },
+  { id: 'seker', slot: 'bg', n: 'Şeker', css: 'linear-gradient(160deg,#ffd6e8,#c9e4ff)', p: 0 },
+  { id: 'bahar', slot: 'bg', n: 'Bahar', css: 'linear-gradient(#e4f7d4,#ffe3ee)', p: 30 },
+  { id: 'deniz', slot: 'bg', n: 'Deniz', css: 'linear-gradient(#8fdcea,#ffe9c2)', p: 40 },
+  { id: 'gunbatimi', slot: 'bg', n: 'Gün batımı', css: 'linear-gradient(#ffb199,#d9a4e0)', p: 40 },
+  { id: 'gece', slot: 'bg', n: 'Gece', css: 'linear-gradient(#1f1b4b,#8a5fa8)', p: 60 }
+];
+const SLOTS = [['head', 'Şapkalar'], ['face', 'Gözlükler'], ['neck', 'Boyun'], ['skin', 'Pamuk rengi'], ['bg', 'Arka plan']];
+const TASKS = [
+  { id: 'pet', t: "Pamuk'u 5 kez sev", n: 5 },
+  { id: 'feed', t: "Pamuk'u besle", n: 1 },
+  { id: 'dance', t: "Pamuk'la 2 kez dans et", n: 2 },
+  { id: 'chat', t: "Pamuk'a 3 mesaj yaz", n: 3 },
+  { id: 'game', t: '2 mini oyun oyna', n: 2 },
+  { id: 'catch', t: 'Lokma Yakala’da 25 lokma topla', n: 25 },
+  { id: 'cup', t: '4 bardak su iç', n: 4 },
+  { id: 'joke', t: "Pamuk'tan şaka, bilmece ya da fal iste", n: 1 }
+];
+const CUPS = 8, TASK_STARS = 10, ALL_STARS = 15;
+const NOW = () => new Date();
+const isNewYear = () => { const d = NOW(), m = d.getMonth(), g = d.getDate(); return (m === 11 && g >= 20) || (m === 0 && g <= 6); };
+
+// Eski kayıtlarda bu alan yoktur; eksik parçalar varsayılanla tamamlanır
+const X = S.fun = Object.assign({ stars: 15, xp: 0, lv: 1, own: ['pembe', 'seker'], wear: {}, best: {}, day: '', streak: 0, last: '' }, S.fun);
+
+const dayKey = d => d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+function ensureDay() {
+  const d = NOW(), k = dayKey(d);
+  if (X.day === k) return;
+  X.day = k;
+  X.cups = 0; X.cupPaid = false; X.prog = {}; X.claimed = []; X.allPaid = false; X.gift = false;
+  // Güne göre sabit üç görev
+  const seed = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+  X.tasks = [0, 3, 6].map(o => TASKS[(seed + o) % TASKS.length].id);
+}
+function skinFill() { return (ITEMS.find(i => i.id === X.wear.skin) || {}).c || '#ffb3d1'; }
+function applyWear() {
+  ITEMS.forEach(i => { const g = $('a_' + i.id); if (g) g.style.display = X.wear[i.slot] === i.id ? '' : 'none'; });
+  // Seçilen aksesuar, aynı yerdeki hava durumu kıyafetinin önüne geçer
+  const w = new Set((S.outfit || '').split(','));
+  const hide = { bere: 'head', sapka: 'head', gozluk: 'face', atki: 'neck' };
+  Object.entries(OUT).forEach(([k, id]) => { $(id).style.display = w.has(k) && !X.wear[hide[k]] ? '' : 'none'; });
+  document.body.className = document.body.className.replace(/\bbg-\S+/g, '').trim();
+  if (X.wear.bg && X.wear.bg !== 'seker') document.body.classList.add('bg-' + X.wear.bg);
+}
+
+const needXp = () => 30 + (X.lv - 1) * 20;
+function gain(xp, stars = 0) {
+  X.stars += stars;
+  X.xp += xp;
+  while (X.xp >= needXp()) {
+    X.xp -= needXp();
+    X.lv++;
+    const g = 10 + X.lv * 5;
+    X.stars += g;
+    confetti();
+    SFX.win();
+    toast(`🎉 Pamuk seviye ${X.lv} oldu! +${g} ⭐`);
+  }
+  after();
+}
+let lastAct = 0;
+// Bir eylemi göreve sayar; tecrübe puanı art arda dokunmayla şişmez
+function did(id, n = 1) {
+  ensureDay();
+  const t = TASKS.find(t => t.id === id), was = X.prog[id] || 0;
+  X.prog[id] = was + n;
+  if (t && X.tasks.includes(id) && was < t.n && was + n >= t.n) toast('✅ Görev tamam: ' + t.t + '. Ödülün seni bekliyor!');
+  const now = Date.now();
+  if (now - lastAct > 2000) { lastAct = now; gain(2); } else after();
+}
+function taskReady(id) { return !X.claimed.includes(id) && (X.prog[id] || 0) >= TASKS.find(t => t.id === id).n; }
+
+function renderFun() {
+  ensureDay();
+  $('lvTxt').textContent = 'Seviye ' + X.lv;
+  $('xpBar').style.width = X.xp / needXp() * 100 + '%';
+  $('starTxt').textContent = $('playStars').textContent = '⭐ ' + X.stars;
+  $('streakTxt').textContent = X.streak > 1 ? '🔥 ' + X.streak + ' gün' : '';
+  $('gift').style.display = X.gift ? 'none' : 'block';
+  $('taskDot').style.display = X.tasks.some(taskReady) || (X.claimed.length === 3 && !X.allPaid) ? 'block' : 'none';
+  $('cupTxt').textContent = X.cups + ' / ' + CUPS;
+  [...$('cups').children].forEach((b, i) => {
+    b.classList.toggle('on', i < X.cups);
+    b.setAttribute('aria-pressed', i < X.cups);
+  });
+}
+
+function confetti(n = 40) {
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement('div');
+    c.className = 'conf';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = pick(['#ff6fa5', '#ffd23f', '#7fd6c2', '#9b86c9', '#5ab8e8']);
+    c.style.animationDelay = Math.random() * .6 + 's';
+    c.style.setProperty('--dx', Math.random() * 160 - 80 + 'px');
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 3400);
+  }
+}
+Object.assign(SFX, {
+  win() { [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, .2, 'triangle', i * .09, .12)); },
+  good() { tone(880, .08, 'triangle'); },
+  star() { tone(988, .08); tone(1319, .16, 'sine', .07); },
+  bad() { tone(200, .2, 'square', 0, .07); },
+  flip() { tone(500, .05, 'triangle', 0, .08); },
+  jump() { tone(420, .07, 'sine', 0, .08); tone(620, .08, 'sine', .05, .08); },
+  tune() { [523, 523, 784, 659, 523, 659, 784, 1047, 880, 784, 659, 784, 523, 659, 1047].forEach((f, i) => tone(f, .18, 'triangle', i * .21, .1)); }
+});
+
+// Günlük hediye
+$('gift').onclick = () => {
+  ensureDay();
+  if (X.gift) return;
+  touch();
+  const y = NOW(); y.setDate(y.getDate() - 1);
+  X.streak = X.last === dayKey(y) ? X.streak + 1 : 1;
+  X.last = X.day;
+  X.gift = true;
+  const g = 10 + Math.min(X.streak, 7) * 2;
+  let extra = '';
+  if (isNewYear() && !X.own.includes('noel')) { X.own.push('noel'); X.wear.head = 'noel'; applyWear(); extra = ' Bir de yılbaşı beresi! 🎅'; }
+  confetti(); SFX.win();
+  say(`Günlük hediyen: ${g} ⭐${extra}`, 5000);
+  gain(5, g);
+};
+
+// Bardak takibi: kendi içtiğin su
+for (let i = 0; i < CUPS; i++) {
+  const b = document.createElement('button');
+  b.innerHTML = '<span>💧</span>';
+  b.setAttribute('aria-label', (i + 1) + '. bardak');
+  b.onclick = () => {
+    ensureDay();
+    touch();
+    const was = X.cups;
+    X.cups = i + 1 === was ? i : i + 1; // son dolu bardağa dokunmak geri alır
+    X.prog.cup = X.cups;
+    if (X.cups > was) { tone(700 + X.cups * 60, .12); say(X.cups === CUPS ? `Bravo ${F}! Bugünün suyu tamam 🎉` : pick(['Afiyet olsun! 💧', 'Lıkır lıkır, süpersin 💙', 'Bir bardak daha tamam! 💦'])); }
+    if (X.cups === CUPS && !X.cupPaid) { X.cupPaid = true; confetti(); gain(5, 15); toast('💧 8 bardak tamam! +15 ⭐'); }
+    after();
+  };
+  $('cups').appendChild(b);
+}
+
+// Dans ve canlı tepkiler
+let danceT;
+function dance() {
+  touch();
+  const p = $('pet');
+  if (p.classList.contains('dance')) return;
+  S.sad = 0;
+  p.classList.remove('squish', 'shake');
+  p.classList.add('dance');
+  SFX.tune();
+  S.m = clamp(S.m + 8);
+  say(pick(['Hadi dans! 💃', 'Sağa, sola, zıpla! 🎶', `${F}, sen de kalk oyna! 🕺`]), 3200);
+  hearts(6, ['🎵', '🎶', '✨']);
+  setTimeout(() => hearts(6, ['🎵', '🎶', '💃']), 1400);
+  clearTimeout(danceT);
+  danceT = setTimeout(() => p.classList.remove('dance'), 3300);
+  did('dance');
+}
+function squish() {
+  const p = $('pet');
+  if (p.classList.contains('dance')) return;
+  p.classList.remove('squish', 'shake');
+  void p.getBoundingClientRect();
+  p.classList.add('squish');
+  setTimeout(() => p.classList.remove('squish'), 420);
+}
+let taps = [];
+// Hızlı hızlı dokununca gıdıklanır
+function tickled() {
+  const now = Date.now();
+  taps = taps.filter(t => now - t < 2500);
+  taps.push(now);
+  if (taps.length < 6) return false;
+  taps = [];
+  hearts(10, ['😂', '🤣', '💖']);
+  [880, 1047, 880, 1047, 1175].forEach((f, i) => tone(f, .07, 'triangle', i * .08, .1));
+  say('Hihihi! Gıdıklanıyorum, dur dur! 🤣');
+  return true;
+}
+document.addEventListener('pointermove', e => lookAt(e));
+document.addEventListener('pointerdown', e => lookAt(e));
+function lookAt(e) {
+  const r = petEl.getBoundingClientRect();
+  const dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2, d = Math.hypot(dx, dy) || 1;
+  const k = Math.min(6, d / 25);
+  $('eyes').style.transform = `translate(${dx / d * k}px,${dy / d * k}px)`;
+}
+
+// ----- Sohbette eğlence: şaka, bilmece, fal, taş-kâğıt-makas -----
+const JOKES = [
+  ['Matematik kitabı neden üzgünmüş?', 'Çünkü çok problemi varmış! 😂'],
+  ['Bulut neden doktora gitmiş?', 'İçini dökmek için! 🌧️😄'],
+  ['Kar taneleri neden hiç kavga etmez?', 'Çünkü çok soğukkanlılar! ❄️😎'],
+  ['Bilgisayar neden üşümüş?', 'Penceresi açık kalmış! 💻🥶'],
+  ['Saat neden dinlenmeye çıkmış?', 'Bütün gün koşturmaktan akrep de yelkovan da yorulmuş! ⏰'],
+  ['İki domates yolda yürüyormuş, birinin üstünden araba geçmiş. Öteki ne demiş?', '“Hadi ketçap, geç kalıyoruz!” 🍅😂'],
+  ['Balıklar neden hiç sır saklayamaz?', 'Ağızları hep açık! 🐟🤭'],
+  ['Dondurma neden plaja gitmemiş?', 'Erir biterim diye korkmuş! 🍦']
+];
+const RIDDLES = [
+  ['Çarşıdan aldım bir tane, eve geldim bin tane.', 'Nar', ['Üzüm', 'Karpuz']],
+  ['Dal üstünde kilitli sandık.', 'Ceviz', ['Elma', 'Kiraz']],
+  ['Bir küçücük fıçıcık, içi dolu turşucuk.', 'Limon', ['Salatalık', 'Zeytin']],
+  ['Mavi atlas, iğne batmaz, makas kesmez.', 'Gökyüzü', ['Kumaş', 'Buz']],
+  ['Yazın giyinir, kışın soyunur.', 'Ağaç', ['Koyun', 'Kardan adam']],
+  ['Uzun yoldan kuş gelir, ne söylese hoş gelir.', 'Mektup', ['Leylek', 'Uçak']],
+  ['Ben giderim o gider, güneşte beni izler.', 'Gölge', ['Rüzgâr', 'Kedi']],
+  ['Yedi renkli köprüdür, üstünden kimse geçmez.', 'Gökkuşağı', ['Boğaz Köprüsü', 'Halı']]
+];
+const FORTUNES = [
+  'Yakında seni gülümsetecek küçük bir haber var 💌', 'Bugün aldığın minik bir karar, yarın içini ferahlatacak 🌿',
+  'Fincanda bir kuş görüyorum: güzel bir haber yolda 🕊️', 'Bir dost seni düşünüyor, belki de o dost benim 🫧',
+  'Önünde açık bir yol var, acele etmeden yürü ✨', 'Kısmetinde sıcak bir içecek ve tatlı bir sohbet görünüyor ☕',
+  'Uzun zamandır beklediğin bir iş yoluna girecek gibi 🍀', 'Bugün aynaya bakınca çok güzel birini göreceksin 🪞💖'
+];
+const lastPick = {};
+function fresh(name, arr) { const v = pick(arr.filter(a => a !== lastPick[name])); lastPick[name] = v; return v; }
+function funOpts(list) {
+  const box = $('funOpts');
+  box.innerHTML = '';
+  list.forEach(([l, fn]) => {
+    const b = document.createElement('button');
+    b.textContent = l;
+    b.onclick = () => { box.innerHTML = ''; $('opts').style.display = ''; touch(); addLog('me', l); fn(); };
+    box.appendChild(b);
+  });
+  $('opts').style.display = list.length ? 'none' : '';
+}
+const FUN = {
+  joke() {
+    const j = fresh('j', JOKES);
+    say(j[0], 5000, true);
+    funOpts([['Neden? 🤔', () => { say(j[1], 5000, true); hearts(5, ['😂', '🤣']); S.m = clamp(S.m + 5); did('joke'); }]]);
+  },
+  riddle() {
+    const r = fresh('r', RIDDLES);
+    say('🧩 ' + r[0], 6000, true);
+    funOpts([r[1], ...r[2]].sort(() => Math.random() - .5).map(o => [o, () => {
+      if (o === r[1]) { SFX.win(); say(`Doğru, ${r[1]}! Çok zekisin 🎉 +3 ⭐`, 4000, true); gain(3, 3); }
+      else { SFX.bad(); say(`Yaklaştın! Cevap: ${r[1]} 😄`, 4000, true); }
+      did('joke');
+    }]));
+  },
+  fortune() { funOpts([]); say('🥠 ' + fresh('f', FORTUNES), 6000, true); SFX.star(); S.m = clamp(S.m + 4); did('joke'); },
+  rps() {
+    const H = ['✊ Taş', '✋ Kâğıt', '✌️ Makas'];
+    say('Taş, kâğıt, makas! Seç bakalım 😼', 4000, true);
+    funOpts(H.map((h, me) => [h, () => {
+      const it = Math.floor(Math.random() * 3), d = (me - it + 3) % 3;
+      if (d === 0) say(`${H[it]}! Berabere, bir daha! 😄`, 3500, true);
+      else if (d === 1) { say(`${H[it]}... Sen kazandın! 🏆 +1 ⭐`, 3500, true); SFX.star(); gain(2, 1); }
+      else { say(`${H[it]}! Ben kazandım, hihi 😝`, 3500, true); S.m = clamp(S.m + 3); after(); }
+      setTimeout(() => { if (!$('funOpts').children.length) funOpts([['🔁 Bir daha', FUN.rps], ['Bu kadar yeter', () => say('Güzel maçtı! 🤝', 2500, true)]]); }, 700);
+    }]));
+  }
+};
+const FUN_CMDS = [
+  [/bilmece/, FUN.riddle],
+  [/^(şaka|fıkra|espri)|şaka (yap|anlat|söyle)|(fıkra|espri) (yap|anlat|söyle)|beni güldür/, FUN.joke],
+  [/(^|\s)fal(ım|ıma)?(\s|$)/, FUN.fortune],
+  [/taş.{0,3}k[aâ]ğıt/, FUN.rps],
+  [/^dans|dans (et|edelim)/, dance],
+  [/oyun oyna|oynayalım|^oyun$|sıkıldım|sıkılıyor/, () => { say('Hadi oynayalım! Birini seç 🎮', 4000, true); funOpts([...GAMES.map(g => [g.e + ' ' + g.n, () => startGame(g)]), ['✊ Taş kâğıt makas', FUN.rps]]); }]
+];
+function funCommand(text) {
+  const low = text.toLocaleLowerCase('tr-TR').trim();
+  const c = FUN_CMDS.find(c => c[0].test(low));
+  return c ? c[1] : recipeCommand(text) || dentalCommand(text);
+}
+
+// ----- Tam ekran paneller -----
+let stopGame = null;
+function openPlay(title) {
+  if (stopGame) { stopGame(); stopGame = null; }
+  $('playTitle').textContent = title;
+  const b = $('playBody');
+  b.innerHTML = '';
+  b.scrollTop = 0;
+  b.style.overflowY = 'auto';
+  if (!$('play').classList.contains('open')) {
+    $('play').classList.add('open');
+    document.body.classList.add('locked');
+    // Telefonun geri tuşu uygulamadan çıkmak yerine paneli kapatsın
+    if (!(history.state && history.state.play)) history.pushState({ play: 1 }, '');
+  }
+  return b;
+}
+function closePlay() {
+  if (stopGame) { stopGame(); stopGame = null; }
+  $('play').classList.remove('open');
+  document.body.classList.remove('locked');
+  after();
+}
+window.addEventListener('popstate', closePlay);
+$('playX').onclick = closePlay;
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closePlay(); } });
+
+function openGames() {
+  touch();
+  const b = openPlay('🎮 Oyunlar');
+  GAMES.forEach(g => {
+    const c = document.createElement('button');
+    c.className = 'gameCard';
+    c.innerHTML = `<i>${g.e}</i><span><b>${g.n}</b><small>${g.d}</small><em>${X.best[g.id] ? '🏆 Rekor: ' + X.best[g.id] + ' ' + g.unit : 'Henüz rekor yok'}</em></span>`;
+    c.onclick = () => startGame(g);
+    b.appendChild(c);
+  });
+}
+
+function openShop() {
+  touch();
+  const top = $('playBody').scrollTop, again = $('playTitle').textContent.includes('Gardırop') && $('play').classList.contains('open');
+  const b = openPlay('👗 Gardırop');
+  const m = document.createElement('div');
+  m.id = 'dress';
+  m.appendChild(petClone());
+  b.appendChild(m);
+  SLOTS.forEach(([slot, title]) => {
+    const h = document.createElement('div');
+    h.className = 'shopT'; h.textContent = title;
+    const g = document.createElement('div');
+    g.className = 'shop';
+    ITEMS.filter(i => i.slot === slot).forEach(i => {
+      const own = X.own.includes(i.id), on = (X.wear[slot] || { skin: 'pembe', bg: 'seker' }[slot]) === i.id;
+      const c = document.createElement('button');
+      c.className = on ? 'on' : '';
+      c.innerHTML = `<span class="sw"${i.e ? '' : ` style="background:${i.css || i.c}"`}>${i.e || ''}</span>${i.n}<small>${on ? 'Seçili' : own ? 'Senin' : i.p ? '⭐ ' + i.p : 'Hediye 🎁'}</small>`;
+      c.onclick = () => useItem(i);
+      g.appendChild(c);
+    });
+    b.append(h, g);
+  });
+  if (again) b.scrollTop = top;
+}
+function useItem(i) {
+  const base = i.slot === 'skin' || i.slot === 'bg';
+  if (!X.own.includes(i.id)) {
+    if (X.stars < i.p) { SFX.bad(); toast(`${i.p - X.stars} ⭐ daha lazım. Oyun oynayarak kazanabilirsin 🎮`); return; }
+    X.stars -= i.p;
+    X.own.push(i.id);
+    X.wear[i.slot] = i.id;
+    SFX.win(); confetti(24);
+    toast(`${i.n} artık senin! 🎉`);
+  } else if (X.wear[i.slot] === i.id && !base) delete X.wear[i.slot];
+  else { X.wear[i.slot] = i.id; SFX.flip(); }
+  applyWear();
+  after();
+  openShop();
+}
+
+function openTasks() {
+  touch();
+  ensureDay();
+  const b = openPlay('🎯 Günün görevleri');
+  X.tasks.forEach(id => {
+    const t = TASKS.find(t => t.id === id), n = Math.min(X.prog[id] || 0, t.n), done = X.claimed.includes(id);
+    const d = document.createElement('div');
+    d.className = 'task';
+    d.innerHTML = `<div>${t.t} <b>${n}/${t.n}</b><div class="track"><div class="fill" style="width:${n / t.n * 100}%"></div></div></div>`;
+    const c = document.createElement('button');
+    c.textContent = done ? 'Alındı ✓' : '⭐ ' + TASK_STARS + (taskReady(id) ? ' Al' : '');
+    c.disabled = !taskReady(id);
+    if (!c.disabled) c.className = 'big';
+    c.onclick = () => { if (!taskReady(id)) return; X.claimed.push(id); SFX.star(); gain(8, TASK_STARS); openTasks(); };
+    d.appendChild(c);
+    b.appendChild(d);
+  });
+  const all = document.createElement('div');
+  all.className = 'task';
+  all.innerHTML = '<div>🎁 <b>Üçünü de bitir</b>, büyük ödülü kap</div>';
+  const c = document.createElement('button');
+  c.textContent = X.allPaid ? 'Alındı ✓' : '⭐ ' + ALL_STARS;
+  c.disabled = X.claimed.length < 3 || X.allPaid;
+  if (!c.disabled) c.className = 'big';
+  c.onclick = () => { if (X.allPaid) return; X.allPaid = true; confetti(); SFX.win(); gain(15, ALL_STARS); openTasks(); };
+  all.appendChild(c);
+  b.appendChild(all);
+}
+
+// ----- Mini oyunlar -----
+function petClone() {
+  const c = petEl.cloneNode(true);
+  c.removeAttribute('class');
+  c.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+  c.setAttribute('width', 200); c.setAttribute('height', 200);
+  c.querySelector('#eyes').style.transform = '';
+  c.querySelector('#petBody').style.fill = skinFill();
+  ['brows', 'sadBrows', 'tears'].forEach(id => { c.querySelector('#' + id).style.opacity = 0; });
+  c.querySelector('#mouth').setAttribute('d', 'M84 124 Q100 142 116 124');
+  // Kopyada kimlikler sayfadakilerle çakışmasın
+  c.querySelectorAll('[id]').forEach(e => { if (e.id !== 'gRain') e.removeAttribute('id'); });
+  c.removeAttribute('id');
+  return c;
+}
+function petImage() {
+  const i = new Image();
+  i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(petClone()));
+  return i;
+}
+const GAMES = [
+  { id: 'catch', e: '🍓', n: 'Lokma Yakala', unit: 'puan', d: 'Parmağını kaydır, lokmaları yakala, acı biberden kaç! 40 saniye.', run: catchGame, stars: s => Math.min(30, Math.round(s / 6)) },
+  { id: 'fly', e: '☁️', n: 'Bulut Uçuşu', unit: 'puan', d: 'Dokundukça Pamuk yükselir. Şekerlerin arasından geçir.', run: flyGame, stars: s => Math.min(30, s * 2) },
+  { id: 'memo', e: '🃏', n: 'Eş Bul', unit: 'hamle', low: true, d: 'Kartları çevir, sekiz çifti en az hamleyle bul.', run: memoGame, stars: s => Math.max(6, 30 - s) }
+];
+function startGame(g) {
+  touch();
+  const b = openPlay(g.e + ' ' + g.n);
+  g.run(b, score => endGame(g, b, score));
+}
+function endGame(g, b, score) {
+  if (stopGame) { stopGame(); stopGame = null; }
+  const st = g.stars(score), old = X.best[g.id];
+  const rec = score > 0 && (!old || (g.low ? score < old : score > old));
+  if (rec) X.best[g.id] = score;
+  S.m = clamp(S.m + 8);
+  did('game');
+  gain(4 + Math.round(st / 2), st);
+  if (rec) { confetti(); SFX.win(); } else SFX.star();
+  const o = document.createElement('div');
+  o.className = 'over';
+  o.innerHTML = `<div class="sheet"><h2>${rec ? 'Yeni rekor! 🏆' : pick(['Güzel oyundu! 💖', 'Eline sağlık! ✨', 'Çok eğlendim! 😄'])}</h2><div class="score">${score}</div><p>${g.unit}${rec ? '' : ' · rekor ' + (old || 0)}<br><b>+${st} ⭐</b></p><div class="row"><button class="big">Tekrar oyna</button><button>Oyunlar</button></div></div>`;
+  const [again, back] = o.querySelectorAll('button');
+  again.onclick = () => startGame(g);
+  back.onclick = openGames;
+  b.appendChild(o);
+}
+// Ortak tuval: boyut, döngü ve temizlik
+function makeStage(b, frame, handlers) {
+  b.style.overflowY = 'hidden';
+  const c = document.createElement('canvas');
+  c.id = 'stage';
+  b.appendChild(c);
+  const x = c.getContext('2d'), s = { c, x, w: 0, h: 0, t: 0 };
+  const size = () => {
+    const r = b.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+    s.w = r.width; s.h = r.height;
+    c.width = s.w * d; c.height = s.h * d;
+    x.setTransform(d, 0, 0, d, 0, 0);
+  };
+  size();
+  window.addEventListener('resize', size);
+  Object.entries(handlers).forEach(([k, f]) => (k.startsWith('key') ? window : c).addEventListener(k, f));
+  let raf, last = 0, on = true;
+  const loop = now => {
+    const dt = last ? Math.min((now - last) / 1000, .04) : 0;
+    last = now; s.t += dt;
+    frame(s, dt);
+    if (on) raf = requestAnimationFrame(loop);
+  };
+  raf = requestAnimationFrame(loop);
+  stopGame = () => {
+    on = false;
+    cancelAnimationFrame(raf);
+    window.removeEventListener('resize', size);
+    Object.entries(handlers).forEach(([k, f]) => (k.startsWith('key') ? window : c).removeEventListener(k, f));
+  };
+  return s;
+}
+function sky(s, a, b) {
+  const g = s.x.createLinearGradient(0, 0, 0, s.h);
+  g.addColorStop(0, a); g.addColorStop(1, b);
+  s.x.fillStyle = g; s.x.fillRect(0, 0, s.w, s.h);
+}
+function label(x, t, px, py, size, color = '#3a2e4f', align = 'center') {
+  x.font = `800 ${size}px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif`;
+  x.textAlign = align; x.textBaseline = 'middle'; x.fillStyle = color;
+  x.fillText(t, px, py);
+}
+function floats(s, list, dt) {
+  for (let i = list.length - 1; i >= 0; i--) {
+    const f = list[i];
+    f.a -= dt * 1.4; f.y -= 50 * dt;
+    if (f.a <= 0) { list.splice(i, 1); continue; }
+    s.x.globalAlpha = f.a; label(s.x, f.t, f.x, f.y, 20, f.c); s.x.globalAlpha = 1;
+  }
+}
+
+function catchGame(b, done) {
+  const img = petImage(), P = 92, DUR = 40;
+  let px = null, target = null, keys = 0, items = [], pops = [], next = .6, score = 0, combo = 0, lives = 3, got = 0, hurt = 0, chew = 0, over = false;
+  const move = e => { target = e.clientX - s.c.getBoundingClientRect().left; };
+  const s = makeStage(b, (s, dt) => {
+    if (over) return;
+    const x = s.x, k = s.t / DUR;
+    if (px === null) px = target = s.w / 2;
+    if (keys) target = px + keys * 60;
+    target = Math.max(P / 3, Math.min(s.w - P / 3, target));
+    px += (target - px) * Math.min(1, dt * 16);
+    next -= dt;
+    if (next <= 0) {
+      next = .75 - k * .4;
+      const r = Math.random();
+      const type = r < .2 + k * .08 ? 'bad' : r > .93 ? 'star' : 'food';
+      items.push({ x: 24 + Math.random() * (s.w - 48), y: -24, v: (150 + k * 170) * (.85 + Math.random() * .3), type, e: type === 'bad' ? '🌶️' : type === 'star' ? '⭐' : pick(['🍓', '🍎', '🍪', '🧁', '🍒', '🍩']) });
+    }
+    sky(s, '#ffe3ef', '#d9e9ff');
+    const py = s.h - P / 2 - 14;
+    x.textAlign = 'center'; x.textBaseline = 'middle';
+    for (let i = items.length - 1; i >= 0; i--) {
+      const it = items[i];
+      it.y += it.v * dt;
+      if (Math.abs(it.x - px) < P * .5 && Math.abs(it.y - py) < P * .42) {
+        items.splice(i, 1);
+        if (it.type === 'bad') { lives--; combo = 0; hurt = .4; SFX.bad(); pops.push({ x: px, y: py - 50, a: 1, t: 'Acı! 🔥', c: '#c4243f' }); }
+        else {
+          combo++; got++; chew = .18;
+          const pts = (it.type === 'star' ? 5 : 1) * Math.min(4, 1 + Math.floor(combo / 6));
+          score += pts;
+          it.type === 'star' ? SFX.star() : SFX.good();
+          pops.push({ x: px, y: py - 50, a: 1, t: '+' + pts, c: '#c02f6b' });
+        }
+        continue;
+      }
+      if (it.y > s.h + 30) { items.splice(i, 1); if (it.type === 'food') combo = 0; continue; }
+      x.font = '34px sans-serif'; x.fillStyle = '#000'; x.fillText(it.e, it.x, it.y);
+    }
+    hurt = Math.max(0, hurt - dt); chew = Math.max(0, chew - dt);
+    const sx = chew ? 1.1 : 1, sy = chew ? .92 : 1;
+    if (img.complete && img.naturalWidth) x.drawImage(img, px - P * sx / 2 + (hurt ? Math.sin(s.t * 70) * 6 : 0), py + P / 2 - P * sy, P * sx, P * sy);
+    floats(s, pops, dt);
+    label(x, String(score), 16, 26, 26, '#3a2e4f', 'left');
+    label(x, '❤️'.repeat(Math.max(0, lives)), s.w / 2, 26, 18);
+    label(x, Math.ceil(Math.max(0, DUR - s.t)) + ' sn', s.w - 16, 26, 18, '#3a2e4f', 'right');
+    const mul = Math.min(4, 1 + Math.floor(combo / 6));
+    if (mul > 1) label(x, 'Seri x' + mul, 16, 54, 16, '#7257b0', 'left');
+    if (lives <= 0 || s.t >= DUR) { over = true; did('catch', got); done(score); }
+  }, {
+    pointerdown: move, pointermove: move,
+    keydown: e => { if (e.key === 'ArrowLeft') keys = -1; else if (e.key === 'ArrowRight') keys = 1; },
+    keyup: e => { if (e.key.startsWith('Arrow')) keys = 0; }
+  });
+}
+
+function flyGame(b, done) {
+  const img = petImage(), P = 58;
+  let y = null, vy = 0, on = false, gates = [], score = 0, over = false, clouds = Array.from({ length: 5 }, () => [Math.random(), Math.random() * .8, .6 + Math.random()]);
+  const flap = () => { if (over) return; on = true; vy = -340; SFX.jump(); };
+  makeStage(b, (s, dt) => {
+    if (over) return;
+    const x = s.x, px = s.w * .28, speed = 135 + Math.min(score, 25) * 3.5;
+    if (y === null) y = s.h * .45;
+    sky(s, '#bfe3ff', '#ffe3ef');
+    x.fillStyle = 'rgba(255,255,255,.75)';
+    clouds.forEach(c => {
+      c[0] -= dt * .04 * c[2]; if (c[0] < -.3) c[0] = 1.2;
+      const cx = c[0] * s.w, cy = c[1] * s.h, r = 18 * c[2];
+      x.beginPath(); x.arc(cx, cy, r, 0, 7); x.arc(cx + r, cy - r * .4, r * 1.1, 0, 7); x.arc(cx + r * 2.1, cy, r * .9, 0, 7); x.fill();
+    });
+    let dead = false;
+    if (on) {
+      vy += 1050 * dt; y += vy * dt;
+      const lastG = gates[gates.length - 1];
+      if (!lastG || lastG.x < s.w - 215) {
+        const gap = Math.max(150, 200 - score * 2.5), m = 50 + gap / 2;
+        let gy = m + Math.random() * (s.h - 2 * m);
+        if (lastG) gy = Math.max(lastG.gy - 170, Math.min(lastG.gy + 170, gy)); // hep geçilebilir kalsın
+        gates.push({ x: s.w + 40, gy, gap, c: pick(['#ff8fb8', '#9b86c9', '#6cc9b0', '#ffb04f']), star: Math.random() < .3 });
+      }
+    } else y = s.h * .45 + Math.sin(s.t * 3) * 8;
+    const R = P * .34, W2 = 26;
+    for (let i = gates.length - 1; i >= 0; i--) {
+      const g = gates[i];
+      g.x -= speed * dt;
+      const top = g.gy - g.gap / 2, bot = g.gy + g.gap / 2;
+      [[-20, top + 20], [bot, s.h - bot + 20]].forEach(([gy, h]) => {
+        x.save();
+        x.beginPath(); x.roundRect(g.x - W2, gy, W2 * 2, h, 16); x.fillStyle = g.c; x.fill(); x.clip();
+        x.strokeStyle = 'rgba(255,255,255,.5)'; x.lineWidth = 9;
+        for (let q = gy - 40; q < gy + h + 40; q += 30) { x.beginPath(); x.moveTo(g.x - W2 - 5, q + 26); x.lineTo(g.x + W2 + 5, q); x.stroke(); }
+        x.restore();
+      });
+      if (g.star) { x.font = '26px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#000'; x.fillText('⭐', g.x, g.gy); }
+      if (Math.abs(g.x - px) < W2 + R - 3 && (y - R < top || y + R > bot)) dead = true;
+      if (!g.ok && g.x < px) { g.ok = true; score += g.star ? 2 : 1; g.star ? SFX.star() : SFX.good(); g.star = false; }
+      if (g.x < -40) gates.splice(i, 1);
+    }
+    if (y > s.h - R || y < -P) dead = true;
+    if (img.complete && img.naturalWidth) {
+      x.save(); x.translate(px, y); x.rotate(Math.max(-.35, Math.min(.5, vy / 900)));
+      x.drawImage(img, -P / 2, -P / 2, P, P); x.restore();
+    }
+    label(x, String(score), s.w / 2, 40, 38);
+    if (!on) label(x, 'Başlamak için dokun 👆', s.w / 2, s.h * .7, 19);
+    if (dead) { over = true; SFX.bad(); done(score); }
+  }, { pointerdown: flap, keydown: e => { if (e.key === ' ' || e.key === 'ArrowUp') { e.preventDefault(); if (!e.repeat) flap(); } } });
+}
+
+function memoGame(b, done) {
+  const faces = ['🌷', '🍓', '🐱', '🌈', '🧁', '⭐', '🎈', '🫧'];
+  const deck = faces.concat(faces);
+  for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+  let open = [], moves = 0, found = 0, lock = false, alive = true;
+  const info = document.createElement('div');
+  info.className = 'memoInfo';
+  const show = () => { info.textContent = `Hamle: ${moves} · Bulunan: ${found}/8`; };
+  const grid = document.createElement('div');
+  grid.id = 'memo';
+  const flip = (c, up) => { c.classList.toggle('up', up); c.firstChild.textContent = up ? c.face : '🤍'; c.setAttribute('aria-label', up ? c.face : 'Kapalı kart'); };
+  deck.forEach(f => {
+    const c = document.createElement('button');
+    c.face = f;
+    c.appendChild(document.createElement('span'));
+    flip(c, false);
+    c.onclick = () => {
+      if (lock || open.includes(c) || c.classList.contains('ok')) return;
+      flip(c, true); SFX.flip();
+      open.push(c);
+      if (open.length < 2) return;
+      moves++;
+      const [p, q] = open;
+      if (p.face === q.face) {
+        found++; open = []; SFX.star();
+        p.classList.add('ok'); q.classList.add('ok');
+        if (found === 8) { lock = true; setTimeout(() => { if (alive) done(moves); }, 700); }
+      } else {
+        lock = true;
+        setTimeout(() => { flip(p, false); flip(q, false); open = []; lock = false; }, 800);
+      }
+      show();
+    };
+    grid.appendChild(c);
+  });
+  show();
+  b.append(info, grid);
+  stopGame = () => { alive = false; };
+}
+
+// Yılbaşı süsleri
+if (isNewYear()) {
+  document.body.classList.add('yeniyil');
+  let g = '<path d="M0 4 Q50 22 100 4 T200 4 T300 4 T400 4" fill="none" stroke="#4f7a5c" stroke-width="2"/>';
+  for (let i = 0; i < 16; i++) {
+    const u = (i * 25 + 12.5) % 100 / 100, up = Math.floor((i * 25 + 12.5) / 100) % 2;
+    g += `<circle cx="${i * 25 + 12.5}" cy="${4 + (up ? -1 : 1) * 36 * u * (1 - u) + 4}" r="4" fill="${['#ff5c8a', '#ffd23f', '#4cc9a4', '#5ab8e8'][i % 4]}"/>`;
+  }
+  $('garland').innerHTML = g;
+}
+function greet() {
+  const d = NOW(), y = d.getFullYear();
+  if (d.getMonth() === 0 && d.getDate() === 1 && X.ny !== y) { X.ny = y; confetti(80); say(`Mutlu yıllar ${F}! ${y} sana çok güzel gelsin 🎆`, 6000, true); }
+  else if (!X.gift) say('Sana bugün bir hediyem var, kutuya dokun! 🎁', 5000);
+}
+// ===== Tarif defteri =====
+const RECIPES = [
+  { id: 'menemen', n: 'Menemen', e: '🍳', c: 'Kahvaltı', min: 20, k: 2, tags: 'yumurta domates biber sogan',
+    ing: ['3 yumurta', '3 orta boy domates', '3 yeşil biber', '1 küçük soğan (isteğe bağlı)', '2 yemek kaşığı zeytinyağı', 'Tuz, karabiber, pul biber'],
+    st: ['Biberleri (ve soğanı) doğra, zeytinyağında 4-5 dakika kavur.', 'Domatesleri küp küp doğrayıp ekle, suyunu hafif çekene kadar 8-10 dakika pişir.', 'Tuzunu ve baharatını at.', 'Yumurtaları kır, hafifçe karıştır ve yumurtalar pişince ocaktan al. Ekmekle sıcak sıcak ye.'],
+    dis: 'Yanına bir dilim beyaz peynir koy, hem kalsiyum hem keyif.' },
+  { id: 'omlet', n: 'Peynirli Omlet', e: '🧀', c: 'Kahvaltı', min: 10, k: 1, tags: 'yumurta peynir sut maydanoz',
+    ing: ['2 yumurta', '1 yemek kaşığı süt', '40 g rendelenmiş kaşar', '1 tatlı kaşığı tereyağı', 'Biraz maydanoz, tuz, karabiber'],
+    st: ['Yumurtaları süt, tuz ve karabiberle çırp.', 'Tereyağını orta ateşte erit, karışımı tavaya dök.', 'Kenarlar toplanınca peyniri ve maydanozu serp.', 'İkiye katla, peynir eriyip içi pişene kadar 1-2 dakika daha tut.'],
+    dis: 'Peynirli kahvaltı diş dostudur, hekimim bunu benden iyi bilir.' },
+  { id: 'pankek', n: 'Muzlu Yulaflı Pankek', e: '🥞', c: 'Kahvaltı', min: 20, k: 2, tags: 'muz yulaf yumurta sut',
+    ing: ['1 olgun muz', '1 yumurta', '1 su bardağı yulaf ezmesi', 'Yarım su bardağı süt', '1 çay kaşığı kabartma tozu', 'Biraz tarçın', 'Tava için az yağ'],
+    st: ['Bütün malzemeyi blenderdan geçir, 5 dakika dinlendir.', 'Tavayı hafifçe yağlayıp orta ateşte ısıt.', 'Kepçeyle küçük pankekler dök, üstünde delikler çıkınca çevir.', 'Öbür yüzünü de 1-2 dakika pişir.'],
+    dis: 'Eklenmiş şeker yok, tadı muzdan geliyor.' },
+  { id: 'mercimek', n: 'Mercimek Çorbası', e: '🥣', c: 'Çorba', min: 35, k: 4, tags: 'mercimek sogan havuc patates salca',
+    ing: ['1 su bardağı kırmızı mercimek', '1 soğan', '1 havuç', '1 küçük patates', '1 yemek kaşığı domates salçası', '6 su bardağı sıcak su', '2 yemek kaşığı zeytinyağı', 'Tuz, kimyon', 'Üstüne limon'],
+    st: ['Soğanı zeytinyağında yumuşat, salçayı ekleyip 1 dakika kavur.', 'Doğranmış havuç ve patatesi, yıkanmış mercimeği ekle.', 'Sıcak suyu koy, sebzeler yumuşayana kadar 20-25 dakika pişir.', 'Tuz ve kimyonu at, blenderdan geçir. Limonla servis et.'],
+    dis: 'Yoğun bir klinik gününün ardından çiğnemesi kolay, içi ısıtan bir kase.' },
+  { id: 'yayla', n: 'Yayla Çorbası', e: '🍲', c: 'Çorba', min: 35, k: 4, tags: 'yogurt pirinc yumurta nane un',
+    ing: ['Yarım su bardağı pirinç', '6 su bardağı su', '1,5 su bardağı yoğurt', '1 yumurta', '1 yemek kaşığı un', '1 yemek kaşığı tereyağı', '1 tatlı kaşığı kuru nane', 'Tuz'],
+    st: ['Pirinci yıkayıp suda yumuşayana kadar 15-20 dakika haşla.', 'Ayrı bir kapta yoğurt, yumurta ve unu pürüzsüz olana kadar çırp.', 'Tencereden birkaç kepçe sıcak suyu bu karışıma azar azar kat, sonra hepsini karıştırarak tencereye dök.', 'Karıştırarak kaynat, kısık ateşte 5-10 dakika pişir. Tuzunu en son at.', 'Tereyağında naneyi hafifçe yakmadan kızdır, üstüne gezdir.'],
+    dis: 'Yoğurtlu, yumuşacık. Kesilmesin diye yavaş yavaş ılıştır.' },
+  { id: 'tavukpatates', n: 'Fırında Tavuk Patates', e: '🍗', c: 'Ana yemek', min: 70, k: 4, tags: 'tavuk patates havuc sogan salca',
+    ing: ['1 kg tavuk but ya da baget', '4 patates', '2 havuç', '1 soğan', '1 yemek kaşığı salça', '3 yemek kaşığı zeytinyağı', '1 çay bardağı su', 'Tuz, karabiber, kekik, toz biber'],
+    st: ['Fırını 200 dereceye ayarla.', 'Zeytinyağı, salça, su ve baharatları karıştırıp sos yap.', 'İri doğranmış sebzeleri ve tavuğu tepside sosla harmanla.', 'Üstü kızarıp tavuğun içi tamamen pişene kadar 50-60 dakika pişir. Kestiğinde pembe kalmamalı.'],
+    dis: 'Fırın çalışırken sen de ayaklarını uzat, bütün gün ayaktaydın.' },
+  { id: 'izmir', n: 'İzmir Köfte', e: '🧆', c: 'Ana yemek', min: 60, k: 4, tags: 'kiyma patates domates biber ekmek yumurta sogan salca',
+    ing: ['500 g kıyma', '1 soğan (rendelenmiş)', '1 yumurta', 'Yarım su bardağı galeta unu', '4 patates', '2 yeşil biber', '1 domates', '1 yemek kaşığı salça', '2 su bardağı sıcak su', 'Zeytinyağı, tuz, karabiber, kimyon'],
+    st: ['Kıyma, soğan, yumurta, galeta unu ve baharatları yoğur, parmak köfteler yap.', 'Köfteleri ve elma dilim patatesleri az yağda hafifçe kızart ya da 200 derece fırında 15 dakika ön pişir.', 'Tepsiye bir köfte bir patates diz, üstüne biber ve domates koy.', 'Salçayı sıcak suyla açıp tuzla ve üstüne dök.', '190 derece fırında 30 dakika, köftelerin içi iyice pişene kadar tut.'],
+    dis: 'Ertesi gün kliniğe de çok güzel gider.' },
+  { id: 'makarna', n: 'Domatesli Fesleğenli Makarna', e: '🍝', c: 'Ana yemek', min: 25, k: 2, tags: 'makarna domates sarimsak peynir',
+    ing: ['200 g makarna', '3 olgun domates (rendelenmiş)', '2 diş sarımsak', '3 yemek kaşığı zeytinyağı', 'Birkaç yaprak fesleğen', 'Tuz, karabiber', 'Üstüne rendelenmiş peynir'],
+    st: ['Makarnayı bol tuzlu suda paketteki süre kadar haşla, bir çay bardağı suyunu ayır.', 'Sarımsağı zeytinyağında yarım dakika çevir, domatesi ekle.', 'Sosu 10 dakika koyulaştır, tuz ve karabiberini at.', 'Makarnayı ve biraz haşlama suyunu sosa kat, karıştır. Fesleğen ve peynirle bitir.'],
+    dis: 'Tarifte iki diş var, ikisi de sarımsak. Çekim gerekmez 😄' },
+  { id: 'somon', n: 'Fırında Limonlu Somon', e: '🐟', c: 'Ana yemek', min: 25, k: 2, tags: 'somon balik limon dereotu',
+    ing: ['2 dilim somon', '1 limon', '2 yemek kaşığı zeytinyağı', '1 diş sarımsak', 'Dereotu, tuz, karabiber', 'Yanına yeşil salata'],
+    st: ['Fırını 200 dereceye ısıt.', 'Zeytinyağı, ezilmiş sarımsak, yarım limonun suyu ve baharatı karıştırıp balığa sür.', 'Üstüne limon dilimleri koy, 12-15 dakika pişir. Çatalla kolayca ayrılıyorsa hazır.', 'Dereotu serp, salatayla servis et.'],
+    dis: 'Kılçıklara dikkat, onlar diş ipi değil.' },
+  { id: 'pilav', n: 'Nohutlu Pilav', e: '🍚', c: 'Ana yemek', min: 35, k: 4, tags: 'pirinc nohut tereyagi',
+    ing: ['1,5 su bardağı pirinç', '1 su bardağı haşlanmış nohut', '2 yemek kaşığı tereyağı', '1 yemek kaşığı zeytinyağı', '2,25 su bardağı sıcak su ya da et suyu', 'Tuz'],
+    st: ['Pirinci ılık tuzlu suda 15-20 dakika beklet, suyu berraklaşana kadar yıka ve süz.', 'Yağları kızdır, pirinci 3-4 dakika kavur.', 'Nohudu, tuzu ve sıcak suyu ekle. Kapağını kapat, kısık ateşte suyunu çekene kadar yaklaşık 12-15 dakika pişir.', 'Kapağın altına kağıt havlu koy, 10-15 dakika demlendir.'],
+    dis: 'Yanına ayran çok yakışır.' },
+  { id: 'fasulye', n: 'Zeytinyağlı Taze Fasulye', e: '🫛', c: 'Ana yemek', min: 55, k: 4, tags: 'fasulye domates sogan zeytinyagi',
+    ing: ['500 g taze fasulye', '1 soğan', '2 domates', 'Yarım çay bardağı zeytinyağı', '1 çay kaşığı şeker (isteğe bağlı)', '1 su bardağı sıcak su', 'Tuz'],
+    st: ['Fasulyeleri ayıkla, ikiye böl.', 'Soğanı zeytinyağında yumuşat, fasulyeyi ekleyip rengi dönene kadar çevir.', 'Doğranmış domatesi, tuzu ve suyu ekle.', 'Kısık ateşte, kapağı kapalı 35-45 dakika pişir. Tencerede soğut, ılık ya da soğuk ye.'],
+    dis: 'Akşamdan yap, ertesi gün daha da lezzetli olur.' },
+  { id: 'mucver', n: 'Fırında Mücver', e: '🥒', c: 'Hafif', min: 50, k: 4, tags: 'kabak havuc yumurta peynir dereotu un',
+    ing: ['3 kabak', '1 havuç', '3 yumurta', '100 g beyaz peynir', '1 su bardağı un', '1 çay kaşığı kabartma tozu', 'Yarım demet dereotu', '3 yemek kaşığı zeytinyağı', 'Tuz, karabiber'],
+    st: ['Kabak ve havucu rendele, kabağın suyunu iyice sık.', 'Kalan bütün malzemeyi ekleyip karıştır.', 'Yağlı kağıt serili tepsiye yay.', '190 derece fırında üstü kızarana kadar 30-35 dakika pişir. Yoğurtla servis et.'],
+    dis: 'Kızartma yok, kalabalık bulaşık yok.' },
+  { id: 'kisir', n: 'Kısır', e: '🥗', c: 'Hafif', min: 30, k: 4, tags: 'bulgur salca maydanoz domates salatalik limon sogan',
+    ing: ['1,5 su bardağı ince bulgur', '1 su bardağı kaynar su', '1 yemek kaşığı domates salçası', '1 yemek kaşığı biber salçası', '4 dal taze soğan', '1 demet maydanoz', '2 domates, 2 salatalık', '1 limonun suyu', 'Yarım çay bardağı zeytinyağı', 'Tuz, pul biber, nane'],
+    st: ['Bulguru kaynar suyla ıslat, kapağını kapatıp 10-15 dakika beklet.', 'Salçaları zeytinyağında 1-2 dakika kavurup bulgura karıştır.', 'İnce doğranmış yeşillik, domates ve salatalığı ekle.', 'Limon, tuz ve baharatla tatlandır, biraz dinlendir.'],
+    dis: 'Maydanoz uyarısı: hastaya gülümsemeden önce aynaya bak 😁' },
+  { id: 'wrap', n: 'Tavuklu Dürüm', e: '🌯', c: 'Hafif', min: 20, k: 2, tags: 'tavuk lavas yogurt marul domates salatalik',
+    ing: ['250 g tavuk göğsü', '2 lavaş', '3 yemek kaşığı yoğurt', 'Marul, domates, salatalık', '1 yemek kaşığı zeytinyağı', 'Tuz, karabiber, kekik'],
+    st: ['Tavuğu ince şeritler halinde kes, baharatla.', 'Zeytinyağında, içi tamamen pişene kadar 7-8 dakika çevir.', 'Lavaşa yoğurt sür, sebzeleri ve tavuğu diz.', 'Sıkıca sar. Klinikte yiyeceksen soğutup buzdolabında sakla.'],
+    dis: 'İki hasta arası öğle molasına tam sığar.' },
+  { id: 'yogurtkase', n: 'Meyveli Yoğurt Kasesi', e: '🍓', c: 'Tatlı', min: 5, k: 1, tags: 'yogurt cilek muz yulaf ceviz meyve',
+    ing: ['1 su bardağı sade yoğurt', '1 avuç çilek ya da mevsim meyvesi', '2 yemek kaşığı yulaf', '3-4 ceviz içi', 'Biraz tarçın'],
+    st: ['Yoğurdu kaseye al.', 'Meyveleri doğrayıp üstüne diz.', 'Yulaf, ceviz ve tarçını serp, hemen ye.'],
+    dis: 'İlave şekersiz tatlı. Dişler de alkışlıyor 🦷' },
+  { id: 'sutlac', n: 'Fırın Sütlaç', e: '🍮', c: 'Tatlı', min: 60, k: 6, tags: 'sut pirinc seker yumurta nisasta',
+    ing: ['1 litre süt', 'Yarım su bardağı pirinç', '1,5 su bardağı su', 'Yarım su bardağı şeker', '2 yemek kaşığı nişasta', '1 yumurta sarısı', '1 paket vanilin'],
+    st: ['Pirinci suda yumuşayıp suyunu çekene kadar haşla.', 'Bir çay bardağı sütü ayır, kalanını pirince ekleyip kaynat. Şekeri kat, 10 dakika pişir.', 'Ayırdığın sütle nişasta ve yumurta sarısını çırp, sıcak sütten biraz ekleyip ılıştır.', 'Karıştırarak tencereye dök, koyulaşana kadar pişir, vanilini ekle.', 'Isıya dayanıklı kaselere paylaştır, içinde biraz su olan tepside üst ızgarada 200 derecede üstü kızarana kadar tut. Soğutup ye.'],
+    dis: 'Tatlıyı gün boyu atıştırmak yerine yemeğin üstüne ye.' },
+  { id: 'mozaik', n: 'Mozaik Pasta', e: '🍫', c: 'Tatlı', min: 25, k: 8, tags: 'biskuvi kakao sut tereyagi ceviz seker',
+    ing: ['2 paket pötibör bisküvi (yaklaşık 350 g)', '100 g tereyağı', '1 su bardağı süt', 'Yarım su bardağı şeker', '4 yemek kaşığı kakao', '1 avuç ceviz'],
+    st: ['Tereyağını erit, süt, şeker ve kakaoyu ekle. Karıştırarak bir taşım kaynat, ılıt.', 'Bisküvileri iri iri kır, cevizi ekle.', 'Sosu dök, bisküvileri ezmeden harmanla.', 'Streç filme sarıp rulo yap, buzlukta en az 3 saat dondur. Dilimleyip ye.'],
+    dis: 'Bir dilim klinik ekibine, bir dilim bana. Sonra herkes fırçalamaya!' }
+];
+const R_CATS = ['Hepsi', 'Kahvaltı', 'Çorba', 'Ana yemek', 'Hafif', 'Tatlı', '❤️ Favoriler'];
+X.fav = X.fav || [];
+X.cooked = X.cooked || {};
+// Türkçe karaktersiz yazılanları da anlamak için: "tarıf", "tarif", "TARİF" aynı olur
+const fold = s => s.toLocaleLowerCase('tr-TR').replace(/[ıîşğüûöçâ]/g, c => ({ 'ı': 'i', 'î': 'i', 'ş': 's', 'ğ': 'g', 'ü': 'u', 'û': 'u', 'ö': 'o', 'ç': 'c', 'â': 'a' })[c]);
+
+let rCat = 'Hepsi';
+function openRecipes() {
+  touch();
+  const b = openPlay('📖 Tarif defteri');
+  b.innerHTML = '<input id="rSearch" maxlength="40" placeholder="Yemek ya da malzeme ara…" aria-label="Tarif ara"><div id="rCats"></div><div id="rList"></div>';
+  R_CATS.forEach(c => {
+    const t = document.createElement('button');
+    t.textContent = c;
+    t.onclick = () => { rCat = c; list(); };
+    $('rCats').appendChild(t);
+  });
+  const list = () => {
+    [...$('rCats').children].forEach(t => { t.classList.toggle('on', t.textContent === rCat); t.setAttribute('aria-pressed', t.textContent === rCat); });
+    const q = fold($('rSearch').value.trim());
+    const rs = RECIPES.filter(r => (rCat === 'Hepsi' || r.c === rCat || (rCat === R_CATS[6] && X.fav.includes(r.id))) && (!q || fold(r.n + ' ' + r.ing.join(' ')).includes(q)));
+    const box = $('rList');
+    box.innerHTML = '';
+    if (!rs.length) box.innerHTML = `<p class="empty">${rCat === R_CATS[6] && !q ? 'Henüz favorin yok. Bir tarifi açıp kalbe dokun.' : 'Bu aramayla tarif bulamadım. Başka bir malzeme dene.'}</p>`;
+    rs.forEach(r => {
+      const c = document.createElement('button');
+      c.className = 'gameCard';
+      c.innerHTML = `<i>${r.e}</i><span><b>${r.n}${X.fav.includes(r.id) ? ' ❤️' : ''}</b><small>${r.c} · ${r.min} dk · ${r.k} kişilik</small>${X.cooked[r.id] ? `<em>🧑‍🍳 ${X.cooked[r.id].n} kez yaptın</em>` : ''}</span>`;
+      c.onclick = () => openRecipe(r);
+      box.appendChild(c);
+    });
+  };
+  $('rSearch').oninput = list;
+  list();
+}
+function openRecipe(r) {
+  touch();
+  did('recipe');
+  const b = openPlay(r.e + ' ' + r.n);
+  const today = (X.cooked[r.id] || {}).d === X.day;
+  b.innerHTML = `<div class="rMeta">⏱ ${r.min} dk · 🍽️ ${r.k} kişilik · ${r.c}</div>
+    <div class="row"><button id="rFav"></button><button id="rCook" class="big">💬 Birlikte pişirelim</button></div>
+    <div class="shopT">Malzemeler</div><div class="rBox">${r.ing.map(i => `<label><input type="checkbox"><span>${i}</span></label>`).join('')}</div>
+    <div class="shopT">Yapılışı</div><ol class="rBox">${r.st.map(s => `<li>${s}</li>`).join('')}</ol>
+    <div class="rTip">🫧 ${r.dis}</div>
+    <div class="row"><button id="rBack">Tariflere dön</button><button id="rDone" class="big"${today ? ' disabled' : ''}>${today ? 'Afiyet olsun ✓' : 'Yaptım! ⭐ 10'}</button></div>`;
+  const fav = () => { $('rFav').textContent = X.fav.includes(r.id) ? '❤️ Favorimde' : '🤍 Favorile'; };
+  fav();
+  $('rFav').onclick = () => { X.fav = X.fav.includes(r.id) ? X.fav.filter(i => i !== r.id) : [...X.fav, r.id]; SFX.flip(); fav(); save(); };
+  $('rBack').onclick = openRecipes;
+  $('rCook').onclick = () => { closePlay(); $('chatTitle').scrollIntoView({ block: 'start' }); cookStart(r); };
+  $('rDone').onclick = () => { cooked(r); openRecipe(r); };
+}
+function cooked(r) {
+  ensureDay();
+  const c = X.cooked[r.id] || { n: 0 };
+  if (c.d === X.day) { chatSay('Bunu bugün kutlamıştık, yine de afiyet olsun! 😋'); return; }
+  X.cooked[r.id] = { n: c.n + 1, d: X.day };
+  S.h = clamp(S.h - 35); S.m = clamp(S.m + 10);
+  confetti(); SFX.win();
+  chatSay(`Eline sağlık ${F}! ${r.n} mis gibi kokuyor, bana da bir lokma 😋 +10 ⭐`);
+  gain(8, 10);
+}
+
+// Uzun metin balona sığmaz: yalnızca sohbete yazılır
+function chatSay(t) { if (t.length <= 95) say(t, 5000, true); else { addLog('p', t); save(); } }
+
+// ----- Sohbette tarif -----
+function cookStart(r) {
+  did('recipe');
+  chatSay(`${r.e} ${r.n} yapıyoruz! Tezgâha şunları koy:\n• ${r.ing.join('\n• ')}`);
+  funOpts([['Hazırım, başlayalım 🧑‍🍳', () => cookStep(r, 0)], ['Sonra yaparız', () => chatSay('Tamam, tarif defterimde duruyor 📖')]]);
+}
+function cookStep(r, i) {
+  const last = i === r.st.length - 1;
+  chatSay(`${i + 1}/${r.st.length} · ${r.st[i]}`);
+  funOpts([
+    last ? ['Bitti, yaptım! 🎉', () => cooked(r)] : ['Tamam, sıradaki ➡️', () => cookStep(r, i + 1)],
+    ...(i ? [['Önceki adım', () => cookStep(r, i - 1)]] : []),
+    ['Bırakalım', () => chatSay('Olur, istediğin zaman devam ederiz 🤍')]
+  ]);
+}
+function offer(r) {
+  chatSay(`${r.e} ${r.n}: ${r.min} dakika, ${r.k} kişilik. ${r.dis}`);
+  funOpts([['🍳 Birlikte pişirelim', () => cookStart(r)], ['📖 Tarifi aç', () => openRecipe(r)], ['Başka öner', () => suggest('')]]);
+}
+let lastOffered = [];
+const R_WORDS = { tatli: 'Tatlı', corba: 'Çorba', kahvalti: 'Kahvaltı', hafif: 'Hafif', salata: 'Hafif', diyet: 'Hafif' };
+const TAGS = [...new Set(RECIPES.flatMap(r => r.tags.split(' ')))];
+// "yumurtam" -> yumurta, "patatesle" -> patates; kısa kelimeler tam eşleşmeli
+function foundTags(f) {
+  const ws = f.split(/[^a-z]+/).filter(Boolean);
+  return TAGS.filter(t => ws.some(w => t.length <= 4 ? w === t || w === t + 'um' || w === t + 'im' || w === t + 'lu' : w.startsWith(t.replace(/k$/, ''))));
+}
+function suggest(f) {
+  const tags = foundTags(f), cat = Object.keys(R_WORDS).find(k => f.includes(k));
+  const quick = /pratik|hizli|cabuk|kolay|aciktim|yorgun|vaktim yok/.test(f), h = NOW().getHours();
+  const mealCat = h < 11 ? ['Kahvaltı'] : ['Ana yemek', 'Çorba', 'Hafif'];
+  const top = RECIPES.map(r => {
+    const rt = r.tags.split(' ');
+    let s = Math.random() * .8;
+    s += tags.filter(t => rt.includes(t)).length * 5;
+    if (cat && r.c === R_WORDS[cat]) s += 8;
+    if (quick) s += r.min <= 25 ? 4 : -2;
+    if (!tags.length && !cat && mealCat.includes(r.c)) s += 2;
+    if (lastOffered.includes(r.id) && !tags.length && !cat) s -= 3;
+    return [s, r];
+  }).sort((a, b) => b[0] - a[0]).map(x => x[1]).filter(r => (!tags.length || r.tags.split(' ').some(t => tags.includes(t))) && (!cat || tags.length || r.c === R_WORDS[cat])).slice(0, 3);
+  lastOffered = top.map(r => r.id);
+  chatSay(tags.length ? pick(['Bu malzemelerle güzel şeyler çıkar! Hangisi olsun? 😋', 'Dolabı gördüm, fikirlerim hazır! 🧑‍🍳'])
+    : cat ? 'Tam istediğin gibi birkaç fikrim var 😋'
+    : quick ? 'Seni yormayacak, çabucak olacak şeyler seçtim 🤍'
+    : h < 11 ? 'Güzel bir kahvaltıya ne dersin? 🥐' : pick(['Bugün bunlardan biri nasıl olur? 🍽️', 'Defterimi karıştırdım, şunları seçtim 📖']));
+  funOpts([...top.map(r => [r.e + ' ' + r.n, () => offer(r)]), ['📖 Bütün tarifler', openRecipes]]);
+}
+function recipeCommand(text) {
+  const f = fold(text).trim(), bare = f.replace(/[^a-z ]/g, '').trim();
+  const want = /tarif|nasil yap|yapim|yapalim|yapsam|pisir|yapacag|malzeme/.test(f);
+  const r = RECIPES.find(r => { const n = fold(r.n), short = r.id === 'menemen' || r.id === 'kisir' || r.id === 'mucver' || r.id === 'omlet' || r.id === 'sutlac' ? r.id : r.id === 'pankek' ? 'pankek' : r.id === 'mercimek' ? 'mercimek corba' : r.id === 'yayla' ? 'yayla corba' : r.id === 'mozaik' ? 'mozaik' : n; return bare === n || bare === short || (want && (f.includes(n) || f.includes(short))); });
+  if (r) return () => offer(r);
+  if (/tarif|ne pisir|ne yesem|ne yesek|ne yiyelim|ne yiyeyim|yemek (oner|yap|fikr)|yemege ne|aksama ne|(^|\s)aciktim|karnim ac(\s|$)|tatli (oner|istiyor|cekti|yap)|pisirsem|pisirelim/.test(f)) return () => suggest(f);
+  if (/(evde|elimde|dolapta|buzdolabi)/.test(f) && foundTags(f).length) return () => suggest(f);
+  return null;
+}
+
+// ----- Diş hekimine özel sohbet -----
+const DENTAL = [
+  [/dis(im|lerim) (agri|sizl|zonk)|disim cok agri/, ['Eyvah, terzi kendi söküğünü dikemez derler! Bir meslektaşına görün olur mu? 🤍', 'Hekimin de dişi ağrırmış demek... Bekletme, bugün bir arkadaşına baktır 🫂']],
+  [/zor hasta|hasta(m|lar)? (bagir|kizdi|sinir|gelmedi|korktu|agladi|zor)|randevu.*(gelme|iptal)/, ['Zor bir hastaydı belli. Sen elinden geleni yaptın, derin bir nefes al 🤍', 'Bazı hastalar korkudan sertleşir, sabrın onlara iyi geliyor. Şimdi sıra sende, biraz dinlen ☕', 'Koltukta oturan zor olsa da başında duran çok iyi bir hekim 💪']],
+  [/cocuk hasta|minik hasta|cocuk.*dis/, ['Minik hastaların şanslı, korkuyu gülümsemeye çeviren bir hekimleri var 🧸', 'Cesaret çıkartması verdin mi? Bir tane de ben isterim! ⭐']],
+  [/uzmanlik|belge(mi|si|yi)/, ['Uzmanlık belgesi! 4 Ocak’ı unutma, o gün seninle gurur duyacağım 🎓', 'Onca emeğin karşılığı o belge. Çerçevesini şimdiden seç 🖼️💖']],
+  [/kanal tedavi|dolgu|implant|cekim|yirmilik|gomulu|zirkon|protez|ortodonti|endodonti|kompozit|anestezi|cerrahi/, ['O incecik işi nasıl yapıyorsun, ellerine sağlık! 🦷', 'Milimetrelerle çalışmak sabır ister, sen de tam öylesin ✨', 'Ben olsam ayna ile sondu karıştırırdım, iyi ki sen varsın 😄', 'Bir gülümsemeyi daha kurtardın demek! 🦸']],
+  [/klinik|muayenehane|hasta(m|lar|larim)? (var|cok|geldi|bak)|bugun.*hasta|nobet/, ['Klinik yoğun muydu? Omuzlarını bir gevşet, boynunu yavaşça sağa sola çevir 💆', 'Bugün kaç kişiyi gülümsettin acaba? Biri de benim 😁', 'Eldivenler çıktı, şimdi kendine vakit ayırma zamanı 🧤🌷', 'Hastalar arasında bir yudum su içmeyi unutma doktorum 💧']],
+  [/(^|\s)dis(ler|ci|lerim|lerin)?(\s|$|[?!.])|dis hekim|firca/, ['Diş mi dedin? İşte uzmanı karşımda! 🦷✨', 'Benim hiç dişim yok ama olsa sadece sana emanet ederdim 😁', 'Diş ipi kullanmayanları sana şikâyet edeceğim 🤭']]
+];
+function dentalCommand(text) {
+  const f = fold(text).trim();
+  // "hastayım" hekimlik değil, geçmiş olsun denecek bir durumdur
+  const d = !/hastayim|hastalandim/.test(f) && DENTAL.find(d => d[0].test(f));
+  return d ? () => { chatSay(fresh('d' + DENTAL.indexOf(d), d[1])); S.m = clamp(S.m + 4); after(); } : null;
+}
+FUN.clinic = () => {
+  chatSay(`Klinikte günün nasıl geçti, doktorum? 🦷`);
+  funOpts([
+    ['😌 Güzeldi', () => { chatSay('Oh ne güzel! Bugün dünyada birkaç gülümseme daha varsa sebebi sensin 💖'); hearts(6); }],
+    ['😮‍💨 Çok yoğundu', () => { chatSay('Ayakların, boynun, ellerin yorulmuştur. Bir bardak su iç, sonra kolay bir şey pişirelim mi? 🤍'); funOpts([['🍳 Kolay bir tarif', () => suggest('pratik')], ['🎮 Kafamı dağıt', openGames], ['Sadece dinleneyim', () => chatSay('Gel yanıma, sessizce oturalım 🫧')]]); }],
+    ['😣 Zor hastam vardı', () => chatSay('Anlat istersen, dinliyorum. Herkesi memnun edemezsin ama herkese özen gösteriyorsun, bu çok değerli 🫂')],
+    ['🌴 Bugün izinliyim', () => { chatSay('Yaşasın! Önlük askıda, keyif koltukta 😎 Güzel bir şey pişirelim mi?'); funOpts([['🍽️ Evet, öner', () => suggest('')], ['Bugün tembellik', () => chatSay('En sevdiğim plan! 🛋️')]]); }]
+  ]);
+};
+FUN.cook = () => suggest('');
+JOKES.push(
+  ['Diş hekimi ile diş perisi neden iyi anlaşırmış?', 'İkisi de işini gece gündüz “ağızdan ağıza” duyuruyormuş! 🧚😁'],
+  ['Diş hekimleri en çok hangi filmi sever?', '“Dolgu Dolgu Macera”! 🎬😂'],
+  ['Diş hekimi bahçede ne yapmış?', 'Kök kontrolü! 🌱🦷'],
+  ['Diş fırçası macuna ne demiş?', '“Sensiz içim hiç köpürmüyor!” 🪥💕']
+);
+RIDDLES.push(
+  ['Otuz iki beyaz nöbetçi, kırmızı kapının içinde bekler.', 'Dişler', ['Askerler', 'Mumlar']],
+  ['Saçı var kafası yok, her sabah ağzıma girer.', 'Diş fırçası', ['Tarak', 'Kaşık']]
+);
+TOPICS.push(
+  { q: 'Klinikte günün nasıldı doktorum? 🦷', opts: [
+    { l: 'Güzeldi 😌', r: 'Ellerine sağlık, bugün de gülümsemeler sana emanetti 💖', m: 8 },
+    { l: 'Çok yoğundu 😮‍💨', r: 'Bir su iç, omuzlarını gevşet. Kolay bir yemek seçtim bile! 🤍', m: 5, run: () => suggest('pratik') },
+    { l: 'İzinliydim 🌴', r: 'Önlük askıda, keyif yerinde! 😎', m: 6 } ] },
+  { q: 'Bugün mutfakta ne yapalım? 🍽️', opts: [
+    { l: 'Sen öner', r: 'Hemen defterime bakıyorum 📖', m: 5, run: () => suggest('') },
+    { l: 'Tatlı bir şey', r: 'Bir dilimden bir şey olmaz, değil mi hekimim? 🤭', m: 5, run: () => suggest('tatli') },
+    { l: 'Hiç hâlim yok', r: 'O zaman en kolayından seçelim 🤍', m: 3, run: () => suggest('pratik') } ] }
+);
+TASKS.push({ id: 'recipe', t: 'Tarif defterinden bir tarife bak', n: 1 });
+
+// ----- Diş Kahramanı oyunu -----
+function toothGame(b, done) {
+  const tooth = new Path2D('M0 -34 C14 -44 38 -38 36 -12 C35 8 26 14 23 34 C21 46 10 44 8 30 C6 18 -6 18 -8 30 C-10 44 -21 46 -23 34 C-26 14 -35 8 -36 -12 C-38 -38 -14 -44 0 -34Z');
+  const DUR = 35, cells = Array.from({ length: 9 }, () => ({ dirt: 0 }));
+  let score = 0, combo = 0, next = .5, pops = [], over = false;
+  const pos = (s, i) => [s.w * (1 + (i % 3) * 2) / 6, 80 + (s.h - 90) * (1 + Math.floor(i / 3) * 2) / 6];
+  const s = makeStage(b, (s, dt) => {
+    if (over) return;
+    const x = s.x, k = s.t / DUR, z = Math.min(s.w / 3 / 92, (s.h - 90) / 3 / 100);
+    next -= dt;
+    if (next <= 0) {
+      next = .7 - k * .35;
+      const free = cells.filter(c => !c.e);
+      if (free.length) { const c = pick(free); c.good = Math.random() < .2; c.e = c.good ? pick(['🍎', '🥕', '🧀']) : pick(['🦠', '🦠', '🍭']); c.ttl = c.max = 1.7 - k * .7; }
+    }
+    sky(s, '#d5f3f0', '#ffe3ef');
+    x.textAlign = 'center'; x.textBaseline = 'middle';
+    cells.forEach((c, i) => {
+      const [cx, cy] = pos(s, i);
+      x.save(); x.translate(cx, cy); x.scale(z, z);
+      x.fillStyle = ['#fff', '#fff6d6', '#f7e3a6', '#ecca78'][c.dirt]; x.fill(tooth);
+      x.strokeStyle = '#a9cfd0'; x.lineWidth = 2; x.stroke(tooth);
+      x.fillStyle = x.strokeStyle = '#3a2e4f'; x.lineWidth = 2.5;
+      if (!c.e) { x.beginPath(); x.arc(-11, -8, 3, 0, 7); x.arc(11, -8, 3, 0, 7); x.fill(); x.beginPath(); x.arc(0, -2, 7, .3, 2.84); x.stroke(); }
+      else {
+        c.ttl -= dt;
+        const g = Math.min(1, (c.max - c.ttl) * 8, Math.max(0, c.ttl) * 8);
+        x.font = 46 * g + 'px sans-serif'; x.fillStyle = '#000'; x.fillText(c.e, 0, -4);
+        if (c.ttl <= 0) { if (!c.good) { c.dirt = Math.min(3, c.dirt + 1); combo = 0; } c.e = null; }
+      }
+      x.restore();
+    });
+    floats(s, pops, dt);
+    label(x, String(score), 16, 28, 26, '#3a2e4f', 'left');
+    label(x, Math.ceil(Math.max(0, DUR - s.t)) + ' sn', s.w - 16, 28, 18, '#3a2e4f', 'right');
+    if (combo >= 6) label(x, 'Seri x' + Math.min(4, 1 + Math.floor(combo / 6)), s.w / 2, 28, 17, '#7257b0');
+    if (s.t >= DUR) { over = true; done(score); }
+  }, { pointerdown: e => {
+    if (over) return;
+    const r = s.c.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+    const i = cells.findIndex((c, i) => { const [cx, cy] = pos(s, i); return Math.abs(mx - cx) < s.w / 6 && Math.abs(my - cy) < (s.h - 90) / 6; }), c = cells[i];
+    if (!c || !c.e) return;
+    const [cx, cy] = pos(s, i);
+    if (c.good) { score = Math.max(0, score - 2); combo = 0; SFX.bad(); pops.push({ x: cx, y: cy - 30, a: 1, t: 'O faydalı! -2', c: '#c4243f' }); }
+    else { combo++; const p = Math.min(4, 1 + Math.floor(combo / 6)); score += p; c.dirt = 0; SFX.good(); pops.push({ x: cx, y: cy - 30, a: 1, t: '✨ +' + p, c: '#2a7564' }); }
+    c.e = null;
+  } });
+}
+GAMES.unshift({ id: 'tooth', e: '🦷', n: 'Diş Kahramanı', unit: 'puan', d: 'Mikropları ve şekerleri dişlerden temizle, elma, havuç ve peynire dokunma! 35 saniye.', run: toothGame, stars: s => Math.min(30, Math.round(s / 4)) });
+
 // Başlangıç
+applyWear();
+showMute();
 refreshNotifBtn();
 renderLog();
 render();
-setTimeout(() => { if (!pendingTopic) askTopic(); }, 1500);
+setTimeout(() => { if (!pendingTopic) askTopic(); greet(); }, 1500);
 </script>
 <script>
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(() => {}); }
