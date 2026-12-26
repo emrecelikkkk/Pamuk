@@ -69,6 +69,10 @@ button:disabled{opacity:.6;cursor:default}
 .row button{flex:1}
 #snow{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:5}
 /* ===== Eğlence güncellemesi ===== */
+#nav{width:100%;max-width:420px;margin-top:12px}
+#nav button{width:100%;padding:14px;font-size:16px;color:#fff;background:#a94f12;box-shadow:0 4px 0 #7f3a0b}
+#nav button:active{box-shadow:none}
+#chips button:last-child:nth-child(odd){grid-column:1/-1}
 body{--ink:#3a2e4f;padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(28px + env(safe-area-inset-bottom));transition:background .4s}
 #top,#status,.ghost{color:var(--ink)}
 #top #advice{color:#3a2e4f}
@@ -78,10 +82,6 @@ body{--ink:#3a2e4f;padding-top:calc(12px + env(safe-area-inset-top));padding-bot
 #toast.show{opacity:1}
 #actions{display:grid;grid-template-columns:repeat(3,1fr)}
 #actions button{font-size:14px;padding:12px 4px;white-space:nowrap}
-body.bg-gece{background:linear-gradient(170deg,#1f1b4b,#4a3a86 60%,#8a5fa8);--ink:#fff}
-body.bg-deniz{background:linear-gradient(170deg,#d3f5ff,#8fdcea 60%,#ffe9c2)}
-body.bg-bahar{background:linear-gradient(170deg,#e4f7d4,#b9e8c6 60%,#ffe3ee)}
-body.bg-gunbatimi{background:linear-gradient(170deg,#ffe0a8,#ffb199 55%,#d9a4e0)}
 #garland{position:absolute;top:0;left:0;width:100%;height:26px;pointer-events:none;display:none}
 body.yeniyil{padding-top:calc(28px + env(safe-area-inset-top))}
 body.yeniyil #garland{display:block}
@@ -93,17 +93,6 @@ body.yeniyil #garland{display:block}
 .squish{animation:squish .4s;transform-origin:50% 90%}
 @keyframes dance{0%,100%{transform:rotate(0)}20%{transform:rotate(-13deg) translateX(-14px)}40%{transform:rotate(13deg) translateX(14px)}60%{transform:translateY(-22px) scale(.95,1.07)}80%{transform:scale(1.1,.88)}}
 .dance{animation:dance .8s 4;transform-origin:50% 85%}
-#gift{position:absolute;right:-14px;bottom:10px;font-size:34px;padding:6px 10px;background:none;box-shadow:none;display:none;animation:wig 1.4s infinite}
-@keyframes wig{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-14deg) scale(1.1)}85%{transform:rotate(14deg) scale(1.1)}}
-#level{width:100%;max-width:420px;display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px;font-weight:700;color:var(--ink)}
-#level .track{height:10px}
-#xpBar{background:#9b86c9}
-#nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;width:100%;max-width:420px}
-#nav button{position:relative;padding:12px 4px;color:#fff;font-size:15px;background:#c02f6b;box-shadow:0 4px 0 #96204f}
-#nav button:nth-child(2){background:#7257b0;box-shadow:0 4px 0 #533c8b}
-#nav button:nth-child(3){background:#2a7564;box-shadow:0 4px 0 #1c5548}
-#nav button:active,#play .big:active{box-shadow:none}
-#nav .dot{position:absolute;top:-4px;right:-2px;width:16px;height:16px;border-radius:50%;background:#ffcf3f;border:2px solid #fff;display:none}
 #cups{display:flex;gap:4px;margin-top:8px}
 #cups button{flex:1;min-width:0;padding:8px 0;font-size:20px;box-shadow:none;background:rgba(255,255,255,.75);border-radius:12px}
 #cups button:not(.on) span{filter:grayscale(1);opacity:.35}
@@ -118,7 +107,6 @@ body.yeniyil #garland{display:block}
 body.locked{overflow:hidden}
 #playBar{width:100%;max-width:460px;display:flex;align-items:center;gap:10px;margin-bottom:10px}
 #playTitle{flex:1;font-size:18px;font-weight:800}
-#playStars{font-weight:700}
 #playX{padding:9px 15px}
 #playBody{flex:1;min-height:0;width:100%;max-width:460px;overflow-y:auto;position:relative;border-radius:20px}
 #play .big{background:#c02f6b;color:#fff;box-shadow:0 4px 0 #96204f}
@@ -127,41 +115,14 @@ body.locked{overflow:hidden}
 .gameCard b{display:block;font-size:17px}
 .gameCard small{display:block;font-weight:400;font-size:13px;line-height:1.4;margin-top:2px}
 .gameCard em{display:block;font-style:normal;font-size:12px;color:#7257b0;margin-top:4px}
-#stage{position:absolute;inset:0;width:100%;height:100%;touch-action:none;border-radius:20px;display:block}
-.over{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(58,46,79,.35);border-radius:20px}
-.over .sheet h2{font-size:21px;margin-bottom:8px}
-.over .sheet p{line-height:1.5;margin-bottom:14px}
-.score{font-size:46px;font-weight:800;line-height:1.1}
-#memo{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:400px;margin:12px auto}
-#memo button{aspect-ratio:3/4;font-size:32px;padding:0;background:#c9b6ff;box-shadow:0 3px 0 #a58fe0;transition:transform .2s,background .2s}
-#memo button.up{background:#fff;transform:rotateY(180deg)}
-#memo button.up span{display:inline-block;transform:rotateY(180deg)}
-#memo button.ok{background:#d8f7e4;box-shadow:none}
-.memoInfo{text-align:center;font-weight:700}
-#dress{text-align:center}
-#dress svg{width:150px;height:150px}
 .shopT{font-weight:800;font-size:15px;margin:12px 0 8px}
-.shop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-bottom:4px}
-.shop button{padding:10px 4px;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:4px;border:3px solid transparent}
-.shop button.on{border-color:#c02f6b}
-.shop .sw{width:34px;height:34px;border-radius:50%;font-size:27px;line-height:34px}
-.shop small{color:#7257b0}
-.task{background:#fff;border-radius:16px;padding:12px;margin-bottom:10px;display:flex;align-items:center;gap:10px;font-size:14px}
-.task>div{flex:1}
-.task .track{background:#f1e6f5;height:8px;margin-top:6px}
-.task .fill{background:#c02f6b}
-.task button{padding:9px 12px;font-size:13px}
 .conf{position:fixed;top:-20px;width:9px;height:14px;z-index:40;pointer-events:none;animation:conf 2.6s linear forwards}
 @keyframes conf{to{transform:translate(var(--dx),110vh) rotate(900deg)}}
 button:focus-visible,input:focus-visible{outline:3px solid #7257b0;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){#petBox,#gift,.dance,.squish,.shake,#garland circle{animation:none}.conf{display:none}}
-#bubble{top:auto;bottom:calc(100% - 38px)}
-#petWrap{margin-top:16px}
+@media (prefers-reduced-motion:reduce){#petBox,.dance,.squish,.shake,#garland circle{animation:none}.conf{display:none}}
+#bubble{top:auto;bottom:calc(100% - 24px)}
+#petWrap{margin-top:30px}
 #toast{width:max-content}
-.over{animation:overIn .5s}
-@keyframes overIn{from{opacity:0;pointer-events:none}99%{pointer-events:none}to{opacity:1;pointer-events:auto}}
-#nav{grid-template-columns:repeat(2,1fr)}
-#nav button:nth-child(4){background:#a94f12;box-shadow:0 4px 0 #7f3a0b}
 .msg{white-space:pre-line}
 #rSearch{width:100%;font:inherit;font-size:16px;border:2px solid #eadcf5;border-radius:14px;padding:11px 14px;background:#fff;color:#3a2e4f;user-select:text;outline-offset:-3px}
 #rCats{display:flex;gap:6px;overflow-x:auto;padding:10px 0 12px}
@@ -204,11 +165,12 @@ ol.rBox{padding-left:34px}
       <path id="petBody" d="M100 28 C160 28 176 84 173 120 C170 166 136 180 100 180 C64 180 30 166 27 120 C24 84 40 28 100 28Z" style="fill:#ffb3d1"/>
       <ellipse cx="60" cy="118" rx="11" ry="7" fill="#ff7aa8" opacity=".55"/>
       <ellipse cx="140" cy="118" rx="11" ry="7" fill="#ff7aa8" opacity=".55"/>
+      <g id="g_mont" style="display:none"><g clip-path="url(#bodyClip)"><path d="M10 143 Q100 163 190 143 V190 H10Z" fill="#7fa8e0"/><path d="M10 143 Q100 163 190 143" stroke="#5f8ac8" stroke-width="5" fill="none"/></g></g>
+      <g id="g_tisort" style="display:none"><g clip-path="url(#bodyClip)"><path d="M10 143 Q100 163 190 143 V190 H10Z" fill="#ffffff"/><path d="M10 143 Q100 163 190 143" stroke="#e4dcf0" stroke-width="5" fill="none"/></g></g>
+      <g id="g_yazlik" style="display:none"><g clip-path="url(#bodyClip)"><path d="M10 143 Q100 163 190 143 V190 H10Z" fill="#8fe0d2"/><path d="M10 143 Q100 163 190 143" stroke="#6cc9b9" stroke-width="5" fill="none"/></g></g>
       <g id="g_kazak" style="display:none"><g clip-path="url(#bodyClip)"><path d="M10 143 Q100 163 190 143 V190 H10Z" fill="#f4c28a"/><path d="M10 143 Q100 163 190 143" stroke="#e2a566" stroke-width="5" fill="none"/></g></g>
       <g id="g_yagmur" style="display:none"><g clip-path="url(#bodyClip)"><path d="M10 143 Q100 163 190 143 V190 H10Z" fill="#ffd54f"/><path d="M10 143 Q100 163 190 143" stroke="#efbb2e" stroke-width="5" fill="none"/></g><circle cx="100" cy="166" r="3.5" fill="#fff"/></g>
       <g id="g_atki" style="display:none"><g clip-path="url(#bodyClip)"><path d="M10 141 Q100 161 190 141" stroke="#ff7aa8" stroke-width="11" fill="none"/></g><rect x="128" y="150" width="11" height="20" rx="5" fill="#ff7aa8"/></g>
-      <g id="g_bere" style="display:none"><path d="M45 60 C45 22 68 13 100 13 C132 13 155 22 155 60 Q100 46 45 60Z" fill="#9b86c9"/><circle cx="100" cy="11" r="9" fill="#fff"/></g>
-      <g id="g_sapka" style="display:none"><path d="M50 52 C50 18 70 9 100 9 C130 9 150 18 150 52Z" fill="#ffe082"/><ellipse cx="100" cy="52" rx="82" ry="9" fill="#ffd45e"/></g>
       <g id="eyes">
       <ellipse class="eye" cx="76" cy="96" rx="9" ry="13" fill="#3a2e4f"/>
       <ellipse class="eye" cx="124" cy="96" rx="9" ry="13" fill="#3a2e4f"/>
@@ -229,26 +191,13 @@ ol.rBox{padding-left:34px}
         <path d="M130 110 Q126 120 130 124 Q134 120 130 110Z" fill="#8ecbff"/>
       </g>
       <path id="mouth" d="M84 124 Q100 142 116 124" fill="none" stroke="#3a2e4f" stroke-width="4.5" stroke-linecap="round"/>
-      <g id="a_kurdele" style="display:none"><path d="M100 36 L66 16 Q58 36 66 54Z M100 36 L134 16 Q142 36 134 54Z" fill="#e83e7c"/><circle cx="100" cy="36" r="9" fill="#ff7aa8"/></g>
-      <g id="a_noel" style="display:none" transform="translate(0 -7)"><path d="M50 58 Q74 -6 146 14 Q134 24 150 58Z" fill="#e0394f"/><rect x="42" y="50" width="116" height="17" rx="8.5" fill="#fff"/><circle cx="150" cy="18" r="11" fill="#fff"/></g>
-      <g id="a_parti" style="display:none"><path d="M68 46 L100 -2 L132 46 Q100 58 68 46Z" fill="#7fd6c2"/><path d="M84 22 L122 32 M75 36 L130 45" stroke="#ff7aa8" stroke-width="5"/><circle cx="100" cy="6" r="7" fill="#ffd54f"/></g>
-      <g id="a_cicek" style="display:none"><path d="M46 60 Q100 26 154 60" stroke="#6fbf8c" stroke-width="6" fill="none"/><g stroke="#fff" stroke-width="2"><circle cx="54" cy="55" r="10" fill="#ff9dc0"/><circle cx="76" cy="46" r="11" fill="#ffe082"/><circle cx="100" cy="42" r="12" fill="#c9b6ff"/><circle cx="124" cy="46" r="11" fill="#ffe082"/><circle cx="146" cy="55" r="10" fill="#ff9dc0"/></g></g>
-      <g id="a_kedi" style="display:none"><path d="M44 62 L44 12 L84 36Z M156 62 L156 12 L116 36Z" fill="#5b4a78"/><path d="M52 48 L52 26 L70 37Z M148 48 L148 26 L130 37Z" fill="#ff9dc0"/></g>
-      <g id="a_tac" style="display:none"><path d="M62 48 L58 8 L80 26 L100 2 L120 26 L142 8 L138 48 Q100 58 62 48Z" fill="#ffd23f" stroke="#e0a800" stroke-width="2"/><circle cx="100" cy="36" r="6" fill="#e83e7c"/><circle cx="78" cy="38" r="4" fill="#5ab8e8"/><circle cx="122" cy="38" r="4" fill="#5ab8e8"/></g>
-      <g id="a_yuvarlak" style="display:none" fill="rgba(255,255,255,.3)" stroke="#5b4a78" stroke-width="4"><circle cx="76" cy="96" r="20"/><circle cx="124" cy="96" r="20"/><path d="M96 94 Q100 90 104 94" fill="none"/></g>
-      <g id="a_kalp" style="display:none" fill="#e83e7c" fill-opacity=".38" stroke="#e83e7c" stroke-width="3"><path d="M76 116 C44 94 58 74 76 86 C94 74 108 94 76 116Z M124 116 C92 94 106 74 124 86 C142 74 156 94 124 116Z"/><path d="M66 90 l6 -3 M114 90 l6 -3" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
-      <g id="a_papyon" style="display:none"><path d="M100 156 L74 144 L74 168Z M100 156 L126 144 L126 168Z" fill="#7257b0"/><circle cx="100" cy="156" r="6" fill="#c9b6ff"/></g>
-      <g id="a_inci" style="display:none" fill="#fff" stroke="#d9c7e8" stroke-width="1.5"><circle cx="50" cy="143" r="6"/><circle cx="64" cy="150" r="6"/><circle cx="79" cy="155" r="6"/><circle cx="121" cy="155" r="6"/><circle cx="136" cy="150" r="6"/><circle cx="150" cy="143" r="6"/><path d="M100 170 C82 158 92 148 100 155 C108 148 118 158 100 170Z" fill="#e83e7c" stroke="none"/></g>
-      <g id="a_bone" style="display:none"><path d="M46 56 C46 14 68 4 100 4 C132 4 154 14 154 56 Q100 42 46 56Z" fill="#7fd3cc"/><path d="M46 56 Q100 42 154 56 L153 63 Q100 50 47 63Z" fill="#4fada6"/><path transform="translate(0 -6)" d="M100 24 C106 18 117 21 116 32 C115 40 112 42 111 48 C110 52 106 51 105 47 C104 42 96 42 95 47 C94 51 90 52 89 48 C88 42 85 40 84 32 C83 21 94 18 100 24Z" fill="#fff"/></g>
-      <g id="a_onluk" style="display:none"><g clip-path="url(#bodyClip)"><path d="M10 143 Q100 163 190 143 V190 H10Z" fill="#fff"/><path d="M10 143 Q100 163 190 143" stroke="#d3dfea" stroke-width="5" fill="none"/></g><path d="M82 154 L100 172 L118 154 Q100 157 82 154Z" fill="#7fd3cc"/></g>
+      <g id="bone"><path d="M46 56 C46 14 68 4 100 4 C132 4 154 14 154 56 Q100 42 46 56Z" fill="#7fd3cc"/><path d="M46 56 Q100 42 154 56 L153 63 Q100 50 47 63Z" fill="#4fada6"/><path transform="translate(0 -6)" d="M100 24 C106 18 117 21 116 32 C115 40 112 42 111 48 C110 52 106 51 105 47 C104 42 96 42 95 47 C94 51 90 52 89 48 C88 42 85 40 84 32 C83 21 94 18 100 24Z" fill="#fff"/></g>
     </svg>
   </div>
   <div id="fx"></div>
-  <button id="gift" aria-label="Günlük hediyeyi aç">🎁</button>
 </div>
 
 <div id="status"></div>
-<div id="level"><span id="lvTxt"></span><div class="track"><div id="xpBar" class="fill"></div></div><span id="streakTxt"></span><span id="starTxt"></span></div>
 
 <div id="actions">
   <button onclick="pet()">🤗 Sev</button>
@@ -260,9 +209,6 @@ ol.rBox{padding-left:34px}
 </div>
 
 <div id="nav">
-  <button onclick="openGames()">🎮 Oyunlar</button>
-  <button onclick="openShop()">👗 Gardırop</button>
-  <button onclick="openTasks()">🎯 Görevler<span id="taskDot" class="dot"></span></button>
   <button onclick="openRecipes()">📖 Tarifler</button>
 </div>
 
@@ -287,7 +233,6 @@ ol.rBox{padding-left:34px}
     <button onclick="FUN.joke()">😄 Şaka yap</button>
     <button onclick="FUN.riddle()">🧩 Bilmece sor</button>
     <button onclick="FUN.fortune()">🥠 Falıma bak</button>
-    <button onclick="FUN.rps()">✊ Taş kâğıt makas</button>
   </div>
   <div id="inp"><input id="txt" maxlength="120" placeholder="Pamuk'a bir şey yaz…"><button onclick="sendText()">Gönder</button></div>
 </div>
@@ -310,7 +255,7 @@ ol.rBox{padding-left:34px}
 </div>
 
 <div id="play" role="dialog" aria-labelledby="playTitle">
-  <div id="playBar"><div id="playTitle"></div><div id="playStars"></div><button id="playX" aria-label="Kapat">✕</button></div>
+  <div id="playBar"><div id="playTitle"></div><button id="playX" aria-label="Kapat">✕</button></div>
   <div id="playBody"></div>
 </div>
 
@@ -399,7 +344,7 @@ function render() {
   const sad = isSad();
   $('hBar').style.width = S.h + '%';
   $('mBar').style.width = S.m + '%';
-  $('petBody').style.fill = angry ? skinFill() : sad ? '#b7c3dd' : S.m > 60 ? skinFill() : S.m > 30 ? '#c8b6ff' : '#aab4d4';
+  $('petBody').style.fill = angry ? '#ffb3d1' : sad ? '#b7c3dd' : S.m > 60 ? '#ffb3d1' : S.m > 30 ? '#c8b6ff' : '#aab4d4';
   $('mouth').setAttribute('d',
     sad ? 'M84 140 Q100 118 116 140' :
     S.m > 60 ? 'M84 124 Q100 142 116 124' :
@@ -481,7 +426,7 @@ function pet() {
     hearts();
     if (!tickled()) say(pick(['Mmm, çok güzel 💕', `${F}, seni çok seviyorum!`, 'Bir daha sar beni 🤗']));
   }
-  did('pet');
+  after();
 }
 
 function slap() {
@@ -503,7 +448,7 @@ function slap() {
 
 function feed() {
   touch();
-  if (S.h < 8) { say('Tokum artık, patlayacağım 😅'); did('feed'); return; }
+  if (S.h < 8) { say('Tokum artık, patlayacağım 😅'); return; }
   SFX.feed();
   squish();
   hearts(4, ['🍎', '🍪', '😋']);
@@ -511,7 +456,7 @@ function feed() {
   S.m = clamp(S.m + 4);
   if (isSad()) { S.sad = 0; say('Yemek iyi geldi, yüzüm güldü 😋'); }
   else say(pick(['Nyam nyam! 🍎', 'Çok lezzetli! 😋']));
-  did('feed');
+  after();
 }
 
 // Dokunma: tıklama sevgi verir, sürükleme okşama olur
@@ -532,7 +477,7 @@ function stroke() {
   touch();
   S.m = clamp(S.m + 4);
   hearts(3);
-  did('pet');
+  after();
   say(pick(['Mmm, okşa okşa 🥰', 'Başım dönüyor ama çok hoş 😌', `${F}, biraz daha ❤️`]));
   after();
 }
@@ -739,7 +684,6 @@ function sendText() {
   if (!text) return;
   el.value = '';
   addLog('me', text);
-  did('chat');
   const cmd = funCommand(text);
   if (cmd) { setTimeout(cmd, 500); return; }
   const sr = smartReply(text);
@@ -1000,7 +944,7 @@ setInterval(() => {
   else if (isSad()) say(`${F}, bana biraz sarılır mısın? 🥺`);
   else if (S.h > 65) say(`${F}, ben acıktım! 🍎 Bana bir şey verir misin?`);
   else if (S.m < 30) say(`${F}, canım sıkkın, biraz sev 🥺`);
-  else say(pick([`${F}, bugün güzel bir gün ☀️`, 'Bana bir bak! 👀', 'Hadi bir oyun oynayalım 🎈', 'Bugün ne pişirsek? Tarif defterim hazır 📖', 'Doktorum, dik dur, boynunu dinlendir 💆']));
+  else say(pick([`${F}, bugün güzel bir gün ☀️`, 'Bana bir bak! 👀', 'Hadi dans edelim! 💃', 'Bugün ne pişirsek? Tarif defterim hazır 📖', 'Doktorum, dik dur, boynunu dinlendir 💆']));
 }, 90000);
 
 // Zamanla açlık artar, mutluluk azalır
@@ -1062,35 +1006,35 @@ setInterval(() => {
 }, 20000);
 
 // Hava durumuna göre kıyafet
-const OUT = { kazak: 'g_kazak', yagmur: 'g_yagmur', atki: 'g_atki', bere: 'g_bere', sapka: 'g_sapka', gozluk: 'g_gozluk' };
+const OUT = { mont: 'g_mont', kazak: 'g_kazak', tisort: 'g_tisort', yazlik: 'g_yazlik', yagmur: 'g_yagmur', atki: 'g_atki', gozluk: 'g_gozluk' };
 function outfitFor(t, code, isDay) {
   const rain = (code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95;
   const snow = (code >= 71 && code <= 77) || code === 85 || code === 86;
   const set = new Set();
-  if (rain) set.add('yagmur');
-  else if (t <= 0) { set.add('bere'); set.add('atki'); set.add('kazak'); }
-  else if (t < 10) { set.add('atki'); set.add('kazak'); }
+  if (snow || t <= 0) { set.add('mont'); set.add('atki'); }
+  else if (rain) set.add('yagmur');
+  else if (t < 10) { set.add('kazak'); set.add('atki'); }
   else if (t < 17) set.add('kazak');
-  if (snow) { set.add('bere'); set.add('atki'); set.delete('yagmur'); }
-  if (t >= 30) set.add('sapka');
+  else if (t < 26) set.add('tisort');
+  else set.add('yazlik');
   if (code === 0 && isDay && t >= 20) set.add('gozluk');
   return set;
 }
 function outfitLine(set) {
   if (set.has('yagmur')) return 'Dışarıda yağmur var, yağmurluğumu giydim ☔';
-  if (set.has('bere')) return 'Hava çok soğuk, bere ve atkımı taktım 🧣';
-  if (set.has('atki') && set.has('kazak')) return 'Biraz üşüdüm, kazak ve atkımı giydim 🧶';
+  if (set.has('mont')) return 'Hava buz gibi, montumu ve atkımı giydim 🧥';
+  if (set.has('atki')) return 'Üşüdüm, kazağımı ve atkımı giydim 🧣';
   if (set.has('kazak')) return 'Hava serinledi, kazağımı giydim 🧶';
-  if (set.has('sapka')) return 'Çok sıcak! Şapkamı taktım 👒';
   if (set.has('gozluk')) return 'Güneş var, gözlüğümü taktım 😎';
-  return 'Hava güzel, üstümde bir şey yok ☀️';
+  if (set.has('yazlik')) return 'Hava sıcak, yazlığımı giydim ☀️';
+  return 'Hava çok güzel, tişörtümü giydim 👕';
 }
 function applyOutfit(t, code, isDay) {
   const set = outfitFor(t, code, isDay);
+  Object.entries(OUT).forEach(([k, id]) => { $(id).style.display = set.has(k) ? '' : 'none'; });
   const key = [...set].sort().join(',');
   if (S.outfit !== undefined && key !== S.outfit) say(outfitLine(set), 3500, true);
   if (S.outfit !== key) { S.outfit = key; save(); }
-  applyWear();
 }
 
 // Hava durumu ve kıyafet önerisi
@@ -1169,7 +1113,11 @@ function locate() {
   );
 }
 locate();
-setInterval(() => locate(), 10 * 60 * 1000); // canlı hava: 10 dakikada bir
+let lastWx = Date.now();
+const refreshWx = () => { lastWx = Date.now(); locate(); };
+setInterval(refreshWx, 10 * 60 * 1000); // canlı hava: 10 dakikada bir
+// Uygulamaya geri dönünce hava ve kıyafet eskiyse hemen yenilenir
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - lastWx > 5 * 60 * 1000) refreshWx(); });
 
 // Uygulama olarak yükleme (Android: tarayıcı istemi, iOS: yönerge)
 let deferredPrompt = null;
@@ -1212,106 +1160,22 @@ function reminderTick() {
 const reminderTimer = setInterval(reminderTick, 60 * 1000);
 reminderTick();
 
-// ===== Eğlence: yıldız, seviye, gardırop, görevler, mini oyunlar =====
-const ITEMS = [
-  { id: 'bone', slot: 'head', n: 'Hekim bonesi', e: '🦷', p: 0 },
-  { id: 'kurdele', slot: 'head', n: 'Kurdele', e: '🎀', p: 20 },
-  { id: 'parti', slot: 'head', n: 'Parti şapkası', e: '🥳', p: 30 },
-  { id: 'noel', slot: 'head', n: 'Yılbaşı beresi', e: '🎅', p: 35, gift: true },
-  { id: 'cicek', slot: 'head', n: 'Çiçek tacı', e: '🌼', p: 50 },
-  { id: 'kedi', slot: 'head', n: 'Kedi kulağı', e: '🐱', p: 70 },
-  { id: 'tac', slot: 'head', n: 'Kraliçe tacı', e: '👑', p: 120 },
-  { id: 'yuvarlak', slot: 'face', n: 'Yuvarlak gözlük', e: '🤓', p: 25 },
-  { id: 'kalp', slot: 'face', n: 'Kalp gözlük', e: '😍', p: 60 },
-  { id: 'onluk', slot: 'neck', n: 'Hekim önlüğü', e: '🥼', p: 30 },
-  { id: 'papyon', slot: 'neck', n: 'Papyon', e: '🤵', p: 25 },
-  { id: 'inci', slot: 'neck', n: 'Kalpli kolye', e: '📿', p: 55 },
-  { id: 'pembe', slot: 'skin', n: 'Pamuk şeker', c: '#ffb3d1', p: 0 },
-  { id: 'nane', slot: 'skin', n: 'Nane', c: '#a8ead0', p: 25 },
-  { id: 'limon', slot: 'skin', n: 'Limon', c: '#ffe58a', p: 25 },
-  { id: 'gok', slot: 'skin', n: 'Gökyüzü', c: '#a9d8ff', p: 25 },
-  { id: 'seftali', slot: 'skin', n: 'Şeftali', c: '#ffc49b', p: 35 },
-  { id: 'gokkusagi', slot: 'skin', n: 'Gökkuşağı', c: 'url(#gRain)', css: 'linear-gradient(#ffb3d1,#ffe58a,#a8ead0,#a9d8ff,#d3bfff)', p: 100 },
-  { id: 'seker', slot: 'bg', n: 'Şeker', css: 'linear-gradient(160deg,#ffd6e8,#c9e4ff)', p: 0 },
-  { id: 'bahar', slot: 'bg', n: 'Bahar', css: 'linear-gradient(#e4f7d4,#ffe3ee)', p: 30 },
-  { id: 'deniz', slot: 'bg', n: 'Deniz', css: 'linear-gradient(#8fdcea,#ffe9c2)', p: 40 },
-  { id: 'gunbatimi', slot: 'bg', n: 'Gün batımı', css: 'linear-gradient(#ffb199,#d9a4e0)', p: 40 },
-  { id: 'gece', slot: 'bg', n: 'Gece', css: 'linear-gradient(#1f1b4b,#8a5fa8)', p: 60 }
-];
-const SLOTS = [['head', 'Şapkalar'], ['face', 'Gözlükler'], ['neck', 'Boyun'], ['skin', 'Pamuk rengi'], ['bg', 'Arka plan']];
-const TASKS = [
-  { id: 'pet', t: "Pamuk'u 5 kez sev", n: 5 },
-  { id: 'feed', t: "Pamuk'u besle", n: 1 },
-  { id: 'dance', t: "Pamuk'la 2 kez dans et", n: 2 },
-  { id: 'chat', t: "Pamuk'a 3 mesaj yaz", n: 3 },
-  { id: 'game', t: '2 mini oyun oyna', n: 2 },
-  { id: 'catch', t: 'Lokma Yakala’da 25 lokma topla', n: 25 },
-  { id: 'cup', t: '4 bardak su iç', n: 4 },
-  { id: 'joke', t: "Pamuk'tan şaka, bilmece ya da fal iste", n: 1 }
-];
-const CUPS = 8, TASK_STARS = 10, ALL_STARS = 15;
+// ===== Eğlence: su takibi, dans, şaka, bilmece, fal =====
+const CUPS = 8;
 const NOW = () => new Date();
 const isNewYear = () => { const d = NOW(), m = d.getMonth(), g = d.getDate(); return (m === 11 && g >= 20) || (m === 0 && g <= 6); };
 
-// Eski kayıtlarda bu alan yoktur; eksik parçalar varsayılanla tamamlanır
-const X = S.fun = Object.assign({ stars: 15, xp: 0, lv: 1, own: ['pembe', 'seker'], wear: {}, best: {}, day: '', streak: 0, last: '' }, S.fun);
+const X = S.fun = Object.assign({ day: '', cups: 0 }, S.fun);
+// Kaldırılan oyun, gardırop ve görevlerin eski kayıtları temizlenir
+['stars', 'xp', 'lv', 'own', 'wear', 'best', 'streak', 'last', 'gift', 'tasks', 'prog', 'claimed', 'allPaid', 'cupPaid'].forEach(k => delete X[k]);
 
 const dayKey = d => d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
 function ensureDay() {
-  const d = NOW(), k = dayKey(d);
-  if (X.day === k) return;
-  X.day = k;
-  X.cups = 0; X.cupPaid = false; X.prog = {}; X.claimed = []; X.allPaid = false; X.gift = false;
-  // Güne göre sabit üç görev
-  const seed = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
-  X.tasks = [0, 3, 6].map(o => TASKS[(seed + o) % TASKS.length].id);
+  const k = dayKey(NOW());
+  if (X.day !== k) { X.day = k; X.cups = 0; }
 }
-function skinFill() { return (ITEMS.find(i => i.id === X.wear.skin) || {}).c || '#ffb3d1'; }
-function applyWear() {
-  ITEMS.forEach(i => { const g = $('a_' + i.id); if (g) g.style.display = X.wear[i.slot] === i.id ? '' : 'none'; });
-  // Seçilen aksesuar, aynı yerdeki hava durumu kıyafetinin önüne geçer
-  const w = new Set((S.outfit || '').split(','));
-  const hide = { bere: 'head', sapka: 'head', gozluk: 'face', atki: 'neck' };
-  Object.entries(OUT).forEach(([k, id]) => { $(id).style.display = w.has(k) && !X.wear[hide[k]] && !(X.wear.neck === 'onluk' && (k === 'kazak' || k === 'yagmur')) ? '' : 'none'; });
-  document.body.className = document.body.className.replace(/\bbg-\S+/g, '').trim();
-  if (X.wear.bg && X.wear.bg !== 'seker') document.body.classList.add('bg-' + X.wear.bg);
-}
-
-const needXp = () => 30 + (X.lv - 1) * 20;
-function gain(xp, stars = 0) {
-  X.stars += stars;
-  X.xp += xp;
-  while (X.xp >= needXp()) {
-    X.xp -= needXp();
-    X.lv++;
-    const g = 10 + X.lv * 5;
-    X.stars += g;
-    confetti();
-    SFX.win();
-    toast(`🎉 Pamuk seviye ${X.lv} oldu! +${g} ⭐`);
-  }
-  after();
-}
-let lastAct = 0;
-// Bir eylemi göreve sayar; tecrübe puanı art arda dokunmayla şişmez
-function did(id, n = 1) {
-  ensureDay();
-  const t = TASKS.find(t => t.id === id), was = X.prog[id] || 0;
-  X.prog[id] = was + n;
-  if (t && X.tasks.includes(id) && was < t.n && was + n >= t.n) toast('✅ Görev tamam: ' + t.t + '. Ödülün seni bekliyor!');
-  const now = Date.now();
-  if (now - lastAct > 2000) { lastAct = now; gain(2); } else after();
-}
-function taskReady(id) { return !X.claimed.includes(id) && (X.prog[id] || 0) >= TASKS.find(t => t.id === id).n; }
-
 function renderFun() {
   ensureDay();
-  $('lvTxt').textContent = 'Seviye ' + X.lv;
-  $('xpBar').style.width = X.xp / needXp() * 100 + '%';
-  $('starTxt').textContent = $('playStars').textContent = '⭐ ' + X.stars;
-  $('streakTxt').textContent = X.streak > 1 ? '🔥 ' + X.streak + ' gün' : '';
-  $('gift').style.display = X.gift ? 'none' : 'block';
-  $('taskDot').style.display = X.tasks.some(taskReady) || (X.claimed.length === 3 && !X.allPaid) ? 'block' : 'none';
   $('cupTxt').textContent = X.cups + ' / ' + CUPS;
   [...$('cups').children].forEach((b, i) => {
     b.classList.toggle('on', i < X.cups);
@@ -1341,23 +1205,6 @@ Object.assign(SFX, {
   tune() { [523, 523, 784, 659, 523, 659, 784, 1047, 880, 784, 659, 784, 523, 659, 1047].forEach((f, i) => tone(f, .18, 'triangle', i * .21, .1)); }
 });
 
-// Günlük hediye
-$('gift').onclick = () => {
-  ensureDay();
-  if (X.gift) return;
-  touch();
-  const y = NOW(); y.setDate(y.getDate() - 1);
-  X.streak = X.last === dayKey(y) ? X.streak + 1 : 1;
-  X.last = X.day;
-  X.gift = true;
-  const g = 10 + Math.min(X.streak, 7) * 2;
-  let extra = '';
-  if (isNewYear() && !X.own.includes('noel')) { X.own.push('noel'); X.wear.head = 'noel'; applyWear(); extra = ' Bir de yılbaşı beresi! 🎅'; }
-  confetti(); SFX.win();
-  say(`Günlük hediyen: ${g} ⭐${extra}`, 5000);
-  gain(5, g);
-};
-
 // Bardak takibi: kendi içtiğin su
 for (let i = 0; i < CUPS; i++) {
   const b = document.createElement('button');
@@ -1368,9 +1215,8 @@ for (let i = 0; i < CUPS; i++) {
     touch();
     const was = X.cups;
     X.cups = i + 1 === was ? i : i + 1; // son dolu bardağa dokunmak geri alır
-    X.prog.cup = X.cups;
     if (X.cups > was) { tone(700 + X.cups * 60, .12); say(X.cups === CUPS ? `Bravo ${F}! Bugünün suyu tamam 🎉` : pick(['Afiyet olsun! 💧', 'Lıkır lıkır, süpersin 💙', 'Bir bardak daha tamam! 💦'])); }
-    if (X.cups === CUPS && !X.cupPaid) { X.cupPaid = true; confetti(); gain(5, 15); toast('💧 8 bardak tamam! +15 ⭐'); }
+    if (X.cups === CUPS && was < CUPS) { confetti(); hearts(6); }
     after();
   };
   $('cups').appendChild(b);
@@ -1392,7 +1238,7 @@ function dance() {
   setTimeout(() => hearts(6, ['🎵', '🎶', '💃']), 1400);
   clearTimeout(danceT);
   danceT = setTimeout(() => p.classList.remove('dance'), 3300);
-  did('dance');
+  after();
 }
 function squish() {
   const p = $('pet');
@@ -1468,38 +1314,27 @@ const FUN = {
   joke() {
     const j = fresh('j', JOKES);
     say(j[0], 5000, true);
-    funOpts([['Neden? 🤔', () => { say(j[1], 5000, true); hearts(5, ['😂', '🤣']); S.m = clamp(S.m + 5); did('joke'); }]]);
+    funOpts([['Neden? 🤔', () => { say(j[1], 5000, true); hearts(5, ['😂', '🤣']); S.m = clamp(S.m + 5); after(); }]]);
   },
   riddle() {
     const r = fresh('r', RIDDLES);
     say('🧩 ' + r[0], 6000, true);
     funOpts([r[1], ...r[2]].sort(() => Math.random() - .5).map(o => [o, () => {
-      if (o === r[1]) { SFX.win(); say(`Doğru, ${r[1]}! Çok zekisin 🎉 +3 ⭐`, 4000, true); gain(3, 3); }
+      if (o === r[1]) { SFX.win(); say(`Doğru, ${r[1]}! Çok zekisin 🎉`, 4000, true); confetti(20); S.m = clamp(S.m + 5); }
       else { SFX.bad(); say(`Yaklaştın! Cevap: ${r[1]} 😄`, 4000, true); }
-      did('joke');
+      after();
     }]));
   },
-  fortune() { funOpts([]); say('🥠 ' + fresh('f', FORTUNES), 6000, true); SFX.star(); S.m = clamp(S.m + 4); did('joke'); },
-  rps() {
-    const H = ['✊ Taş', '✋ Kâğıt', '✌️ Makas'];
-    say('Taş, kâğıt, makas! Seç bakalım 😼', 4000, true);
-    funOpts(H.map((h, me) => [h, () => {
-      const it = Math.floor(Math.random() * 3), d = (me - it + 3) % 3;
-      if (d === 0) say(`${H[it]}! Berabere, bir daha! 😄`, 3500, true);
-      else if (d === 1) { say(`${H[it]}... Sen kazandın! 🏆 +1 ⭐`, 3500, true); SFX.star(); gain(2, 1); }
-      else { say(`${H[it]}! Ben kazandım, hihi 😝`, 3500, true); S.m = clamp(S.m + 3); after(); }
-      setTimeout(() => { if (!$('funOpts').children.length) funOpts([['🔁 Bir daha', FUN.rps], ['Bu kadar yeter', () => say('Güzel maçtı! 🤝', 2500, true)]]); }, 700);
-    }]));
-  }
+  fortune() { funOpts([]); say('🥠 ' + fresh('f', FORTUNES), 6000, true); SFX.star(); S.m = clamp(S.m + 4); after(); }
 };
 const FUN_CMDS = [
   [/bilmece/, FUN.riddle],
   [/^(şaka|fıkra|espri)|şaka (yap|anlat|söyle)|(fıkra|espri) (yap|anlat|söyle)|beni güldür/, FUN.joke],
   [/(^|\s)fal(ım|ıma)?(\s|$)/, FUN.fortune],
-  [/taş.{0,3}k[aâ]ğıt/, FUN.rps],
   [/^dans|dans (et|edelim)/, dance],
-  [/oyun oyna|oynayalım|^oyun$|sıkıldım|sıkılıyor/, () => { say('Hadi oynayalım! Birini seç 🎮', 4000, true); funOpts([...GAMES.map(g => [g.e + ' ' + g.n, () => startGame(g)]), ['✊ Taş kâğıt makas', FUN.rps]]); }]
+  [/oyun oyna|oynayalım|^oyun$|sıkıldım|sıkılıyor/, () => { say('Hadi keyfini yerine getirelim! Ne yapalım? 🎈', 4000, true); funOpts(FUN_MENU()); }]
 ];
+const FUN_MENU = () => [['😄 Şaka yap', FUN.joke], ['🧩 Bilmece sor', FUN.riddle], ['🥠 Falıma bak', FUN.fortune], ['💃 Dans edelim', dance], ['🍳 Bir şey pişirelim', () => suggest('')]];
 function funCommand(text) {
   const low = text.toLocaleLowerCase('tr-TR').trim();
   const c = FUN_CMDS.find(c => c[0].test(low));
@@ -1507,9 +1342,7 @@ function funCommand(text) {
 }
 
 // ----- Tam ekran paneller -----
-let stopGame = null;
 function openPlay(title) {
-  if (stopGame) { stopGame(); stopGame = null; }
   $('playTitle').textContent = title;
   const b = $('playBody');
   b.innerHTML = '';
@@ -1524,7 +1357,6 @@ function openPlay(title) {
   return b;
 }
 function closePlay() {
-  if (stopGame) { stopGame(); stopGame = null; }
   $('play').classList.remove('open');
   document.body.classList.remove('locked');
   after();
@@ -1532,336 +1364,6 @@ function closePlay() {
 window.addEventListener('popstate', closePlay);
 $('playX').onclick = closePlay;
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closePlay(); } });
-
-function openGames() {
-  touch();
-  const b = openPlay('🎮 Oyunlar');
-  GAMES.forEach(g => {
-    const c = document.createElement('button');
-    c.className = 'gameCard';
-    c.innerHTML = `<i>${g.e}</i><span><b>${g.n}</b><small>${g.d}</small><em>${X.best[g.id] ? '🏆 Rekor: ' + X.best[g.id] + ' ' + g.unit : 'Henüz rekor yok'}</em></span>`;
-    c.onclick = () => startGame(g);
-    b.appendChild(c);
-  });
-}
-
-function openShop() {
-  touch();
-  const top = $('playBody').scrollTop, again = $('playTitle').textContent.includes('Gardırop') && $('play').classList.contains('open');
-  const b = openPlay('👗 Gardırop');
-  const m = document.createElement('div');
-  m.id = 'dress';
-  m.appendChild(petClone());
-  b.appendChild(m);
-  SLOTS.forEach(([slot, title]) => {
-    const h = document.createElement('div');
-    h.className = 'shopT'; h.textContent = title;
-    const g = document.createElement('div');
-    g.className = 'shop';
-    ITEMS.filter(i => i.slot === slot).forEach(i => {
-      const own = X.own.includes(i.id), on = (X.wear[slot] || { skin: 'pembe', bg: 'seker' }[slot]) === i.id;
-      const c = document.createElement('button');
-      c.className = on ? 'on' : '';
-      c.innerHTML = `<span class="sw"${i.e ? '' : ` style="background:${i.css || i.c}"`}>${i.e || ''}</span>${i.n}<small>${on ? 'Seçili' : own ? 'Senin' : i.p ? '⭐ ' + i.p : 'Hediye 🎁'}</small>`;
-      c.onclick = () => useItem(i);
-      g.appendChild(c);
-    });
-    b.append(h, g);
-  });
-  if (again) b.scrollTop = top;
-}
-function useItem(i) {
-  const base = i.slot === 'skin' || i.slot === 'bg';
-  if (!X.own.includes(i.id)) {
-    if (X.stars < i.p) { SFX.bad(); toast(`${i.p - X.stars} ⭐ daha lazım. Oyun oynayarak kazanabilirsin 🎮`); return; }
-    X.stars -= i.p;
-    X.own.push(i.id);
-    X.wear[i.slot] = i.id;
-    SFX.win(); confetti(24);
-    toast(`${i.n} artık senin! 🎉`);
-  } else if (X.wear[i.slot] === i.id && !base) delete X.wear[i.slot];
-  else { X.wear[i.slot] = i.id; SFX.flip(); }
-  applyWear();
-  after();
-  openShop();
-}
-
-function openTasks() {
-  touch();
-  ensureDay();
-  const b = openPlay('🎯 Günün görevleri');
-  X.tasks.forEach(id => {
-    const t = TASKS.find(t => t.id === id), n = Math.min(X.prog[id] || 0, t.n), done = X.claimed.includes(id);
-    const d = document.createElement('div');
-    d.className = 'task';
-    d.innerHTML = `<div>${t.t} <b>${n}/${t.n}</b><div class="track"><div class="fill" style="width:${n / t.n * 100}%"></div></div></div>`;
-    const c = document.createElement('button');
-    c.textContent = done ? 'Alındı ✓' : '⭐ ' + TASK_STARS + (taskReady(id) ? ' Al' : '');
-    c.disabled = !taskReady(id);
-    if (!c.disabled) c.className = 'big';
-    c.onclick = () => { if (!taskReady(id)) return; X.claimed.push(id); SFX.star(); gain(8, TASK_STARS); openTasks(); };
-    d.appendChild(c);
-    b.appendChild(d);
-  });
-  const all = document.createElement('div');
-  all.className = 'task';
-  all.innerHTML = '<div>🎁 <b>Üçünü de bitir</b>, büyük ödülü kap</div>';
-  const c = document.createElement('button');
-  c.textContent = X.allPaid ? 'Alındı ✓' : '⭐ ' + ALL_STARS;
-  c.disabled = X.claimed.length < 3 || X.allPaid;
-  if (!c.disabled) c.className = 'big';
-  c.onclick = () => { if (X.allPaid) return; X.allPaid = true; confetti(); SFX.win(); gain(15, ALL_STARS); openTasks(); };
-  all.appendChild(c);
-  b.appendChild(all);
-}
-
-// ----- Mini oyunlar -----
-function petClone() {
-  const c = petEl.cloneNode(true);
-  c.removeAttribute('class');
-  c.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-  c.setAttribute('width', 200); c.setAttribute('height', 200);
-  c.querySelector('#eyes').style.transform = '';
-  c.querySelector('#petBody').style.fill = skinFill();
-  ['brows', 'sadBrows', 'tears'].forEach(id => { c.querySelector('#' + id).style.opacity = 0; });
-  c.querySelector('#mouth').setAttribute('d', 'M84 124 Q100 142 116 124');
-  // Kopyada kimlikler sayfadakilerle çakışmasın
-  c.querySelectorAll('[id]').forEach(e => { if (e.id !== 'gRain' && e.id !== 'bodyClip') e.removeAttribute('id'); });
-  c.removeAttribute('id');
-  return c;
-}
-function petImage() {
-  const i = new Image();
-  i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(petClone()));
-  return i;
-}
-const GAMES = [
-  { id: 'catch', e: '🍓', n: 'Lokma Yakala', unit: 'puan', d: 'Parmağını kaydır, lokmaları yakala, acı biberden kaç! 40 saniye.', run: catchGame, stars: s => Math.min(30, Math.round(s / 6)) },
-  { id: 'fly', e: '☁️', n: 'Bulut Uçuşu', unit: 'puan', d: 'Dokundukça Pamuk yükselir. Şekerlerin arasından geçir.', run: flyGame, stars: s => Math.min(30, s * 2) },
-  { id: 'memo', e: '🃏', n: 'Eş Bul', unit: 'hamle', low: true, d: 'Kartları çevir, sekiz çifti en az hamleyle bul.', run: memoGame, stars: s => Math.max(6, 30 - s) }
-];
-function startGame(g) {
-  touch();
-  const b = openPlay(g.e + ' ' + g.n);
-  g.run(b, score => endGame(g, b, score));
-}
-function endGame(g, b, score) {
-  if (stopGame) { stopGame(); stopGame = null; }
-  const st = g.stars(score), old = X.best[g.id];
-  const rec = score > 0 && (!old || (g.low ? score < old : score > old));
-  if (rec) X.best[g.id] = score;
-  S.m = clamp(S.m + 8);
-  did('game');
-  gain(4 + Math.round(st / 2), st);
-  if (rec) { confetti(); SFX.win(); } else SFX.star();
-  const o = document.createElement('div');
-  o.className = 'over';
-  o.innerHTML = `<div class="sheet"><h2>${rec ? 'Yeni rekor! 🏆' : pick(['Güzel oyundu! 💖', 'Eline sağlık! ✨', 'Çok eğlendim! 😄'])}</h2><div class="score">${score}</div><p>${g.unit}${rec ? '' : ' · rekor ' + (old || 0)}<br><b>+${st} ⭐</b></p><div class="row"><button class="big">Tekrar oyna</button><button>Oyunlar</button></div></div>`;
-  const [again, back] = o.querySelectorAll('button');
-  again.onclick = () => startGame(g);
-  back.onclick = openGames;
-  b.appendChild(o);
-}
-// Ortak tuval: boyut, döngü ve temizlik
-function makeStage(b, frame, handlers) {
-  b.style.overflowY = 'hidden';
-  const c = document.createElement('canvas');
-  c.id = 'stage';
-  b.appendChild(c);
-  const x = c.getContext('2d'), s = { c, x, w: 0, h: 0, t: 0 };
-  const size = () => {
-    const r = b.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
-    s.w = r.width; s.h = r.height;
-    c.width = s.w * d; c.height = s.h * d;
-    x.setTransform(d, 0, 0, d, 0, 0);
-  };
-  size();
-  window.addEventListener('resize', size);
-  Object.entries(handlers).forEach(([k, f]) => (k.startsWith('key') ? window : c).addEventListener(k, f));
-  let raf, last = 0, on = true;
-  const loop = now => {
-    const dt = last ? Math.min((now - last) / 1000, .04) : 0;
-    last = now; s.t += dt;
-    frame(s, dt);
-    if (on) raf = requestAnimationFrame(loop);
-  };
-  raf = requestAnimationFrame(loop);
-  stopGame = () => {
-    on = false;
-    cancelAnimationFrame(raf);
-    window.removeEventListener('resize', size);
-    Object.entries(handlers).forEach(([k, f]) => (k.startsWith('key') ? window : c).removeEventListener(k, f));
-  };
-  return s;
-}
-function sky(s, a, b) {
-  const g = s.x.createLinearGradient(0, 0, 0, s.h);
-  g.addColorStop(0, a); g.addColorStop(1, b);
-  s.x.fillStyle = g; s.x.fillRect(0, 0, s.w, s.h);
-}
-function label(x, t, px, py, size, color = '#3a2e4f', align = 'center') {
-  x.font = `800 ${size}px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif`;
-  x.textAlign = align; x.textBaseline = 'middle'; x.fillStyle = color;
-  x.fillText(t, px, py);
-}
-function floats(s, list, dt) {
-  for (let i = list.length - 1; i >= 0; i--) {
-    const f = list[i];
-    f.a -= dt * 1.4; f.y -= 50 * dt;
-    if (f.a <= 0) { list.splice(i, 1); continue; }
-    s.x.globalAlpha = f.a; label(s.x, f.t, f.x, f.y, 20, f.c); s.x.globalAlpha = 1;
-  }
-}
-
-function catchGame(b, done) {
-  const img = petImage(), P = 92, DUR = 40;
-  let px = null, target = null, keys = 0, items = [], pops = [], next = .6, score = 0, combo = 0, lives = 3, got = 0, hurt = 0, chew = 0, over = false;
-  const move = e => { target = e.clientX - s.c.getBoundingClientRect().left; };
-  const s = makeStage(b, (s, dt) => {
-    if (over) return;
-    const x = s.x, k = s.t / DUR;
-    if (px === null) px = target = s.w / 2;
-    if (keys) target = px + keys * 60;
-    target = Math.max(P / 3, Math.min(s.w - P / 3, target));
-    px += (target - px) * Math.min(1, dt * 16);
-    next -= dt;
-    if (next <= 0) {
-      next = .75 - k * .4;
-      const r = Math.random();
-      const type = r < .2 + k * .08 ? 'bad' : r > .93 ? 'star' : 'food';
-      items.push({ x: 24 + Math.random() * (s.w - 48), y: -24, v: (150 + k * 170) * (.85 + Math.random() * .3), type, e: type === 'bad' ? '🌶️' : type === 'star' ? '⭐' : pick(['🍓', '🍎', '🍪', '🧁', '🍒', '🍩']) });
-    }
-    sky(s, '#ffe3ef', '#d9e9ff');
-    const py = s.h - P / 2 - 14;
-    x.textAlign = 'center'; x.textBaseline = 'middle';
-    for (let i = items.length - 1; i >= 0; i--) {
-      const it = items[i];
-      it.y += it.v * dt;
-      if (Math.abs(it.x - px) < P * .5 && Math.abs(it.y - py) < P * .42) {
-        items.splice(i, 1);
-        if (it.type === 'bad') { lives--; combo = 0; hurt = .4; SFX.bad(); pops.push({ x: px, y: py - 50, a: 1, t: 'Acı! 🔥', c: '#c4243f' }); }
-        else {
-          combo++; got++; chew = .18;
-          const pts = (it.type === 'star' ? 5 : 1) * Math.min(4, 1 + Math.floor(combo / 6));
-          score += pts;
-          it.type === 'star' ? SFX.star() : SFX.good();
-          pops.push({ x: px, y: py - 50, a: 1, t: '+' + pts, c: '#c02f6b' });
-        }
-        continue;
-      }
-      if (it.y > s.h + 30) { items.splice(i, 1); if (it.type === 'food') combo = 0; continue; }
-      x.font = '34px sans-serif'; x.fillStyle = '#000'; x.fillText(it.e, it.x, it.y);
-    }
-    hurt = Math.max(0, hurt - dt); chew = Math.max(0, chew - dt);
-    const sx = chew ? 1.1 : 1, sy = chew ? .92 : 1;
-    if (img.complete && img.naturalWidth) x.drawImage(img, px - P * sx / 2 + (hurt ? Math.sin(s.t * 70) * 6 : 0), py + P / 2 - P * sy, P * sx, P * sy);
-    floats(s, pops, dt);
-    label(x, String(score), 16, 26, 26, '#3a2e4f', 'left');
-    label(x, '❤️'.repeat(Math.max(0, lives)), s.w / 2, 26, 18);
-    label(x, Math.ceil(Math.max(0, DUR - s.t)) + ' sn', s.w - 16, 26, 18, '#3a2e4f', 'right');
-    const mul = Math.min(4, 1 + Math.floor(combo / 6));
-    if (mul > 1) label(x, 'Seri x' + mul, 16, 54, 16, '#7257b0', 'left');
-    if (lives <= 0 || s.t >= DUR) { over = true; did('catch', got); done(score); }
-  }, {
-    pointerdown: move, pointermove: move,
-    keydown: e => { if (e.key === 'ArrowLeft') keys = -1; else if (e.key === 'ArrowRight') keys = 1; },
-    keyup: e => { if (e.key.startsWith('Arrow')) keys = 0; }
-  });
-}
-
-function flyGame(b, done) {
-  const img = petImage(), P = 58;
-  let y = null, vy = 0, on = false, gates = [], score = 0, over = false, clouds = Array.from({ length: 5 }, () => [Math.random(), Math.random() * .8, .6 + Math.random()]);
-  const flap = () => { if (over) return; on = true; vy = -340; SFX.jump(); };
-  makeStage(b, (s, dt) => {
-    if (over) return;
-    const x = s.x, px = s.w * .28, speed = 135 + Math.min(score, 25) * 3.5;
-    if (y === null) y = s.h * .45;
-    sky(s, '#bfe3ff', '#ffe3ef');
-    x.fillStyle = 'rgba(255,255,255,.75)';
-    clouds.forEach(c => {
-      c[0] -= dt * .04 * c[2]; if (c[0] < -.3) c[0] = 1.2;
-      const cx = c[0] * s.w, cy = c[1] * s.h, r = 18 * c[2];
-      x.beginPath(); x.arc(cx, cy, r, 0, 7); x.arc(cx + r, cy - r * .4, r * 1.1, 0, 7); x.arc(cx + r * 2.1, cy, r * .9, 0, 7); x.fill();
-    });
-    let dead = false;
-    if (on) {
-      vy += 1050 * dt; y += vy * dt;
-      const lastG = gates[gates.length - 1];
-      if (!lastG || lastG.x < s.w - 215) {
-        const gap = Math.max(150, 200 - score * 2.5), m = 50 + gap / 2;
-        let gy = m + Math.random() * (s.h - 2 * m);
-        if (lastG) gy = Math.max(lastG.gy - 170, Math.min(lastG.gy + 170, gy)); // hep geçilebilir kalsın
-        gates.push({ x: s.w + 40, gy, gap, c: pick(['#ff8fb8', '#9b86c9', '#6cc9b0', '#ffb04f']), star: Math.random() < .3 });
-      }
-    } else y = s.h * .45 + Math.sin(s.t * 3) * 8;
-    const R = P * .34, W2 = 26;
-    for (let i = gates.length - 1; i >= 0; i--) {
-      const g = gates[i];
-      g.x -= speed * dt;
-      const top = g.gy - g.gap / 2, bot = g.gy + g.gap / 2;
-      [[-20, top + 20], [bot, s.h - bot + 20]].forEach(([gy, h]) => {
-        x.save();
-        x.beginPath(); x.roundRect(g.x - W2, gy, W2 * 2, h, 16); x.fillStyle = g.c; x.fill(); x.clip();
-        x.strokeStyle = 'rgba(255,255,255,.5)'; x.lineWidth = 9;
-        for (let q = gy - 40; q < gy + h + 40; q += 30) { x.beginPath(); x.moveTo(g.x - W2 - 5, q + 26); x.lineTo(g.x + W2 + 5, q); x.stroke(); }
-        x.restore();
-      });
-      if (g.star) { x.font = '26px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#000'; x.fillText('⭐', g.x, g.gy); }
-      if (Math.abs(g.x - px) < W2 + R - 3 && (y - R < top || y + R > bot)) dead = true;
-      if (!g.ok && g.x < px) { g.ok = true; score += g.star ? 2 : 1; g.star ? SFX.star() : SFX.good(); g.star = false; }
-      if (g.x < -40) gates.splice(i, 1);
-    }
-    if (y > s.h - R || y < -P) dead = true;
-    if (img.complete && img.naturalWidth) {
-      x.save(); x.translate(px, y); x.rotate(Math.max(-.35, Math.min(.5, vy / 900)));
-      x.drawImage(img, -P / 2, -P / 2, P, P); x.restore();
-    }
-    label(x, String(score), s.w / 2, 40, 38);
-    if (!on) label(x, 'Başlamak için dokun 👆', s.w / 2, s.h * .7, 19);
-    if (dead) { over = true; SFX.bad(); done(score); }
-  }, { pointerdown: flap, keydown: e => { if (e.key === ' ' || e.key === 'ArrowUp') { e.preventDefault(); if (!e.repeat) flap(); } } });
-}
-
-function memoGame(b, done) {
-  const faces = ['🌷', '🍓', '🐱', '🌈', '🧁', '⭐', '🎈', '🫧'];
-  const deck = faces.concat(faces);
-  for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
-  let open = [], moves = 0, found = 0, lock = false, alive = true;
-  const info = document.createElement('div');
-  info.className = 'memoInfo';
-  const show = () => { info.textContent = `Hamle: ${moves} · Bulunan: ${found}/8`; };
-  const grid = document.createElement('div');
-  grid.id = 'memo';
-  const flip = (c, up) => { c.classList.toggle('up', up); c.firstChild.textContent = up ? c.face : '🤍'; c.setAttribute('aria-label', up ? c.face : 'Kapalı kart'); };
-  deck.forEach(f => {
-    const c = document.createElement('button');
-    c.face = f;
-    c.appendChild(document.createElement('span'));
-    flip(c, false);
-    c.onclick = () => {
-      if (lock || open.includes(c) || c.classList.contains('ok')) return;
-      flip(c, true); SFX.flip();
-      open.push(c);
-      if (open.length < 2) return;
-      moves++;
-      const [p, q] = open;
-      if (p.face === q.face) {
-        found++; open = []; SFX.star();
-        p.classList.add('ok'); q.classList.add('ok');
-        if (found === 8) { lock = true; setTimeout(() => { if (alive) done(moves); }, 700); }
-      } else {
-        lock = true;
-        setTimeout(() => { flip(p, false); flip(q, false); open = []; lock = false; }, 800);
-      }
-      show();
-    };
-    grid.appendChild(c);
-  });
-  show();
-  b.append(info, grid);
-  stopGame = () => { alive = false; };
-}
 
 // Yılbaşı süsleri
 if (isNewYear()) {
@@ -1876,7 +1378,6 @@ if (isNewYear()) {
 function greet() {
   const d = NOW(), y = d.getFullYear();
   if (d.getMonth() === 0 && d.getDate() === 1 && X.ny !== y) { X.ny = y; confetti(80); say(`Mutlu yıllar ${F}! ${y} sana çok güzel gelsin 🎆`, 6000, true); }
-  else if (!X.gift) say('Sana bugün bir hediyem var, kutuya dokun! 🎁', 5000);
 }
 // ===== Tarif defteri =====
 const RECIPES = [
@@ -1986,7 +1487,6 @@ function openRecipes() {
 }
 function openRecipe(r) {
   touch();
-  did('recipe');
   const b = openPlay(r.e + ' ' + r.n);
   const today = (X.cooked[r.id] || {}).d === X.day;
   b.innerHTML = `<div class="rMeta">⏱ ${r.min} dk · 🍽️ ${r.k} kişilik · ${r.c}</div>
@@ -1994,7 +1494,7 @@ function openRecipe(r) {
     <div class="shopT">Malzemeler</div><div class="rBox">${r.ing.map(i => `<label><input type="checkbox"><span>${i}</span></label>`).join('')}</div>
     <div class="shopT">Yapılışı</div><ol class="rBox">${r.st.map(s => `<li>${s}</li>`).join('')}</ol>
     <div class="rTip">🫧 ${r.dis}</div>
-    <div class="row"><button id="rBack">Tariflere dön</button><button id="rDone" class="big"${today ? ' disabled' : ''}>${today ? 'Afiyet olsun ✓' : 'Yaptım! ⭐ 10'}</button></div>`;
+    <div class="row"><button id="rBack">Tariflere dön</button><button id="rDone" class="big"${today ? ' disabled' : ''}>${today ? 'Afiyet olsun ✓' : 'Yaptım! 🎉'}</button></div>`;
   const fav = () => { $('rFav').textContent = X.fav.includes(r.id) ? '❤️ Favorimde' : '🤍 Favorile'; };
   fav();
   $('rFav').onclick = () => { X.fav = X.fav.includes(r.id) ? X.fav.filter(i => i !== r.id) : [...X.fav, r.id]; SFX.flip(); fav(); save(); };
@@ -2009,8 +1509,8 @@ function cooked(r) {
   X.cooked[r.id] = { n: c.n + 1, d: X.day };
   S.h = clamp(S.h - 35); S.m = clamp(S.m + 10);
   confetti(); SFX.win();
-  chatSay(`Eline sağlık ${F}! ${r.n} mis gibi kokuyor, bana da bir lokma 😋 +10 ⭐`);
-  gain(8, 10);
+  chatSay(`Eline sağlık ${F}! ${r.n} mis gibi kokuyor, bana da bir lokma 😋`);
+  after();
 }
 
 // Uzun metin balona sığmaz: yalnızca sohbete yazılır
@@ -2018,7 +1518,6 @@ function chatSay(t) { if (t.length <= 95) say(t, 5000, true); else { addLog('p',
 
 // ----- Sohbette tarif -----
 function cookStart(r) {
-  did('recipe');
   chatSay(`${r.e} ${r.n} yapıyoruz! Tezgâha şunları koy:\n• ${r.ing.join('\n• ')}`);
   funOpts([['Hazırım, başlayalım 🧑‍🍳', () => cookStep(r, 0)], ['Sonra yaparız', () => chatSay('Tamam, tarif defterimde duruyor 📖')]]);
 }
@@ -2094,7 +1593,7 @@ FUN.clinic = () => {
   chatSay(`Klinikte günün nasıl geçti, doktorum? 🦷`);
   funOpts([
     ['😌 Güzeldi', () => { chatSay('Oh ne güzel! Bugün dünyada birkaç gülümseme daha varsa sebebi sensin 💖'); hearts(6); }],
-    ['😮‍💨 Çok yoğundu', () => { chatSay('Ayakların, boynun, ellerin yorulmuştur. Bir bardak su iç, sonra kolay bir şey pişirelim mi? 🤍'); funOpts([['🍳 Kolay bir tarif', () => suggest('pratik')], ['🎮 Kafamı dağıt', openGames], ['Sadece dinleneyim', () => chatSay('Gel yanıma, sessizce oturalım 🫧')]]); }],
+    ['😮‍💨 Çok yoğundu', () => { chatSay('Ayakların, boynun, ellerin yorulmuştur. Bir bardak su iç, sonra kolay bir şey pişirelim mi? 🤍'); funOpts([['🍳 Kolay bir tarif', () => suggest('pratik')], ['😄 Beni güldür', FUN.joke], ['Sadece dinleneyim', () => chatSay('Gel yanıma, sessizce oturalım 🫧')]]); }],
     ['😣 Zor hastam vardı', () => chatSay('Anlat istersen, dinliyorum. Herkesi memnun edemezsin ama herkese özen gösteriyorsun, bu çok değerli 🫂')],
     ['🌴 Bugün izinliyim', () => { chatSay('Yaşasın! Önlük askıda, keyif koltukta 😎 Güzel bir şey pişirelim mi?'); funOpts([['🍽️ Evet, öner', () => suggest('')], ['Bugün tembellik', () => chatSay('En sevdiğim plan! 🛋️')]]); }]
   ]);
@@ -2120,60 +1619,9 @@ TOPICS.push(
     { l: 'Tatlı bir şey', r: 'Bir dilimden bir şey olmaz, değil mi hekimim? 🤭', m: 5, run: () => suggest('tatli') },
     { l: 'Hiç hâlim yok', r: 'O zaman en kolayından seçelim 🤍', m: 3, run: () => suggest('pratik') } ] }
 );
-TASKS.push({ id: 'recipe', t: 'Tarif defterinden bir tarife bak', n: 1 });
 
-// ----- Diş Kahramanı oyunu -----
-function toothGame(b, done) {
-  const tooth = new Path2D('M0 -34 C14 -44 38 -38 36 -12 C35 8 26 14 23 34 C21 46 10 44 8 30 C6 18 -6 18 -8 30 C-10 44 -21 46 -23 34 C-26 14 -35 8 -36 -12 C-38 -38 -14 -44 0 -34Z');
-  const DUR = 35, cells = Array.from({ length: 9 }, () => ({ dirt: 0 }));
-  let score = 0, combo = 0, next = .5, pops = [], over = false;
-  const pos = (s, i) => [s.w * (1 + (i % 3) * 2) / 6, 80 + (s.h - 90) * (1 + Math.floor(i / 3) * 2) / 6];
-  const s = makeStage(b, (s, dt) => {
-    if (over) return;
-    const x = s.x, k = s.t / DUR, z = Math.min(s.w / 3 / 92, (s.h - 90) / 3 / 100);
-    next -= dt;
-    if (next <= 0) {
-      next = .7 - k * .35;
-      const free = cells.filter(c => !c.e);
-      if (free.length) { const c = pick(free); c.good = Math.random() < .2; c.e = c.good ? pick(['🍎', '🥕', '🧀']) : pick(['🦠', '🦠', '🍭']); c.ttl = c.max = 1.7 - k * .7; }
-    }
-    sky(s, '#d5f3f0', '#ffe3ef');
-    x.textAlign = 'center'; x.textBaseline = 'middle';
-    cells.forEach((c, i) => {
-      const [cx, cy] = pos(s, i);
-      x.save(); x.translate(cx, cy); x.scale(z, z);
-      x.fillStyle = ['#fff', '#fff6d6', '#f7e3a6', '#ecca78'][c.dirt]; x.fill(tooth);
-      x.strokeStyle = '#a9cfd0'; x.lineWidth = 2; x.stroke(tooth);
-      x.fillStyle = x.strokeStyle = '#3a2e4f'; x.lineWidth = 2.5;
-      if (!c.e) { x.beginPath(); x.arc(-11, -8, 3, 0, 7); x.arc(11, -8, 3, 0, 7); x.fill(); x.beginPath(); x.arc(0, -2, 7, .3, 2.84); x.stroke(); }
-      else {
-        c.ttl -= dt;
-        const g = Math.min(1, (c.max - c.ttl) * 8, Math.max(0, c.ttl) * 8);
-        x.font = 46 * g + 'px sans-serif'; x.fillStyle = '#000'; x.fillText(c.e, 0, -4);
-        if (c.ttl <= 0) { if (!c.good) { c.dirt = Math.min(3, c.dirt + 1); combo = 0; } c.e = null; }
-      }
-      x.restore();
-    });
-    floats(s, pops, dt);
-    label(x, String(score), 16, 28, 26, '#3a2e4f', 'left');
-    label(x, Math.ceil(Math.max(0, DUR - s.t)) + ' sn', s.w - 16, 28, 18, '#3a2e4f', 'right');
-    if (combo >= 6) label(x, 'Seri x' + Math.min(4, 1 + Math.floor(combo / 6)), s.w / 2, 28, 17, '#7257b0');
-    if (s.t >= DUR) { over = true; done(score); }
-  }, { pointerdown: e => {
-    if (over) return;
-    const r = s.c.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
-    const i = cells.findIndex((c, i) => { const [cx, cy] = pos(s, i); return Math.abs(mx - cx) < s.w / 6 && Math.abs(my - cy) < (s.h - 90) / 6; }), c = cells[i];
-    if (!c || !c.e) return;
-    const [cx, cy] = pos(s, i);
-    if (c.good) { score = Math.max(0, score - 2); combo = 0; SFX.bad(); pops.push({ x: cx, y: cy - 30, a: 1, t: 'O faydalı! -2', c: '#c4243f' }); }
-    else { combo++; const p = Math.min(4, 1 + Math.floor(combo / 6)); score += p; c.dirt = 0; SFX.good(); pops.push({ x: cx, y: cy - 30, a: 1, t: '✨ +' + p, c: '#2a7564' }); }
-    c.e = null;
-  } });
-}
-GAMES.unshift({ id: 'tooth', e: '🦷', n: 'Diş Kahramanı', unit: 'puan', d: 'Mikropları ve şekerleri dişlerden temizle, elma, havuç ve peynire dokunma! 35 saniye.', run: toothGame, stars: s => Math.min(30, Math.round(s / 4)) });
 
 // Başlangıç
-applyWear();
 showMute();
 refreshNotifBtn();
 renderLog();
