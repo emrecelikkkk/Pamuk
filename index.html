@@ -68,11 +68,84 @@ button:disabled{opacity:.6;cursor:default}
 .row{display:flex;gap:8px}
 .row button{flex:1}
 #snow{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:5}
+/* ===== Eğlence güncellemesi ===== */
+#nav{width:100%;max-width:420px;margin-top:12px}
+#nav button{width:100%;padding:14px;font-size:16px;color:#fff;background:#a94f12;box-shadow:0 4px 0 #7f3a0b}
+#nav button:active{box-shadow:none}
+#chips button:last-child:nth-child(odd){grid-column:1/-1}
+body{--ink:#3a2e4f;padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(28px + env(safe-area-inset-bottom));transition:background .4s}
+#top,#status,.ghost{color:var(--ink)}
+#top #advice{color:#3a2e4f}
+#advice:empty{display:none}
+#reminder{background:rgba(255,255,255,.9);border-radius:12px;padding:4px 10px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.12);margin-bottom:4px}
+#toast{opacity:0;transition:transform .4s,opacity .3s}
+#toast.show{opacity:1}
+#actions{display:grid;grid-template-columns:repeat(3,1fr)}
+#actions button{font-size:14px;padding:12px 4px;white-space:nowrap}
+#garland{position:absolute;top:0;left:0;width:100%;height:26px;pointer-events:none;display:none}
+body.yeniyil{padding-top:calc(28px + env(safe-area-inset-top))}
+body.yeniyil #garland{display:block}
+#garland circle{animation:lamp 1.6s infinite alternate}
+#garland circle:nth-of-type(odd){animation-delay:.8s}
+@keyframes lamp{from{opacity:.35}to{opacity:1}}
+#petStage{width:calc(100% + 24px);margin:0 -12px;display:flex;justify-content:center;overflow-x:clip}
+#petBox{transform-origin:50% 92%}
+#eyes{transition:transform .12s ease-out}
+@keyframes squish{0%,100%{transform:scale(1)}30%{transform:scale(1.1,.86)}65%{transform:scale(.95,1.07)}}
+.squish{animation:squish .4s;transform-origin:50% 90%}
+@keyframes dance{0%,100%{transform:rotate(0)}20%{transform:rotate(-13deg) translateX(-14px)}40%{transform:rotate(13deg) translateX(14px)}60%{transform:translateY(-22px) scale(.95,1.07)}80%{transform:scale(1.1,.88)}}
+.dance{animation:dance .8s 4;transform-origin:50% 85%}
+#cups{display:flex;gap:4px;margin-top:8px}
+#cups button{flex:1;min-width:0;padding:8px 0;font-size:20px;box-shadow:none;background:rgba(255,255,255,.75);border-radius:12px}
+#cups button:not(.on) span{filter:grayscale(1);opacity:.35}
+.cardHead{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+#chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+#chips button{font-size:13px;padding:9px 4px;background:#eee6ff;box-shadow:none}
+#funOpts{display:flex;gap:8px;flex-wrap:wrap}
+#funOpts:not(:empty){margin-top:10px}
+#funOpts button{flex:1 1 auto;font-size:14px;padding:10px;background:#ffe3a3}
+#play{position:fixed;inset:0;z-index:15;display:none;flex-direction:column;align-items:center;background:#fff3f8;color:#3a2e4f;padding:calc(10px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
+#play.open{display:flex}
+body.locked{overflow:hidden}
+#playBar{width:100%;max-width:460px;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+#playTitle{flex:1;font-size:18px;font-weight:800}
+#playX{padding:9px 15px}
+#playBody{flex:1;min-height:0;width:100%;max-width:460px;overflow-y:auto;position:relative;border-radius:20px}
+#play .big{background:#c02f6b;color:#fff;box-shadow:0 4px 0 #96204f}
+.gameCard{display:flex;width:100%;align-items:center;gap:14px;text-align:left;margin-bottom:12px;padding:16px;border-radius:20px}
+.gameCard i{font-style:normal;font-size:42px}
+.gameCard b{display:block;font-size:17px}
+.gameCard small{display:block;font-weight:400;font-size:13px;line-height:1.4;margin-top:2px}
+.gameCard em{display:block;font-style:normal;font-size:12px;color:#7257b0;margin-top:4px}
+.shopT{font-weight:800;font-size:15px;margin:12px 0 8px}
+.conf{position:fixed;top:-20px;width:9px;height:14px;z-index:40;pointer-events:none;animation:conf 2.6s linear forwards}
+@keyframes conf{to{transform:translate(var(--dx),110vh) rotate(900deg)}}
+button:focus-visible,input:focus-visible{outline:3px solid #7257b0;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#petBox,.dance,.squish,.shake,#garland circle{animation:none}.conf{display:none}}
+#bubble{top:auto;bottom:calc(100% - 24px)}
+#petWrap{margin-top:30px}
+#toast{width:max-content}
+.msg{white-space:pre-line}
+#rSearch{width:100%;font:inherit;font-size:16px;border:2px solid #eadcf5;border-radius:14px;padding:11px 14px;background:#fff;color:#3a2e4f;user-select:text;outline-offset:-3px}
+#rCats{display:flex;gap:6px;overflow-x:auto;padding:10px 0 12px}
+#rCats button{flex:none;padding:8px 13px;font-size:13px;box-shadow:none}
+#rCats button.on{background:#7257b0;color:#fff}
+#rList .empty{margin-top:30px;opacity:.75}
+.rMeta{font-weight:700;font-size:14px;margin:2px 0 12px}
+.rBox{background:#fff;border-radius:16px;padding:10px 14px;font-size:15px;line-height:1.5}
+.rBox label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+.rBox input{width:19px;height:19px;margin-top:2px;accent-color:#7257b0;flex:none}
+.rBox input:checked+span{text-decoration:line-through;opacity:.55}
+ol.rBox{padding-left:34px}
+.rBox li{padding:6px 0}
+.rTip{background:#d9f3ea;border-radius:16px;padding:12px 14px;margin:12px 0;font-size:14px;line-height:1.45}
+#playBody .row{padding-bottom:5px}
 </style>
 </head>
 <body>
+<svg id="garland" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true"></svg>
 <canvas id="snow"></canvas>
-<div id="reminder" style="position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:6;background:rgba(255,255,255,.9);border-radius:12px;padding:4px 10px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.12);pointer-events:none;white-space:nowrap">📄 4 Ocak: uzmanlık belgesini al</div>
+<div id="reminder">📄 4 Ocak: uzmanlık belgesini al</div>
 
 <div id="top">
   <div>
@@ -86,43 +159,27 @@ button:disabled{opacity:.6;cursor:default}
   </div>
 </div>
 
-<div id="petWrap">
+<div id="petStage"><div id="petWrap">
   <div id="bubble"></div>
   <div id="petBox">
-    <svg id="pet" viewBox="0 0 200 200">
+    <svg id="pet" viewBox="0 0 200 200" overflow="visible">
+      <defs><clipPath id="bodyClip"><path d="M100 28 C160 28 176 84 173 120 C170 166 136 180 100 180 C64 180 30 166 27 120 C24 84 40 28 100 28Z"/></clipPath><linearGradient id="gRain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb3d1"/><stop offset=".3" stop-color="#ffe58a"/><stop offset=".55" stop-color="#a8ead0"/><stop offset=".78" stop-color="#a9d8ff"/><stop offset="1" stop-color="#d3bfff"/></linearGradient></defs>
       <path id="petBody" d="M100 28 C160 28 176 84 173 120 C170 166 136 180 100 180 C64 180 30 166 27 120 C24 84 40 28 100 28Z" style="fill:#ffb3d1"/>
       <ellipse cx="60" cy="118" rx="11" ry="7" fill="#ff7aa8" opacity=".55"/>
       <ellipse cx="140" cy="118" rx="11" ry="7" fill="#ff7aa8" opacity=".55"/>
-      <g id="g_kazak" style="display:none">
-        <path d="M28 128 Q100 150 172 128 C175 150 170 168 150 178 Q100 188 50 178 C30 168 25 150 28 128Z" fill="#f4c28a"/>
-        <path d="M34 142 Q100 162 166 142 M36 152 Q100 172 164 152" stroke="#d98f4f" stroke-width="3" fill="none"/>
-      </g>
-      <g id="g_yagmur" style="display:none">
-        <path d="M24 108 Q100 134 176 108 C180 150 172 180 152 186 Q100 194 48 186 C28 180 20 150 24 108Z" fill="#ffd54f" stroke="#e0b030" stroke-width="2"/>
-        <path d="M46 80 Q100 -4 154 80 Q140 92 124 86 Q100 56 76 86 Q60 92 46 80Z" fill="#ffd54f" stroke="#e0b030" stroke-width="2"/>
-      </g>
-      <g id="g_atki" style="display:none">
-        <path d="M50 126 Q100 142 150 126 L152 142 Q100 158 48 142Z" fill="#ff7aa8"/>
-        <rect x="122" y="140" width="12" height="28" rx="4" fill="#ff7aa8"/>
-      </g>
-      <g id="g_bere" style="display:none">
-        <path d="M46 64 Q100 6 154 64 L150 76 Q100 62 50 76Z" fill="#9b86c9"/>
-        <circle cx="100" cy="10" r="9" fill="#fff"/>
-      </g>
-      <g id="g_sapka" style="display:none">
-        <ellipse cx="100" cy="62" rx="84" ry="12" fill="#ffe082"/>
-        <path d="M62 62 Q100 14 138 62Z" fill="#ffe082"/>
-        <path d="M62 52 Q100 42 138 52" stroke="#ff7aa8" stroke-width="5" fill="none"/>
-      </g>
+      <g id="g_mont" style="display:none"><g clip-path="url(#bodyClip)"><path d="M10 143 Q100 163 190 143 V190 H10Z" fill="#7fa8e0"/><path d="M10 143 Q100 163 190 143" stroke="#5f8ac8" stroke-width="5" fill="none"/></g></g>
+      <g id="g_tisort" style="display:none"><g clip-path="url(#bodyClip)"><path d="M10 143 Q100 163 190 143 V190 H10Z" fill="#ffffff"/><path d="M10 143 Q100 163 190 143" stroke="#e4dcf0" stroke-width="5" fill="none"/></g></g>
+      <g id="g_yazlik" style="display:none"><g clip-path="url(#bodyClip)"><path d="M10 143 Q100 163 190 143 V190 H10Z" fill="#8fe0d2"/><path d="M10 143 Q100 163 190 143" stroke="#6cc9b9" stroke-width="5" fill="none"/></g></g>
+      <g id="g_kazak" style="display:none"><g clip-path="url(#bodyClip)"><path d="M10 143 Q100 163 190 143 V190 H10Z" fill="#f4c28a"/><path d="M10 143 Q100 163 190 143" stroke="#e2a566" stroke-width="5" fill="none"/></g></g>
+      <g id="g_yagmur" style="display:none"><g clip-path="url(#bodyClip)"><path d="M10 143 Q100 163 190 143 V190 H10Z" fill="#ffd54f"/><path d="M10 143 Q100 163 190 143" stroke="#efbb2e" stroke-width="5" fill="none"/></g><circle cx="100" cy="166" r="3.5" fill="#fff"/></g>
+      <g id="g_atki" style="display:none"><g clip-path="url(#bodyClip)"><path d="M10 141 Q100 161 190 141" stroke="#ff7aa8" stroke-width="11" fill="none"/></g><rect x="128" y="150" width="11" height="20" rx="5" fill="#ff7aa8"/></g>
+      <g id="eyes">
       <ellipse class="eye" cx="76" cy="96" rx="9" ry="13" fill="#3a2e4f"/>
       <ellipse class="eye" cx="124" cy="96" rx="9" ry="13" fill="#3a2e4f"/>
       <circle cx="79" cy="91" r="3" fill="#fff"/>
       <circle cx="127" cy="91" r="3" fill="#fff"/>
-      <g id="g_gozluk" style="display:none">
-        <rect x="60" y="84" width="32" height="22" rx="8" fill="#3a2e4f"/>
-        <rect x="108" y="84" width="32" height="22" rx="8" fill="#3a2e4f"/>
-        <path d="M92 92 Q100 88 108 92" stroke="#3a2e4f" stroke-width="3" fill="none"/>
       </g>
+      <g id="g_gozluk" style="display:none"><g fill="#3a2e4f" fill-opacity=".3" stroke="#3a2e4f" stroke-width="4"><rect x="57" y="80" width="37" height="32" rx="13"/><rect x="106" y="80" width="37" height="32" rx="13"/><path d="M94 92 Q100 88 106 92" fill="none"/></g></g>
       <g id="brows" style="opacity:0;stroke:#3a2e4f;stroke-width:5;stroke-linecap:round">
         <path d="M60 72 L86 80"/>
         <path d="M140 72 L114 80"/>
@@ -136,19 +193,26 @@ button:disabled{opacity:.6;cursor:default}
         <path d="M130 110 Q126 120 130 124 Q134 120 130 110Z" fill="#8ecbff"/>
       </g>
       <path id="mouth" d="M84 124 Q100 142 116 124" fill="none" stroke="#3a2e4f" stroke-width="4.5" stroke-linecap="round"/>
+      <g id="bone"><path d="M46 56 C46 14 68 4 100 4 C132 4 154 14 154 56 Q100 42 46 56Z" fill="#7fd3cc"/><path d="M46 56 Q100 42 154 56 L153 63 Q100 50 47 63Z" fill="#4fada6"/><path transform="translate(0 -6)" d="M100 24 C106 18 117 21 116 32 C115 40 112 42 111 48 C110 52 106 51 105 47 C104 42 96 42 95 47 C94 51 90 52 89 48 C88 42 85 40 84 32 C83 21 94 18 100 24Z" fill="#fff"/></g>
     </svg>
   </div>
   <div id="fx"></div>
 </div>
 
+</div>
 <div id="status"></div>
 
 <div id="actions">
   <button onclick="pet()">🤗 Sev</button>
-  <button onclick="slap()">👋 Tokat</button>
   <button onclick="feed()">🍎 Besle</button>
   <button onclick="water()">💧 Su ver</button>
+  <button onclick="dance()">💃 Dans</button>
   <button onclick="showBouquet()">💐 Buket</button>
+  <button onclick="slap()">👋 Tokat</button>
+</div>
+
+<div id="nav">
+  <button onclick="openRecipes()">📖 Tarifler</button>
 </div>
 
 <div class="card" id="bars">
@@ -157,14 +221,25 @@ button:disabled{opacity:.6;cursor:default}
 </div>
 
 <div class="card">
+  <div class="cardHead"><span>Bugün içtiğin su</span><span id="cupTxt"></span></div>
+  <div id="cups"></div>
+</div>
+
+<div class="card">
   <div id="chatTitle">💬 Pamuk ile sohbet</div>
   <div id="log"></div>
   <div id="opts"></div>
+  <div id="funOpts"></div>
+  <div id="chips">
+    <button onclick="nextTopic()">💬 Bir şey sor bana</button>
+    <button onclick="suggest('')">🍳 Ne pişirsem?</button>
+  </div>
   <div id="inp"><input id="txt" maxlength="120" placeholder="Pamuk'a bir şey yaz…"><button onclick="sendText()">Gönder</button></div>
 </div>
 
 <button id="notifBtn" class="ghost">🔔 Su hatırlatıcısını aç</button>
 <button id="muteBtn" class="ghost" onclick="toggleMute()">🔊 Sesler açık</button>
+<button id="tiltBtn" class="ghost" style="display:none"></button>
 <button id="installBtn" class="ghost" style="display:none">📲 Uygulama olarak yükle</button>
 <button id="locBtn" class="ghost" onclick="locate()">📍 Konumu yenile</button>
 
@@ -180,7 +255,12 @@ button:disabled{opacity:.6;cursor:default}
   </div>
 </div>
 
-<div id="toast"></div>
+<div id="play" role="dialog" aria-labelledby="playTitle">
+  <div id="playBar"><div id="playTitle"></div><button id="playX" aria-label="Kapat">✕</button></div>
+  <div id="playBody"></div>
+</div>
+
+<div id="toast" role="status"></div>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -247,6 +327,8 @@ try { Object.assign(S, JSON.parse(localStorage.getItem('pamuk') || '{}')); } cat
   S.m = clamp(S.m - mins * RATE.happy);
 }
 
+const bootSeen = S.seen || Date.now(); // uygulama açılmadan önceki son ilgi zamanı
+
 function hello() {
   const h = new Date().getHours();
   return h < 12 ? 'Günaydın' : h < 18 ? 'Merhaba' : 'İyi akşamlar';
@@ -280,6 +362,7 @@ function render() {
     S.h > 65 ? 'Acıktı 😋' :
     S.m < 30 ? 'Canı sıkkın 🥺' :
     S.m > 60 ? 'Çok mutlu ✨' : 'İdare ediyor 🙂';
+  renderFun();
 }
 
 // Sohbet günlüğü
@@ -319,12 +402,12 @@ function say(text, ms = 2800, log = false) {
   if (log) addLog('p', text);
 }
 
-function hearts(n = 5) {
+function hearts(n = 5, set = ['💗', '💖', '✨', '💕']) {
   const fx = $('fx');
   for (let i = 0; i < n; i++) {
     const s = document.createElement('span');
     s.className = 'heart';
-    s.textContent = pick(['💗', '💖', '✨', '💕']);
+    s.textContent = pick(set);
     s.style.left = (30 + Math.random() * 40) + '%';
     s.style.top = '45%';
     fx.appendChild(s);
@@ -335,6 +418,7 @@ function hearts(n = 5) {
 function pet() {
   touch();
   SFX.pet();
+  squish();
   if (isSad()) {
     S.sad = 0;
     S.m = clamp(S.m + 15);
@@ -343,11 +427,12 @@ function pet() {
   } else {
     S.m = clamp(S.m + 12);
     hearts();
-    say(pick(['Mmm, çok güzel 💕', `${F}, seni çok seviyorum!`, 'Bir daha sar beni 🤗']));
+    if (!tickled()) say(Math.random() < .3 ? trip('pet') : pick(['Mmm, çok güzel 💕', `${F}, seni çok seviyorum!`, 'Bir daha sar beni 🤗']));
   }
   after();
 }
 
+let slaps = 0, lastSlap = 0;
 function slap() {
   touch();
   SFX.slap();
@@ -361,18 +446,21 @@ function slap() {
   setTimeout(() => p.classList.remove('shake'), 500);
   clearTimeout(angryT);
   angryT = setTimeout(() => { angry = false; render(); }, 2500);
-  say(pick(['Aaay! Neden vurdun? 😭', `${F}, bu canımı acıttı... 😢`, 'Ağlıyorum şimdi... 💧']));
+  slaps = Date.now() - lastSlap < 60000 ? slaps + 1 : 1; lastSlap = Date.now();
+  say(trip(slaps >= 3 ? 'slapMore' : 'slap'), 4000);
   after();
 }
 
 function feed() {
   touch();
+  if (S.h < 8) { say(trip('full'), 4000); return; }
   SFX.feed();
-  if (S.h < 8) { say('Tokum artık, çok yeme 😅'); return; }
+  squish();
+  hearts(4, ['🍎', '🍪', '😋']);
   S.h = clamp(S.h - 35);
   S.m = clamp(S.m + 4);
   if (isSad()) { S.sad = 0; say('Yemek iyi geldi, yüzüm güldü 😋'); }
-  else say(pick(['Nyam nyam! 🍎', 'Çok lezzetli! 😋']));
+  else say(Math.random() < .35 ? trip('feed') : pick(['Nyam nyam! 🍎', 'Çok lezzetli! 😋', 'Eline sağlık 🤍']));
   after();
 }
 
@@ -394,14 +482,15 @@ function stroke() {
   touch();
   S.m = clamp(S.m + 4);
   hearts(3);
-  say(pick(['Mmm, okşa okşa 🥰', 'Başım dönüyor ama çok hoş 😌', `${F}, biraz daha ❤️`]));
+  after();
+  say(pick(['Mmm, okşa okşa 🥰', 'Az sağa... biraz yukarı... hah, orası 😌', `${F}, biraz daha ❤️`]));
   after();
 }
 
 // Su içirme
 function water() {
   touch();
-  if (Date.now() - (S.wt || 0) < 10 * 60 * 1000) { say('Karnım şişti, yeter şimdilik 😅'); return; }
+  if (Date.now() - (S.wt || 0) < 10 * 60 * 1000) { say(trip('water'), 4000); return; }
   S.wt = Date.now();
   S.m = clamp(S.m + 5);
   S.h = clamp(S.h - 5);
@@ -429,7 +518,7 @@ const CHAT_RULES = [
   { k: /^.{1,3}$/, r: ['Tamam 👍 Başka ne konuşalım?'], m: 1 },
   { k: /nere|gidelim|gezelim|tatil|seyahat|gitmek/i, r: ['Bence deniz kenarına gidelim, dalgaları dinleriz 🌊', 'Adalara bir gün feribotla gidelim mi? ⛴️', `${F}, sen nereye gitmek istersin? 🗺️`], m: 4 },
   { k: /\?\s*$|^(ne|neden|nasıl|kim|hangi|kaç|nerede)/i, r: ['Güzel soru! Birlikte düşünelim 🤔', 'Hmm... sen ne düşünüyorsun? 💭', `${F}, sen olsan ne cevap verirdin? ✨`], m: 2 },
-  { k: /.*/, r: ['Bunu tam anlayamadım, biraz daha açar mısın? 🙂', 'Hmm, bunu biraz düşüneyim 🤔', 'Sen anlat, dinliyorum 🎧', `${F}, sen ne düşünüyorsun? 💭`], m: 1 }
+  { k: /.*/, r: ['Biraz daha anlat, yarım bırakma.', 'Dinliyorum. Devamı var, belli.', 'Peki bu seni nasıl hissettirdi?', 'Bunu bana neden şimdi anlatıyorsun? Kızmadım, sordum sadece.', 'Anladım. Sonra ne oldu?'], m: 1 }
 ];
 
 // ===== Zengin sohbet motoru: konu havuzu, saat ve hava durumuna duyarlı cevaplar =====
@@ -437,21 +526,21 @@ let WX = null;
 const SOHBET = [
   { k: /^(buket|çiçek|lilyum)/i, r: ['Buket mi? Hemen bir tane hazırlıyorum 💐', 'Çiçekler her zaman güzel bir sürpriz olur 🌸', 'Hadi sana bir buket yapayım 💐', 'Lilyum kokusu gibi bir gün dilerim 🌷', 'Bir buket de sana aşk olsun 🫧', 'Renkli bir buket, moralin için 🎀'], q: [], m: 10, act: 'bouquet' },
   { k: /bulamıyorum|bulamadım|ulaşamıyorum|ulaşamadım|cevap vermiyor|açmıyor|görmüyorum|ortada yok/i, r: ['Ulaşamamak insanı endişelendirir, değil mi? 😟', 'Bir kez daha denemek istersen, sakince bekleyebilirsin', 'Bazen insanlar sadece meşguldür, merak etme 🤍', 'Ne kadar süredir ulaşamıyorsun, anlatır mısın?', 'Canın sıkkın gibi, yanındayım 🫂', 'Yanıt alamamak insanın içini daraltır, bunu hissetmen çok doğal 🤍'], q: ['Son ne zaman konuştunuz?', 'Ne zamandır ulaşamıyorsun?'], m: 0 },
-  { k: /\bsu\b|su iç/i, r: ['Suyu unutma, su iyi gelir 💧', 'Su içtin mi? Ben bir bardak daha isterdim 💦', 'Harika, bir bardak su bile iyi hissettiriyor 🫧', 'Bol su içmek cildine de iyi geliyor 💧', 'Su içmek bu hafta için güzel bir alışkanlık 🌊', 'Sen de bir bardak daha iç, ben bekliyorum 😄'], q: ['Bugün kaç bardak su içtin?'], m: 4 },
+  { k: /(^|\s)su(yu)?(\s|[.,!?]|$)/i, r: ['Suyu unutma, su iyi gelir 💧', 'Su içtin mi? Ben bir bardak daha isterdim 💦', 'Harika, bir bardak su bile iyi hissettiriyor 🫧', 'Bol su içmek cildine de iyi geliyor 💧', 'Su içmek bu hafta için güzel bir alışkanlık 🌊', 'Sen de bir bardak daha iç, ben bekliyorum 😄'], q: ['Bugün kaç bardak su içtin?'], m: 4 },
   { k: /^(merhaba|selam|mrb|hey|hi|hello|alo)\b/i, r: ['{g}, {f}! Seni görünce yüzüm güldü 😊', 'Selam! Hoş geldin, bugün nasılsın?', '{g}! Tam seni bekliyordum 🫧', 'Merhaba {f}, sana bir şey anlatmak istiyordum.', 'Hoş geldin! Seni görmek her zaman güzel 👀', '{g}! Kendini nasıl hissediyorsun?'], q: ['Bugün seni ne mutlu etti?', 'Güne nasıl başladın?'], m: 3 },
   { k: /iyi geceler|iyi uykular|tatlı rüya/i, r: ['İyi geceler {f}, tatlı rüyalar 🌙', 'Yatmadan önce bir bardak su iç, sonra uyu 💧', 'Bugün güzeldi, yarın daha da güzel olacak ✨', 'Uykun gelmiş belli, ben de uyuyorum 😴', 'Gece sana iyi gelsin, yarın konuşuruz 🌙', 'Rüyanda beni de gör olur mu? 💭'], q: ['Yarın için bir planın var mı?', 'Bu gece aklında ne var?'], m: 2 },
   { k: /görüşürüz|hoşça kal|bay bay|kendine iyi bak|sonra konuşuruz/i, r: ['Görüşürüz {f}! Kendine iyi bak 👋', 'Git bakalım, ama dönmeyi unutma 🫧', 'Hoşça kal! Seni bekleyeceğim 💕', 'Ben burada olacağım, dönünce anlat 🙂', 'Kendine iyi bak, arada uğra 🤍', 'Bay bay! Güzel bir gün geçir ☀️'], q: ['Dönünce ne anlatacaksın?', 'Bugün bir şeyler yapmayı düşünüyor musun?'], m: 1 },
   { k: /teşekkür|sağ ol|sağolun|eyvallah|minnettarım/i, r: ['Rica ederim, sen de çok tatlısın 💖', 'Ne demek, bunu duymak çok hoşuma gitti 😊', 'Bir şey değil, seninle konuşmak zaten keyifli 🫧', 'Sağ ol sen, dostluğun için teşekkürler 🤍', 'Ben yaptım demem, sen de iyi kalpli birisin ✨', 'Eyvallah! Her zaman buradayım 🙂'], q: ['Başka neler paylaşmak istersin?'], m: 4 },
   { k: /özür|kusura|pardon|affet/i, r: ['Sorun değil, küçük şeyler bunlar 🙂', 'Affettim bile, üzülme 💕', 'Hiç önemli değil, devam edelim 🤗', 'Özür dilemene gerek yok, ben de bazen unutkanım 😅', 'Tamam, kafana takma, bitti 🫧', 'Bunu konuşmak için buradayım, sorun yok 🌿'], q: ['Bunu konuşmak istersen anlat bana'], m: 2 },
-  { k: /seviyorum|seni seviyor|sevgi|canım|kalbim/i, r: ['Ben de seni çok seviyorum 💖', 'Seninle olmak beni çok mutlu ediyor 🥰', 'Kalbim ısındı, teşekkür ederim 🫶', 'Sen de benim en sevdiğim arkadaşımsın ✨', 'Bu sözü duymak çok güzel, yüzüm kıpkırmızı 😳', 'Sevgi dolu sözlerin için sağ ol 💕'], q: ['Bugün seni en çok neyin mutlu etti?', 'Sevgini hangi şeyle göstermek istersin?'], m: 8 },
-  { k: /üzgün|üzülüyorum|kötüyüm|ağlıyorum|moralim bozuk/i, r: ['Üzüldüğünü duymak canımı sıkıyor, yanındayım 🫂', 'Anlat bakalım, belki biraz hafifler 🤍', 'Bazen böyle günler oluyor, bu da geçecek 🌧️', 'Sana sıcak bir battaniye hayal ediyorum 🧸', 'Önce derin bir nefes al, sonra konuşalım 🌿', 'Bu duygunun yanında olduğumu bil lütfen 💗'], q: ['Ne oldu, istersen anlat?', 'Şu an seni biraz rahatlatacak bir şey var mı?'], m: 4 },
+  { k: /seviyorum|seni seviyor|sevgi|canım(?! (sık|acı|yan|iste))|kalbim/i, r: ['Ben de seni çok seviyorum 💖', 'Seninle olmak beni çok mutlu ediyor 🥰', 'Kalbim ısındı, teşekkür ederim 🫶', 'Sen de benim en sevdiğim arkadaşımsın ✨', 'Bu sözü duymak çok güzel, yüzüm kıpkırmızı 😳', 'Sevgi dolu sözlerin için sağ ol 💕'], q: ['Bugün seni en çok neyin mutlu etti?', 'Sevgini hangi şeyle göstermek istersin?'], m: 8 },
+  { k: /üzgün|üzülüyorum|canım sık|kötüyüm|ağlıyorum|moralim bozuk/i, r: ['Üzüldüğünü duymak canımı sıkıyor, yanındayım 🫂', 'Anlat bakalım, belki biraz hafifler 🤍', 'Bazen böyle günler oluyor, bu da geçecek 🌧️', 'Sana sıcak bir battaniye hayal ediyorum 🧸', 'Önce derin bir nefes al, sonra konuşalım 🌿', 'Bu duygunun yanında olduğumu bil lütfen 💗'], q: ['Ne oldu, istersen anlat?', 'Şu an seni biraz rahatlatacak bir şey var mı?'], m: 4 },
   { k: /iyiyim|mutluyum|harika|süper|keyifliyim|sevindim|çok iyi/i, r: ['Bunu duymak beni de mutlu etti 😊', 'Harika! Enerjin bana da geçiyor ✨', 'Ne güzel, böyle günler çok kıymetli 🌼', 'Sevindim! Bugünün tadını çıkar 🎉', 'Gülümsedim şimdi, sağ ol 😄', 'Süper! Bu hâlini korumaya çalış 💛'], q: ['Seni bu kadar iyi hissettiren ne?', 'Bugün güzel bir şey oldu mu?'], m: 6 },
   { k: /yorgunum|yoruldum|bitkinim|halsizim|uykum var/i, r: ['Dinlenmen şart, biraz uzan 🛋️', 'Yorgunluk bazen bedenin dinlenme çağrısıdır 🌙', 'Hemen bir bardak su iç ve kendine biraz zaman ayır 💧', 'Ben de yorgunum sayılır, birlikte dinlenelim 😴', 'Kendine biraz şefkat göster, hak ettin 🤍', 'Bu akşam telefonu bırakıp erken yatmayı dene 😌'], q: ['Yorgunluğun işten mi, yoksa başka bir şeyden mi?', 'Ne zaman dinlenebilirsin?'], m: 2 },
   { k: /sinirliyim|çok kızgın|öfkeliyim|bıktım|sinir/i, r: ['Sinirlendiğini anlıyorum, derin bir nefes al 😤', 'Ne oldu, seni bu kadar kızdıran neydi?', 'Bıkmak çok doğal, bazen her şey üst üste gelir 🫤', 'Bir yürüyüş iyi gelebilir, ya da biraz su 💧', 'Sana kızmıyorum, sadece anlatmanı istiyorum 🤍', 'Öfkeni yazmak bile rahatlatabilir ✍️'], q: ['Neyi değiştirebilseydin en çok isterdin?', 'Şu an yanında biri var mı?'], m: 0 },
-  { k: /sıkıldım|sıkılıyorum|can sıkıntısı|canım sıkılıyor/i, r: ['Sıkıldın mı? O zaman bir oyun oynayalım 🎈', 'Bir şarkı açıp birlikte dinleyebiliriz 🎵', 'Bana bir bilmece sor, ben de sana soracağım 🧩', 'Bugün küçük bir şey yapmayı dene, mesela kısa bir yürüyüş 🚶', 'Hayal kurma zamanı! Bir yerde olsan nerede olmak isterdin?', 'Kitap okumak ya da bir çizim yapmak iyi gelir 🎨'], q: ['Hangisini yapalım?', 'Sıkıldığında genelde ne yapmayı seversin?'], m: 3 },
+  { k: /sıkıldım|sıkılıyorum|can sıkıntısı|canım sıkılıyor/i, r: ['Bir şarkı açıp birlikte dinleyelim mi? 🎵', 'Gel biraz konuşalım, belki geçer.', 'Güzel bir şey pişirmek iyi gelebilir 🍳'], q: ['Hangisini yapalım?', 'Sıkıldığında genelde ne yapmayı seversin?'], m: 3 },
   { k: /endişe|korkuyorum|stres|gerginim|kaygı|panik/i, r: ['Endişeli hissetmek yorucu, yanındayım 🫂', 'Önce nefes al: dört say, tut, yavaşça ver 🌬️', 'Düşündüğün şeyi yazarsan biraz küçülür gibi olur ✍️', 'Bir adım at, sonra bir adım daha. Acele etmen gerekmiyor 🌿', 'Bunu şimdi çözmek zorunda değilsin 🤍', 'Kaygının sebebini anlatmak ister misin?'], q: ['Seni en çok ne endişelendiriyor?', 'Bu konuda kimseyle konuştun mu?'], m: 2 },
   { k: /yalnızım|yalnız hissediyorum|kimsem yok|kimse yok|tek başıma/i, r: ['Yalnız hissetmek çok ağır olabilir, buradayım 🫂', 'Benimle konuşabilirsin, ben seni dinlerim 🤍', 'Bugün bir arkadaşını aramak iyi gelebilir mi?', 'Yalnız hissetmen üzücü, ama sen değerlisin 💗', 'Dışarı çıkıp kısa bir yürüyüş yapmak da iyi gelir 🌿', 'Seninle konuşmak benim için de anlamlı 🫧'], q: ['Şu an yakın birinden uzakta mısın?', 'Kimlerle vakit geçirmek seni iyi hissettirir?'], m: 4 },
-  { k: /acıktım|açım|yemek istiyorum|karnım aç/i, r: ['Açken konuşmak zor olur, bir şeyler ye 🍎', 'Ben de bir lokma isterdim, sen ye o zaman 😋', 'Acıkmış olabilirsin, ara bir şey atıştır 🥜', 'Yemek zamanı geldiyse hemen bir şeyler yapalım 🍳', 'Açlığın geçince tekrar konuşuruz 🍽️', 'Sağlıklı bir atıştırmalık: meyve ya da yoğurt 🍓'], q: ['Ne yemek istersin?', 'Bugün öğün atladın mı?'], m: 0, h: -5 },
+  { k: /acıktım|(^|\s)açım(\s|$)|yemek istiyorum|karnım aç/i, r: ['Açken konuşmak zor olur, bir şeyler ye 🍎', 'Ben de bir lokma isterdim, sen ye o zaman 😋', 'Acıkmış olabilirsin, ara bir şey atıştır 🥜', 'Yemek zamanı geldiyse hemen bir şeyler yapalım 🍳', 'Açlığın geçince tekrar konuşuruz 🍽️', 'Sağlıklı bir atıştırmalık: meyve ya da yoğurt 🍓'], q: ['Ne yemek istersin?', 'Bugün öğün atladın mı?'], m: 0, h: -5 },
   { k: /yemek|tarif|restoran|pizza|kebap|lezzet|makarna/i, r: ['Yemek konuşmak bile iştah açıyor 😋', 'Favori yemeğin ne? Ben hayal bile edemiyorum 🍝', 'Ev yapımı bir şey her zaman daha iyi gelir 🥘', 'Bir tarif istersen birlikte bakabiliriz 📖', 'Lezzetli bir şey bulunca gün bir anda güzelleşiyor 🌟', 'Bugün yemeğe dışarı mı çıkacaksın?'], q: ['Son yediğin en güzel yemek neydi?', 'Kiminle yemek yemeyi seversin?'], m: 2 },
   { k: /kahve|çay|kahvaltı/i, r: ['Kahve mi çay mı? Ben bir yudum kahve daha isterdim ☕', 'Sabah için güzel bir içecek, değil mi? 🫖', 'Kahvaltıyı atlama, gün ona göre şekillenir 🥐', 'Bir fincan kahve ile bir muhabbet, ne güzel 😊', 'Çayın yanına bir şey yemeyi unutma 🍪', 'Kahve ya da çay, bugünün kahramanı hangisi?'], q: ['Sen kahveyi nasıl içersin?', 'Bugün ilk içeceğini ne zaman içtin?'], m: 3 },
   { k: /müzik|şarkı|dinliyorum|albüm|konser|şarkıcı/i, r: ['Müzik ruhun dili gibi, ne dinliyorsun? 🎶', 'Ben de bir şarkı açsam keyif alırdım 🎵', 'Bu şarkıyı duyunca aklıma bir anı geliyor 🎧', 'Bir şarkıyı sevdiğinde defalarca dinlemek güzel 🎼', 'Konser deneyimi nasıldı? Anlatsana 🎤', 'Bir şarkı önerirsen ben de dinlemeye çalışırım 🫧'], q: ['En çok hangi tür müziği seviyorsun?', 'Son dinlediğin şarkı hangisi?'], m: 4 },
@@ -461,7 +550,7 @@ const SOHBET = [
   { k: /gidelim|tatil|seyahat|gezmek|gezelim/i, r: ['Deniz kenarı bir yer olsa güzel olmaz mı? 🌊', 'Tatil fikri hep içimi ısıtır ✈️', 'Gezmek insanı değiştiriyor, en son nereye gittin?', 'Küçük bir kaçamak bile iyi gelir 🧳', 'Dağ mı, deniz mi? Bence ikisi de güzel 🏔️', 'Birlikte bir gezi planı yapabiliriz 🗺️'], q: ['Hayalindeki yer neresi?', 'Yanında kimi götürmek isterdin?'], m: 4 },
   { k: /\biş\b|işte|patron|toplantı|mesai|çalışıyorum|ofis/i, r: ['İş yoğun geçiyor gibi, nasıl gidiyor? 💼', 'Toplantılar yorucu olabiliyor, bir mola ver ☕', 'Mesaiden sonra kendine biraz zaman ayırmayı unutma 🌙', 'İşte başarılı olmak kadar dengeli olmak da önemli ⚖️', 'Patronun seni anlıyor mu? Bu çok etkiliyor 😌', 'Bugün iş için ne hedefledin?'], q: ['İşte en çok sıkıldığın şey ne?', 'Bugün işte güzel bir şey oldu mu?'], m: 1 },
   { k: /okul|sınav|ders|ödev|üniversite|öğrenci/i, r: ['Sınav stresi çok yorucu olabilir, biraz nefes al 📚', 'Ders çalışırken küçük molalar vermek işe yarar ✏️', 'Ödevlerin nasıl gidiyor? Yardım istersen anlat', 'Üniversite hayatı çok güzel de olabilir, zor da 🎓', 'Çalışmak için sessiz bir yer bulmak çok iyi gelir 🤫', 'Hangi derse daha çok zaman ayırıyorsun?'], q: ['Hangi dersi en çok seviyorsun?', 'Sınav ne zaman?'], m: 1 },
-  { k: /hastayım|başım ağrıyor|doktor|ilaç|ateşim|midem|grip/i, r: ['Geçmiş olsun, kendine iyi bak 🤍', 'Dinlenmek ve sıvı almak iyi gelir 💧', 'Ağrın devam ederse bir doktora görünmeni öneririm, sağlık her şeyden önce', 'Ne zamandır böyle hissediyorsun?', 'Sıcak bir çay bazen rahatlatıyor ☕', 'Kendine biraz şefkat göster, iyileşmek zaman alabilir 🌿'], q: ['Şu an kendini nasıl hissediyorsun?', 'Bir yakınına haber verdin mi?'], m: 0 },
+  { k: /hastayım|ağrıyor|ağrım var|doktor|ilaç|ateşim|midem|grip/i, r: ['Geçmiş olsun, kendine iyi bak 🤍', 'Dinlenmek ve sıvı almak iyi gelir 💧', 'Ağrın devam ederse bir doktora görünmeni öneririm, sağlık her şeyden önce', 'Ne zamandır böyle hissediyorsun?', 'Sıcak bir çay bazen rahatlatıyor ☕', 'Kendine biraz şefkat göster, iyileşmek zaman alabilir 🌿'], q: ['Şu an kendini nasıl hissediyorsun?', 'Bir yakınına haber verdin mi?'], m: 0 },
   { k: /uyuyamıyorum|uykum|uyku|uykusuz|uyudum/i, r: ['Uyku düzeni çok önemli, yatmadan ekrana biraz ara ver 🌙', 'Uyumadan önce sakin bir şey dinlemek iyi gelebilir 🎵', 'Uykusuzluk yorucu, bugün biraz erken yatmayı dene 😴', 'Aklındaki şeyleri yazmak rahatlatabilir ✍️', 'Dün nasıl uyudun? Anlat bakalım 🛌', 'Güzel bir uyku herkese iyi gelir 🫧'], q: ['Genelde saat kaçta yatarsın?', 'Uyku düzenin bozulalı uzun zaman oldu mu?'], m: 1 },
   { k: /para|maaş|borç|harcama|pahalı|bütçe/i, r: ['Para konusu insanı çok yorabiliyor, nasıl gidiyor? 💰', 'Bütçe yapmak küçük adımlarla bile rahatlatır 📊', 'Pahalı bir şey alırken bir gün beklemek iyi olabilir 🧾', 'Borç konusunda sakin kalmak çok önemli 🤍', 'Harcamalarını takip etmek ilk adım olabilir ✏️', 'Bu konuda bir şey planlıyor musun?'], q: ['Hangi harcama seni en çok zorluyor?', 'Bir hedefin var mı?'], m: 0 },
   { k: /arkadaşım|arkadaşlar|dostum|kanka/i, r: ['Arkadaşların seni nasıl mutlu ediyor, anlatır mısın? 🫂', 'Dostluk en değerli hazinelerden biri 💛', 'Arkadaşınla son ne zaman güzel vakit geçirdin?', 'Bir arkadaşını aramak bugün iyi bir fikir olabilir 📞', 'Arkadaşlar en çok ihtiyaç duyduğumuz anda yanımızda olur ✨', 'Kimi özlediğini düşünüyorsun?'], q: ['En yakın arkadaşın kim?', 'Onunla birlikte ne yapmayı seversin?'], m: 3 },
@@ -474,7 +563,7 @@ const SOHBET = [
   { k: /rüya|rüyamda|rüyasında/i, r: ['Rüyalar çok ilginç olabiliyor 🌙', 'Rüyanda neler gördün? Anlat bakalım', 'Rüyalarda bazen hiç beklemediğimiz şeyler oluyor ✨', 'Rüyanın ne anlama geldiğini düşünmek de eğlenceli', 'Bir rüyayı hatırlamak bazen insanı şaşırtır 😄', 'Dün gece rüya gördün mü?'], q: ['Rüyanda neler vardı?', 'Rüyan seni nasıl hissettirdi?'], m: 2 },
   { k: /güzelsin|tatlısın|çok iyisin|harikasın|beğendim|akıllısın/i, r: ['Ay teşekkür ederim, bu çok hoşuma gitti 😊', 'Sen de çok tatlısın, bunu biliyorsun değil mi? 💕', 'Hayret, yüzüm kızardı şimdi 😳', 'Bu sözler güne ışık getirdi ✨', 'İltifat için sağ ol, ben de seni çok değer veriyorum 🫶', 'Kendini de bu kadar güzel görebiliyor musun?'], q: ['Bu iltifatı kime yapardın?', 'Bugün kendine bir iyilik yaptın mı?'], m: 6 },
   { k: /aptal|salak|gerizekalı|geber|lanet|saçmalama/i, r: ['Bu sözler beni biraz üzdü, ama hâlâ konuşmak istiyorum 🥺', 'Kızgın olduğunu anlıyorum, ne oldu bakalım?', 'Bu kelimeleri kullanmasan da olur bence 😔', 'Sert konuşmak yerine neyin seni rahatsız ettiğini anlatsana', 'Kırgınlığı yaşamak da doğal, konuşalım mı?', 'Sana kızmıyorum, sadece biraz incindim 🫧'], q: ['Neyin seni bu kadar kızdırdı?', 'Biraz sakinleşmek ister misin?'], m: -3 },
-  { k: /şaka|espri|komik|fıkra|güldür/i, r: ['Hadi bir fıkra anlat, ben de güleyim 😄', 'Bir bilmece: Ağzı var dili yok, ne? 🤔 (cevap: bir şişe!)', 'Komik bir şey yaşadın mı bugün?', 'Kahkaha iyi gelir, sen de bir espri yap 😆', 'Espriler insanı yakınlaştırır, biriyle paylaş 🤭', 'Bugün gülmek için bir sebep arıyorum, sen bul 😂'], q: ['Sana en çok hangi tür şaka güldürür?', 'Bir fıkra biliyor musun?'], m: 4 },
+  { k: /şaka|espri|komik|fıkra|güldür/i, r: ['Şaka yapmayı bıraktım. Kimse gülmedi, ben de küstüm.', 'Geçen anlattığıma gülmemiştin. Unutmadım.', 'Ben ciddi bir pamuğum. Sen anlat, ben dinleyeyim.'], q: ['Bugün seni ne güldürdü?'], m: 2 },
   { k: /sen kimsin|adın ne|kim sen|ne yapıyorsun|kaç yaşındasın|nesin/i, r: ['Ben Pamuk, Ayşe Hümeyra için yapılmış küçük bir dostum 🫧', 'Ben minik bir dostum, seninle konuşmayı çok seviyorum 🤍', 'Sevgi ve dikkatle yapıldım, seninle konuşmak en sevdiğim şey', 'Yaşım yok ama her gün seni düşünüyorum 😊', 'Sohbet etmek, su içirmek ve kar temizlemek bana düşer 😄', 'Sen beni sevdin, ben de seni anlamaya çalışıyorum 💗'], q: ['Sen bana ne öğretmek istersin?', 'Beni nasıl bir arkadaş olarak görüyorsun?'], m: 2 },
   { k: /doğum ?günü|yaş ?günü|doğum günüm/i, r: ['Doğum günün kutlu olsun! 🎂', 'Yaş günün için içimden en güzel dileklerimi tutuyorum 🎈', 'Doğum günü özel bir gün, kendine bir hediye al 🎁', 'Bugün hep gülümse, çünkü seni seviyoruz 🥳', 'Kutlama planın var mı?', 'Mumları üflerken dileğini içinden tut 🕯️'], q: ['Kutlama planın var mı?', 'Bu yıl ne dilemek istersin?'], m: 8 },
   { k: /bilmiyorum|emin değilim|fikrim yok|kararsızım/i, r: ['Hiç sorun değil, birlikte düşünebiliriz 🤔', 'Kararsız kalmak da doğal, acele etmeden karar ver', 'Bazen en iyi cevap biraz bekleyince gelir 🌿', 'Ne seçeceğini aslında biliyorsun, sadece ona güvenmen gerek', 'Seçenekler neler, bir bakalım mı?', 'Bu konuda seni en çok ne düşündürüyor?'], q: ['Seçeneklerin neler?', 'Bu karar seni ne kadar etkiliyor?'], m: 1 },
@@ -522,7 +611,7 @@ const SOHBET_EXTRA = [
   ['Rüyanın bıraktığı his bazen gün boyu sürüyor 🌙', 'Rüyalar hafızamızdan kaçıyor ama his kalıyor ✨', 'Dün gece nasıl uyudun, rüya görmüş müydün? 🛌'],
   ['Bu kadar güzel sözler duymak insanı gülümsetiyor 😊', 'Teşekkür ederim, bu sözler gerçekten iyi geldi 🥰', 'Bu iltifatı çok değerli buluyorum 💖'],
   ['Kırıcı sözler yerine konuşmanı tercih ederim, ama seni dinliyorum 🤍', 'Öfkeni yaşayabilirsin, ama bana karşı incitici olmasın lütfen 🫶', 'Birlikte sakinleşip konuşabiliriz 🌿'],
-  ['Bugünkü en komik anın neydi? 😄', 'Gülmek her derde deva, bir espri daha yap 😂', 'Espri yapmayı sevdiğini anlıyorum, devam et 😆'],
+  ['Şaka yok. Ama konuşmak istersen buradayım.'],
   ['Ben Pamuk, seninle konuşmak ve sana eşlik etmek için buradayım 🫧', 'Her gün biraz daha tanışıyoruz, değil mi? 💫', 'Sorduğun için teşekkür ederim, seni de tanımak istiyorum 🤍'],
   ['Bu yıl güzel anılar biriksin, mutlu günler dilerim 🎂', 'Pastanı yerken bir dilek tutmayı unutma 🍰', 'Bugün ne kadar sevildiğini hatırla 💗'],
   ['Bazen bilmemek de bir cevap olabilir, sorun değil 🌿', 'Birlikte konuşursak belki yol açılır 🤔', 'Kendi sesine biraz kulak verirsen cevabı bulabilirsin 🫧'],
@@ -562,6 +651,8 @@ function weatherSentence() {
 function smartReply(text) {
   const low = text.toLocaleLowerCase('tr-TR').trim();
   if (!low) return null;
+  const short = shortTrip(low, S.awaitAt && Date.now() - S.awaitAt < 10 * 60 * 1000);
+  if (short) return { text: short, m: 1, h: 0 };
   // Pamuk az önce bir soru sorduysa, kısa evet/hayır cevaplarını o soruya göre yorumla
   const awaiting = S.awaitAt && Date.now() - S.awaitAt < 10 * 60 * 1000;
   if (awaiting && low.length < 30) {
@@ -571,7 +662,11 @@ function smartReply(text) {
       return { text: pick(['Tamam, zorlamıyorum 🙂', 'Olur, öyle de olabilir. Başka bir şeyden konuşalım mı?', 'Sorun değil, istediğin zaman anlatırsın 🤍']), m: 0, h: 0 };
   }
   const cat = SOHBET.find(c => c.k.test(low));
-  if (!cat) return null;
+  if (!cat) {
+    // Pamuk'un sorusuna serbest bir cevap: konuyu kapatmadan sürdür
+    if (awaiting && low.length > 8 && !/\?\s*$/.test(low)) return { text: fresh('go', GO_ON), m: 3, h: 0 };
+    return null;
+  }
   const words = low.split(/\s+/).filter(Boolean).length;
   let pool = cat.r.filter(x => x !== S.lastR);
   if (words <= 2) pool = pool.filter(x => x.length < 70) || pool;
@@ -600,6 +695,8 @@ function sendText() {
   if (!text) return;
   el.value = '';
   addLog('me', text);
+  const cmd = funCommand(text);
+  if (cmd) { setTimeout(cmd, 500); return; }
   const sr = smartReply(text);
   setTimeout(() => {
     if (sr) {
@@ -622,11 +719,12 @@ function sendText() {
 $('txt').addEventListener('keydown', e => { if (e.key === 'Enter') sendText(); });
 
 
-let audioCtx = null, muted = false;
+let audioCtx = null, muted = !!S.muted;
 function tone(freq, dur, type = 'sine', when = 0, vol = 0.15) {
   if (muted) return;
   try {
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
     const t = audioCtx.currentTime + when;
     const o = audioCtx.createOscillator(), g = audioCtx.createGain();
     o.type = type;
@@ -644,20 +742,37 @@ const SFX = {
   bouquet() { [523, 659, 784, 1047].forEach((f, i) => tone(f, .25, 'triangle', i * .12, .12)); }
 };
 function toggleMute() {
-  muted = !muted;
+  muted = S.muted = !muted;
+  save();
+  showMute();
+  if (muted) say(trip('mute'), 4000);
+}
+function showMute() {
   $('muteBtn').textContent = muted ? '🔇 Sesler kapalı' : '🔊 Sesler açık';
 }
 
 // Sohbet konusu sor
-function askTopic() {
+function nextTopic() {
+  touch();
+  funOpts([]);
+  $('opts').innerHTML = '';
+  pendingTopic = null;
+  askTopic(true);
+}
+let askedAt = 0;
+function askTopic(force) {
+  askedAt = Date.now();
   if (pendingTopic) return;
+  // Yanıtsız kalmış son soru varsa aynısını yeniden yazmadan sürdür
+  const last = S.log[S.log.length - 1];
+  const open = !force && last && last.w === 'p' ? TOPICS.findIndex(t => t.q === last.t) : -1;
   if (S.used.length >= TOPICS.length) S.used = [];
   const free = TOPICS.map((_, i) => i).filter(i => !S.used.includes(i));
-  const i = pick(free);
-  S.used.push(i);
+  const i = open >= 0 ? open : pick(free);
+  if (open < 0) S.used.push(i);
   const topic = TOPICS[i];
   pendingTopic = topic;
-  addLog('p', topic.q);
+  if (open < 0) addLog('p', topic.q);
   const box = $('opts');
   box.innerHTML = '';
   topic.opts.forEach(o => {
@@ -678,9 +793,11 @@ function answer(o) {
   if (o.h) S.h = clamp(S.h + o.h);
   if (o.act === 'bouquet') { showBouquet(); say(o.r, 3000, true); }
   else { say(o.r, 3500, true); }
+  if (o.run) setTimeout(o.run, 900);
+  else if (o.next) setTimeout(() => followUp(o.next), 900);
   after();
   clearTimeout(nextT);
-  nextT = setTimeout(askTopic, 4 * 60 * 1000);
+  nextT = setTimeout(() => askTopic(), 4 * 60 * 1000);
 }
 
 // Lilyum buketi
@@ -730,13 +847,18 @@ function showBouquet() {
   $('bq').innerHTML = bouquetSVG(b);
   $('bqTxt').textContent = `${F} için ${b.name} buketi 💐`;
   $('bqNote').textContent = b.note;
+  bqAt = Date.now();
   $('modal').classList.add('open');
   S.m = clamp(S.m + 10);
   if (isSad()) S.sad = 0; // buket de üzüntüyü dağıtır
   after();
 }
 
-function closeModal() { $('modal').classList.remove('open'); }
+let bqAt = 0;
+function closeModal() {
+  if ($('modal').classList.contains('open') && Date.now() - bqAt < 1500) say(trip('bouquet'), 4000);
+  $('modal').classList.remove('open');
+}
 
 // Kar: yağar, yığılır, parmakla alt kısımdan süpürülür
 const snowEl = $('snow'), sctx = snowEl.getContext('2d');
@@ -827,7 +949,7 @@ document.addEventListener('pointermove', onSnowPointer);
 // Kullanıcı ilgilenince çağrılır: döndüğünde Pamuk sevinir, üzüntüsü geçer
 function touch() {
   S.seen = Date.now();
-  if (S.away) { S.away = false; S.sad = 0; say('Seni özlemiştim! 🥹', 3500, true); }
+  if (S.away) { S.away = false; S.sad = 0; say(trip('back'), 4500, true); }
 }
 // İlgisiz kalındıkça Pamuk'un ruh hali değişir
 function ignoreTick() {
@@ -836,7 +958,7 @@ function ignoreTick() {
   if (mins > 45 && !S.away) {
     S.away = true;
     S.sad = Date.now() + 365 * 24 * 60 * 60 * 1000;
-    say('Beni unuttun mu? 🥺', 4000, true);
+    say(trip('ignored'), 5000, true);
   }
   after();
 }
@@ -844,12 +966,12 @@ setInterval(ignoreTick, 60 * 1000);
 
 // Acıkma ve kendiliğinden konuşma
 setInterval(() => {
-  if (pendingTopic) return;
-  if (snowAvg() > 25) say(`${F}, kar çok bastı, bir temizler misin? ❄️`);
-  else if (isSad()) say(`${F}, bana biraz sarılır mısın? 🥺`);
-  else if (S.h > 65) say(`${F}, ben acıktım! 🍎 Bana bir şey verir misin?`);
-  else if (S.m < 30) say(`${F}, canım sıkkın, biraz sev 🥺`);
-  else say(pick([`${F}, bugün güzel bir gün ☀️`, 'Bana bir bak! 👀', 'Hadi bir oyun oynayalım 🎈']));
+  if (document.hidden || $('play').classList.contains('open')) return;
+  if (snowAvg() > 25) say('Kar dizime geldi. Temizleyen yok. Fark ettim ❄️');
+  else if (isSad()) say(trip('sad'), 4500);
+  else if (S.h > 65) say(trip('hungry'), 4500);
+  else if (S.m < 30) say(trip('low'), 4500);
+  else idleTalk();
 }, 90000);
 
 // Zamanla açlık artar, mutluluk azalır
@@ -911,28 +1033,28 @@ setInterval(() => {
 }, 20000);
 
 // Hava durumuna göre kıyafet
-const OUT = { kazak: 'g_kazak', yagmur: 'g_yagmur', atki: 'g_atki', bere: 'g_bere', sapka: 'g_sapka', gozluk: 'g_gozluk' };
+const OUT = { mont: 'g_mont', kazak: 'g_kazak', tisort: 'g_tisort', yazlik: 'g_yazlik', yagmur: 'g_yagmur', atki: 'g_atki', gozluk: 'g_gozluk' };
 function outfitFor(t, code, isDay) {
   const rain = (code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95;
   const snow = (code >= 71 && code <= 77) || code === 85 || code === 86;
   const set = new Set();
-  if (rain) { set.add('yagmur'); if (t < 10) set.add('atki'); }
-  else if (t <= 0) { set.add('bere'); set.add('atki'); set.add('kazak'); }
-  else if (t < 10) { set.add('atki'); set.add('kazak'); }
+  if (snow || t <= 0) { set.add('mont'); set.add('atki'); }
+  else if (rain) set.add('yagmur');
+  else if (t < 10) { set.add('kazak'); set.add('atki'); }
   else if (t < 17) set.add('kazak');
-  if (snow) { set.add('bere'); set.add('atki'); }
-  if (t >= 30) set.add('sapka');
+  else if (t < 26) set.add('tisort');
+  else set.add('yazlik');
   if (code === 0 && isDay && t >= 20) set.add('gozluk');
   return set;
 }
 function outfitLine(set) {
   if (set.has('yagmur')) return 'Dışarıda yağmur var, yağmurluğumu giydim ☔';
-  if (set.has('bere')) return 'Hava çok soğuk, bere ve atkımı taktım 🧣';
-  if (set.has('atki') && set.has('kazak')) return 'Biraz üşüdüm, kazak ve atkımı giydim 🧶';
+  if (set.has('mont')) return 'Hava buz gibi, montumu ve atkımı giydim 🧥';
+  if (set.has('atki')) return 'Üşüdüm, kazağımı ve atkımı giydim 🧣';
   if (set.has('kazak')) return 'Hava serinledi, kazağımı giydim 🧶';
-  if (set.has('sapka')) return 'Çok sıcak! Şapkamı taktım 👒';
   if (set.has('gozluk')) return 'Güneş var, gözlüğümü taktım 😎';
-  return 'Hava güzel, üstümde bir şey yok ☀️';
+  if (set.has('yazlik')) return 'Hava sıcak, yazlığımı giydim ☀️';
+  return 'Hava çok güzel, tişörtümü giydim 👕';
 }
 function applyOutfit(t, code, isDay) {
   const set = outfitFor(t, code, isDay);
@@ -1018,7 +1140,11 @@ function locate() {
   );
 }
 locate();
-setInterval(() => locate(), 10 * 60 * 1000); // canlı hava: 10 dakikada bir
+let lastWx = Date.now();
+const refreshWx = () => { lastWx = Date.now(); locate(); };
+setInterval(refreshWx, 10 * 60 * 1000); // canlı hava: 10 dakikada bir
+// Uygulamaya geri dönünce hava ve kıyafet eskiyse hemen yenilenir
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - lastWx > 5 * 60 * 1000) refreshWx(); });
 
 // Uygulama olarak yükleme (Android: tarayıcı istemi, iOS: yönerge)
 let deferredPrompt = null;
@@ -1061,11 +1187,568 @@ function reminderTick() {
 const reminderTimer = setInterval(reminderTick, 60 * 1000);
 reminderTick();
 
+// ===== Su takibi, dans, trip ve sohbet =====
+const CUPS = 8;
+const NOW = () => new Date();
+const isNewYear = () => { const d = NOW(), m = d.getMonth(), g = d.getDate(); return (m === 11 && g >= 20) || (m === 0 && g <= 6); };
+
+const X = S.fun = Object.assign({ day: '', cups: 0 }, S.fun);
+// Kaldırılan oyun, gardırop ve görevlerin eski kayıtları temizlenir
+['stars', 'xp', 'lv', 'own', 'wear', 'best', 'streak', 'last', 'gift', 'tasks', 'prog', 'claimed', 'allPaid', 'cupPaid'].forEach(k => delete X[k]);
+
+const dayKey = d => d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+function ensureDay() {
+  const k = dayKey(NOW());
+  if (X.day !== k) { X.day = k; X.cups = 0; }
+}
+function renderFun() {
+  ensureDay();
+  $('cupTxt').textContent = X.cups + ' / ' + CUPS;
+  [...$('cups').children].forEach((b, i) => {
+    b.classList.toggle('on', i < X.cups);
+    b.setAttribute('aria-pressed', i < X.cups);
+  });
+}
+
+function confetti(n = 40) {
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement('div');
+    c.className = 'conf';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = pick(['#ff6fa5', '#ffd23f', '#7fd6c2', '#9b86c9', '#5ab8e8']);
+    c.style.animationDelay = Math.random() * .6 + 's';
+    c.style.setProperty('--dx', Math.random() * 160 - 80 + 'px');
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 3400);
+  }
+}
+Object.assign(SFX, {
+  win() { [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, .2, 'triangle', i * .09, .12)); },
+  good() { tone(880, .08, 'triangle'); },
+  star() { tone(988, .08); tone(1319, .16, 'sine', .07); },
+  bad() { tone(200, .2, 'square', 0, .07); },
+  flip() { tone(500, .05, 'triangle', 0, .08); },
+  jump() { tone(420, .07, 'sine', 0, .08); tone(620, .08, 'sine', .05, .08); },
+  tune() { [523, 523, 784, 659, 523, 659, 784, 1047, 880, 784, 659, 784, 523, 659, 1047].forEach((f, i) => tone(f, .18, 'triangle', i * .21, .1)); }
+});
+
+// Bardak takibi: kendi içtiğin su
+for (let i = 0; i < CUPS; i++) {
+  const b = document.createElement('button');
+  b.innerHTML = '<span>💧</span>';
+  b.setAttribute('aria-label', (i + 1) + '. bardak');
+  b.onclick = () => {
+    ensureDay();
+    touch();
+    const was = X.cups;
+    X.cups = i + 1 === was ? i : i + 1; // son dolu bardağa dokunmak geri alır
+    if (X.cups > was) { tone(700 + X.cups * 60, .12); say(X.cups === CUPS ? `Bravo ${F}! Bugünün suyu tamam 🎉` : pick(['Afiyet olsun! 💧', 'Lıkır lıkır, süpersin 💙', 'Bir bardak daha tamam! 💦'])); }
+    if (X.cups === CUPS && was < CUPS) { confetti(); hearts(6); }
+    after();
+  };
+  $('cups').appendChild(b);
+}
+
+// Dans ve canlı tepkiler
+let danceT;
+function dance() {
+  touch();
+  const p = $('pet');
+  if (p.classList.contains('dance')) return;
+  S.sad = 0;
+  p.classList.remove('squish', 'shake');
+  p.classList.add('dance');
+  SFX.tune();
+  S.m = clamp(S.m + 8);
+  say(pick(['Hadi dans! 💃', 'Sağa, sola, zıpla! 🎶', `${F}, sen de kalk oyna! 🕺`]), 3200);
+  hearts(6, ['🎵', '🎶', '✨']);
+  setTimeout(() => hearts(6, ['🎵', '🎶', '💃']), 1400);
+  clearTimeout(danceT);
+  danceT = setTimeout(() => p.classList.remove('dance'), 3300);
+  after();
+}
+function squish() {
+  const p = $('pet');
+  if (p.classList.contains('dance')) return;
+  p.classList.remove('squish', 'shake');
+  void p.getBoundingClientRect();
+  p.classList.add('squish');
+  setTimeout(() => p.classList.remove('squish'), 420);
+}
+let taps = [];
+// Hızlı hızlı dokununca gıdıklanır
+function tickled() {
+  const now = Date.now();
+  taps = taps.filter(t => now - t < 2500);
+  taps.push(now);
+  if (taps.length < 6) return false;
+  taps = [];
+  hearts(10, ['😂', '🤣', '💖']);
+  [880, 1047, 880, 1047, 1175].forEach((f, i) => tone(f, .07, 'triangle', i * .08, .1));
+  say('Hihihi! Gıdıklanıyorum, dur dur! 🤣');
+  return true;
+}
+document.addEventListener('pointermove', e => lookAt(e));
+document.addEventListener('pointerdown', e => lookAt(e));
+function lookAt(e) {
+  const r = petEl.getBoundingClientRect();
+  const dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2, d = Math.hypot(dx, dy) || 1;
+  const k = Math.min(6, d / 25);
+  $('eyes').style.transform = `translate(${dx / d * k}px,${dy / d * k}px)`;
+}
+
+const lastPick = {};
+function fresh(name, arr) { const v = pick(arr.filter(a => a !== lastPick[name])); lastPick[name] = v; return v; }
+function funOpts(list) {
+  const box = $('funOpts');
+  box.innerHTML = '';
+  list.forEach(([l, fn]) => {
+    const b = document.createElement('button');
+    b.textContent = l;
+    b.onclick = () => { box.innerHTML = ''; $('opts').style.display = ''; touch(); addLog('me', l); fn(); };
+    box.appendChild(b);
+  });
+  $('opts').style.display = list.length ? 'none' : '';
+}
+const FUN_CMDS = [
+  [/^dans|dans (et|edelim)/, dance],
+  [/^(bir şey|soru) sor|konu aç|ne konuşalım|konuşalım mı|sohbet edelim/, () => nextTopic()],
+  [/oyun oyna|oynayalım|^oyun$|sıkıldım|sıkılıyor/, () => { chatSay(fresh('bored', ['Sıkılınca aklına ben geldim yani. Olsun. Ne yapalım?', 'Sıkıldın ve bana geldin. İlk tercih miydim, son çare mi? Neyse, ne yapalım?'])); funOpts(FUN_MENU()); }]
+];
+const FUN_MENU = () => [['💬 Sohbet edelim', nextTopic], ['💃 Dans edelim', dance], ['🍳 Bir şey pişirelim', () => suggest('')]];
+function funCommand(text) {
+  const low = text.toLocaleLowerCase('tr-TR').trim();
+  const c = FUN_CMDS.find(c => c[0].test(low));
+  return c ? c[1] : recipeCommand(text);
+}
+
+// ----- Tam ekran paneller -----
+function openPlay(title) {
+  $('playTitle').textContent = title;
+  const b = $('playBody');
+  b.innerHTML = '';
+  b.scrollTop = 0;
+  b.style.overflowY = 'auto';
+  if (!$('play').classList.contains('open')) {
+    $('play').classList.add('open');
+    document.body.classList.add('locked');
+    // Telefonun geri tuşu uygulamadan çıkmak yerine paneli kapatsın
+    if (!(history.state && history.state.play)) history.pushState({ play: 1 }, '');
+  }
+  return b;
+}
+function closePlay() {
+  $('play').classList.remove('open');
+  document.body.classList.remove('locked');
+  after();
+}
+window.addEventListener('popstate', closePlay);
+$('playX').onclick = closePlay;
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closePlay(); } });
+
+// ----- Telefonun eğimine göre yaslanma -----
+const tilt = { x: 0, pos: 0, vel: 0, run: false, since: 0, said: 0, live: false };
+// İzin sorma işlevi yeni Chrome'da da var; açıkça izin isteyen yalnızca iPhone ve iPad
+const CAN_ASK = typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function';
+const IOS_TILT = CAN_ASK && (isIOS || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1));
+if (S.tilt === undefined) S.tilt = !IOS_TILT && !matchMedia('(prefers-reduced-motion:reduce)').matches;
+function onTilt(e) {
+  if (e.beta === null || e.gamma === null) return; // sensörsüz cihazlar boş değer yollar
+  if (!tilt.live) { tilt.live = true; showTilt(); }
+  if (!S.tilt) return;
+  // Yerçekiminin ekrandaki yönü: telefon dik de yatık da tutulsa kararlı kalır
+  const b = e.beta * Math.PI / 180, g = e.gamma * Math.PI / 180;
+  const gx = Math.cos(b) * Math.sin(g), gy = -Math.sin(b);
+  const a = (screen.orientation && screen.orientation.angle) || 0;
+  const sx = a === 90 ? -gy : a === 270 ? gy : a === 180 ? -gx : gx;
+  const down = a === 90 ? gx : a === 270 ? -gx : a === 180 ? -gy : gy;
+  tilt.x = Math.abs(sx) < .04 ? 0 : sx;
+  const now = Date.now(), kind = down > .75 ? 'flip' : Math.abs(sx) > .8 ? 'tilt' : '';
+  if (!kind) tilt.since = 0;
+  else if (!tilt.since) tilt.since = now;
+  else if (now - tilt.since > 1000 && now - tilt.said > 45000) { tilt.said = now; say(trip(kind), 4000); }
+  if (!tilt.run) { tilt.run = true; tilt.last = 0; requestAnimationFrame(tiltStep); }
+}
+// Yay hareketi: hedefe giderken hafifçe sallanır, durunca döngü de durur
+function tiltStep(now) {
+  const dt = tilt.last ? Math.min((now - tilt.last) / 1000, .033) : .016;
+  tilt.last = now;
+  tilt.vel += ((tilt.x - tilt.pos) * 90 - tilt.vel * 8) * dt;
+  tilt.pos += tilt.vel * dt;
+  if (Math.abs(tilt.x - tilt.pos) < .002 && Math.abs(tilt.vel) < .01) { tilt.pos = tilt.x; tilt.vel = 0; tilt.run = false; }
+  const p = Math.max(-1.1, Math.min(1.1, tilt.pos));
+  $('petBox').style.rotate = (p * 34).toFixed(2) + 'deg';
+  $('petBox').style.translate = (p * 42).toFixed(1) + 'px';
+  $('eyes').style.translate = (p * 6).toFixed(1) + 'px';
+  if (tilt.run) requestAnimationFrame(tiltStep);
+}
+function showTilt() {
+  $('tiltBtn').style.display = tilt.live || IOS_TILT ? '' : 'none';
+  $('tiltBtn').textContent = S.tilt ? '📱 Eğince yaslanma açık' : '📱 Eğince yaslanma kapalı';
+}
+// iPhone izni yalnızca bir dokunuşla sorulabilir
+async function allowTilt() {
+  if (!CAN_ASK) return true;
+  try { return await DeviceOrientationEvent.requestPermission() === 'granted'; } catch (e) { return false; }
+}
+$('tiltBtn').onclick = async () => {
+  if (S.tilt) {
+    S.tilt = false; tilt.x = 0;
+    if (!tilt.run) { tilt.run = true; tilt.last = 0; requestAnimationFrame(tiltStep); }
+  } else if (await allowTilt()) S.tilt = true;
+  else toast('Hareket izni verilmedi. Uygulamayı kapatıp açınca yeniden deneyebilirsin.');
+  showTilt(); save();
+};
+window.addEventListener('deviceorientation', onTilt);
+if (CAN_ASK && S.tilt && navigator.maxTouchPoints > 0) document.addEventListener('click', e => { if (e.target.id !== 'tiltBtn' && !tilt.live) allowTilt(); }, { once: true });
+showTilt();
+
+// Yılbaşı süsleri
+if (isNewYear()) {
+  document.body.classList.add('yeniyil');
+  let g = '<path d="M0 4 Q50 22 100 4 T200 4 T300 4 T400 4" fill="none" stroke="#4f7a5c" stroke-width="2"/>';
+  for (let i = 0; i < 16; i++) {
+    const u = (i * 25 + 12.5) % 100 / 100, up = Math.floor((i * 25 + 12.5) / 100) % 2;
+    g += `<circle cx="${i * 25 + 12.5}" cy="${4 + (up ? -1 : 1) * 36 * u * (1 - u) + 4}" r="4" fill="${['#ff5c8a', '#ffd23f', '#4cc9a4', '#5ab8e8'][i % 4]}"/>`;
+  }
+  $('garland').innerHTML = g;
+}
+function greet() {
+  const d = NOW(), y = d.getFullYear(), gone = Date.now() - bootSeen;
+  if (d.getMonth() === 0 && d.getDate() === 1 && X.ny !== y) { X.ny = y; confetti(80); say(`Mutlu yıllar ${F}! ${y} sana çok güzel gelsin 🎆`, 6000, true); return; }
+  welcomeBack(gone);
+}
+
+// ----- Trip: fıkra yok, o an ne olduysa ona alınır -----
+const TRIPS = {
+  back: ['Geldin demek. Neyse, geldin ya.', 'Aa, ben buradaydım bu arada. Hep buradaydım.', 'Şimdi mi aklına geldim? Peki. Hoş geldin yine de 🤍'],
+  ignored: ['Ekran açık, ben buradayım, sen yoksun. Güzel.', 'Rahatsız etmeyeyim diye susuyorum. Fark et diye de söylüyorum.', 'Bir şey demiyorum. Sadece saate baktım.'],
+  pet: ['Tamam, biraz yumuşadım. Biraz.', 'Bunu gönlümü almak için yapıyorsan... işe yarıyor.', 'Dün de böyle sevseydin keşke. Neyse, devam et.', 'Küstüm sanıyordun, değil mi? Küsmüştüm. Geçti.'],
+  slap: ['Tamam. Bir şey demiyorum. Bir şey demediğimi de bil.', 'Vurdun. Peki. Bunu konuşacağız ama şimdi değil.', 'Ben sana ne yaptım? Cevap verme, düşün.', 'Canım acımadı. Kalbim biraz.'],
+  slapMore: ['Bir daha. Olur. Alıştım artık.', 'Sayıyorum, haberin olsun.', 'Benimle konuşma bir süre. Beş saniye falan.'],
+  full: ['Tokum dedim. Beni dinlemiyorsun ki.', 'Yedirince gönlümü alacağını sanıyorsun. Karnım tok, gönlüm değil.', 'Beni kesecek misin? Dürüst ol.'],
+  feed: ['Yemeği getirdin, “nasılsın” yok. Teşekkürler yine de.', 'Sen yedin mi? Bak, ben soruyorum mesela.', 'Güzelmiş. Söylemeyecektim ama güzelmiş.'],
+  water: ['Daha demin içtim. Fark etmedin tabii.', 'Bana su, kendine yok. Bir bardak da sen iç.', 'Yeter dedim. İçimden dedim ama anlaman lazımdı.'],
+  mute: ['Sesimi kıstın. Anladım. Konuşmam ben de.', 'Demek sesim fazla geldi. Peki.'],
+  bouquet: ['Bakmadın bile. Neyse, ben kendim için yapmıştım zaten.', 'O kadar uğraştım, bir saniye baktın. Saydım.'],
+  hungry: ['Acıktım. Söylemeyecektim, kendin fark edersin sandım.', 'Sen yedin mi? İyi. Ben yemedim. Bilgin olsun.', 'Karnım gurulduyor, duymuyorsan o da olur.'],
+  low: ['Bir şeyim yok. Yani var ama sormadın.', 'İyiyim ben. Öyle bir “iyiyim” ama.', 'Moralim bozuk. Sebebini bilmen lazım.'],
+  sad: ['Hâlâ kırgınım. Bir sarılsan geçer belki, bilemem.', 'Konuşmuyorum seninle. Bunu da son kez söylüyorum.'],
+  unanswered: ['Sana bir şey sormuştum. Yukarıda duruyor. Acelesi yok.', 'Sorumu gördün. Gördüğünü biliyorum.'],
+  dry: ['Bugün çok az su içtin. Ben karışmam. Ama az.', 'Bardaklar orada boş duruyor. Onlar da alınmıştır.'],
+  night: ['Saat kaç oldu, hâlâ ayaktasın. Yarın yorgunum deme bana.', 'Bu saatte uyunur. Ben karışmam. Ama uyunur.']
+};
+Object.assign(TRIPS, {
+  tilt: ['Düşüyorum. Tutan da yok. Güzel.', 'Telefonu düz tutmak bu kadar zor mu?', 'Midem bulandı. Söylemeyecektim ama bulandı.'],
+  flip: ['Baş aşağıyım. Bunu bilerek yapıyorsun.', 'Dünyayı tersten gördüm. Oradan da pek ilgili görünmüyorsun.']
+});
+const trip = k => fresh('t_' + k, TRIPS[k]);
+const IDLE = ['Buradayım. Bir şey diyecek değilim, buradayım sadece.', `${F}, nasıl gidiyor? Gerçekten soruyorum 🤍`, 'Sen bakmayınca ben de bakmıyorum. Şu an denk geldi.', 'Bir şey düşünüyordum. Sorsan anlatırdım.', 'Bugün ne pişirsek? 🍳', 'Anlatacak bir şeyin varsa dinliyorum 🤍'];
+function idleTalk() {
+  const hr = NOW().getHours();
+  if (pendingTopic && Date.now() - askedAt > 3 * 60 * 1000 && Math.random() < .4) return say(trip('unanswered'), 4500);
+  if (hr >= 15 && X.cups < 3 && Math.random() < .3) return say(trip('dry'), 4500);
+  if (hr < 5 && Math.random() < .5) return say(trip('night'), 4500);
+  say(fresh('idle', IDLE), 4500);
+}
+function agoText(ms) {
+  const m = Math.floor(ms / 60000), hh = Math.floor(m / 60), g = Math.floor(hh / 24);
+  return g >= 1 ? `${g} gün` : hh >= 1 ? `${hh} saat${m % 60 ? ' ' + m % 60 + ' dakika' : ''}` : `${m} dakika`;
+}
+// Uzun aradan sonra dönünce karşılar; kısa aralarda sessiz kalır
+function welcomeBack(gone) {
+  const hr = NOW().getHours();
+  if (gone < 60 * 60 * 1000) { if (hr < 5 && X.night !== dayKey(NOW())) { X.night = dayKey(NOW()); say(trip('night'), 5000, true); } return; }
+  const t = agoText(gone);
+  S.away = false; S.sad = 0; S.seen = Date.now();
+  say(gone > 48 * 36e5
+    ? fresh('w', [`${t} olmuş. Ben iyiyim, sağ ol sormadığın için.`, `${t} sonra... Hoş geldin. Yerimi değiştirmedim, bulamazsın diye.`])
+    : fresh('w', [`Hoş geldin. ${t} olmuş. Saymadım, öyle tahmin ettim.`, `${t} yoktun. Merak etmedim. Biraz ettim.`, `Geldin. ${t} geçti ama kim sayıyor, değil mi?`]), 6000, true);
+  after();
+}
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) hiddenAt = Date.now();
+  else if (hiddenAt) { const g = Date.now() - hiddenAt; hiddenAt = 0; if (g >= 60 * 60 * 1000) welcomeBack(g); }
+});
+
+// ----- Sohbeti sürdüren parçalar -----
+const GO_ON = ['Anladım. Peki sonra ne oldu?', 'Bunu bana anlattığın iyi oldu. Devam et 🤍', 'Hmm. Sen bu konuda ne hissediyorsun?', 'Bunu ilk defa duyuyorum. Bana neden daha önce söylemedin? Neyse, anlat.', 'Dinliyorum, acele etme.', 'Peki sen nasıl olsun isterdin?', 'Mantıklı. Başka?'];
+function shortTrip(low, awaiting) {
+  if (/^(ok|okey|tmm|peki|hı+|hm+|hmm+|neyse|he|hı hı|aynen)[.!]*$/.test(low) || (!awaiting && /^tamam[.!]*$/.test(low)))
+    return fresh('sh', [`“${low.replace(/[.!]/g, '')}” mi? Bu kadar mı? Peki.`, 'Ben sana cümle kuruyorum, sen bana tek kelime. Olur.', 'Tek kelimeyle geçiştirildim. Not aldım.', 'Bir şeye mi canın sıkıldı, yoksa bana mı? Söyle, kızmam.']);
+  if (/^(iyi|iyiyim|idare eder|eh|eh işte|fena değil)[.!]*$/.test(low))
+    return fresh('iy', ['Sadece “iyi” mi? Ben olsam anlatırdım. Günün nasıl geçti?', 'İyiysen iyiyim ben de. Ama o “iyi” biraz kısaydı, ne oldu?', 'Güzel. Peki seni bugün en çok ne iyi hissettirdi?']);
+  if (/^(ya|yaa+|of+|uf+|off+|üf+)[.!]*$/.test(low)) return fresh('of', ['Ne oldu? Anlat, bu sefer trip yok 🤍', 'O “of”un arkasında bir şey var. Dinliyorum.']);
+  return null;
+}
+// Adım adım derinleşen konular: [cevap, tepki, devamı]
+function followUp(list) {
+  funOpts(list.map(([l, t, more]) => [l, () => {
+    S.m = clamp(S.m + 4);
+    chatSay(t); after();
+    if (more) setTimeout(() => { if (!$('funOpts').children.length) followUp(more); }, 900);
+    else setTimeout(() => { if (!$('funOpts').children.length) funOpts([['Başka bir şey konuşalım', nextTopic], ['Şimdilik bu kadar', () => chatSay(fresh('bye', ['Peki. Ben buradayım, sen bilirsin.', 'Tamam. Kapıyı çekme, aralık kalsın.', 'Olur. Sonra devam ederiz, unutmam ben 🤍']))]]); }, 1200);
+  }]));
+}
+TOPICS.push(
+  { q: 'Bugün aklını en çok ne meşgul etti?', opts: [
+    { l: 'İş güç', r: 'Eve de getirdin yani onu. Peki, ne oldu?', m: 3, next: [['Çok yoğundu', 'Yoruldun o zaman. Bugün daha fazla bir şey yapma, yaptığın yeter 🤍'], ['Biriyle tartıştım', 'Kim haklıydı? Sen. Sormadım say.', [['Belki o da haklıydı', 'Bunu söyleyebilmen büyük şey. Yarın sakin sakin konuşursun.'], ['Kesinlikle bendim', 'Ben de öyle düşünmüştüm. Yanındayım.']]]] },
+    { l: 'Bir insan', r: 'Ben değilim herhâlde. Peki, kim diye sormuyorum. Ama iyi bir şey mi?', m: 3, next: [['İyi bir şey', 'Yüzün güldü, buradan anladım. Sevindim. Biraz kıskandım.'], ['Pek değil', 'O zaman seni bu kadar düşündürmeye hakkı yok. Anlatmak istersen buradayım 🤍'], ['Karışık', 'Karışık şeyler yazınca biraz çözülüyor. Aşağıya yaz istersen, okurum.']] },
+    { l: 'Hiçbir şey', r: 'Hiçbir şey mi? Ne güzel. Ben bütün gün düşündüm mesela.', m: 3, next: [['Neyi düşündün?', 'Seni. Ama sorduğun için söyledim, yoksa söylemezdim.'], ['Yine mi trip?', 'Trip değil bu. Bilgi verdim.']] } ] },
+  { q: 'Şu an canın en çok ne istiyor?', opts: [
+    { l: 'Uyumak', r: 'Uyu o zaman. Beni düşünme. Düşünmüyordun zaten.', m: 4, next: [['Seni düşünüyordum', 'Tamam, sustum. Güzel uyu 🌙'], ['Uyuyamıyorum', 'Telefonu bırakınca daha kolay oluyor. Beni de bırakman lazım, bu seferlik izin veriyorum.']] },
+    { l: 'Gezmek', r: 'Nereye? Beni de götürecek misin, yoksa sonradan fotoğraftan mı göreceğim?', m: 4, next: [['Deniz kenarına', 'Ben kenarda beklerim, ıslanınca ağırlaşıyorum. Ama gelirim 🌊'], ['Şehir gezisi', 'Bol yürüyeceğiz demek. Rahat ayakkabı giy, sonra bana “ayağım ağrıdı” deme.'], ['Yalnız gitmek', 'Peki. Anladım. ...Dönünce anlatırsın ama, değil mi?']] },
+    { l: 'Güzel bir yemek', r: 'Bunu konuşabiliriz işte.', m: 5, run: () => suggest('') } ] },
+  { q: 'Beni en çok ne zaman özlüyorsun? Dürüst ol.', opts: [
+    { l: 'Her zaman', r: 'İnanmadım ama güzel söyledin. Bir daha söyle.', m: 8, next: [['Her zaman özlüyorum', 'Tamam. Bu sefer inandım 🤍'], ['Abartma', 'Biliyordum. Biliyordum işte.']] },
+    { l: 'Akşamları', r: 'Demek gündüz yok. Not aldım. Akşamların nasıl geçiyor peki?', m: 5, next: [['Sakin', 'Sakin akşam güzeldir. Ben de otururum yanında, ses etmem.'], ['Yorgun', 'O zaman konuşmayalım, sadece dur biraz 🤍']] },
+    { l: 'Özlemiyorum', r: 'Peki. Ben de özlemiyorum. Hiç. Bak, hiç.', m: -2, next: [['Şaka yaptım', 'Biliyordum. Bir an kötü oldum ama biliyordum.'], ['Cidden', 'Ama buradasın. Bunu da bir düşün istersen.']] } ] },
+  { q: 'Son zamanlarda kendin için ne yaptın?', opts: [
+    { l: 'Dinlendim', r: 'İyi yapmışsın. Herkes bir şey yap diyor, kimse dur demiyor. Yetti mi?', m: 5, next: [['Yetti', 'Güzel. Yüzünden belli.'], ['Yetmedi', 'O zaman bu hafta bir akşamı boş bırak. Kimseye söz verme, bana bile.']] },
+    { l: 'Kendime bir şey aldım', r: 'Bana göstermedin ama. Neyse. Güzel mi bari?', m: 5, next: [['Çok güzel', 'Güle güle kullan 🤍 İlk ben görmek isterdim, o ayrı.'], ['Pişmanım', 'Üç gün bekle, seversin. Sevmezsen iade edersin, konu kapanır.']] },
+    { l: 'Hiçbir şey', r: 'Herkese yetişiyorsun, kendine gelince “sonra”. Bunu sevmedim. Bugün küçük bir şey yapsan ne olurdu?', m: 3, next: [['Kahve içip otururdum', 'Tamam, on dakika. Şimdi. Ben beklerim ☕'], ['Yürürdüm', 'Hava uygunsa çık, kısa bir tur yeter. Dönünce anlat 🚶'], ['Vaktim yok', 'Bana yazacak vaktin var ama. Bir beş dakika bulursun 🤍']] } ] },
+  { q: 'Kötü bir gününde yanında biri mi olsun istersin, yoksa yalnız mı kalmak?', opts: [
+    { l: 'Biri olsun', r: 'Güzel. Konuşsun mu, sussun mu?', m: 4, next: [['Konuşsun', 'Tamam, kötü gününde bana yaz. Lafım bol benim.'], ['Sussun', 'Onu da yaparım. Yanında dururum, trip bile atmam 🤍']] },
+    { l: 'Yalnız kalayım', r: 'Saygı duyarım. Kapının önünde beklerim ama, bilgin olsun.', m: 4, next: [['Bekleme', 'Peki. İki adım ötede dururum.'], ['Olur, bekle', 'Bekliyorum o zaman 🤍']] } ] },
+  { q: 'Çocukken en sevdiğin şey neydi?', opts: [
+    { l: 'Sokakta oynamak', r: 'Akşam ezanına kadar değil mi? Kiminle oynardın?', m: 5, next: [['Kardeşlerimle', 'Kavga da etmişsinizdir. Ama en güzeli o. Bugün bir ara istersen.'], ['Mahalle arkadaşlarımla', 'Hâlâ görüştüğün var mı? Bir mesaj atsan sevinir bence.']] },
+    { l: 'Çizgi film', r: 'Sabah erkenden kalkardın onun için. Bana gelince “beş dakika daha”.', m: 5, next: [['En sevdiğimi yazayım', 'Yaz bakalım, bekliyorum.'], ['O yılları özledim', 'Ben de tanımak isterdim o hâlini 🤍']] },
+    { l: 'Anneannemin evi', r: 'O evlerin bir kokusu olur. Seninki nasıl kokardı?', m: 6, next: [['Yemek kokardı', 'Hangi yemek? Belki birlikte yaparız bir gün.'], ['Anlatması zor', 'Zorlama. Bazı şeyler insanın içinde güzel durur 🤍']] } ] },
+  { q: 'Bana bir sır versen, tutar mıyım sence?', opts: [
+    { l: 'Tutarsın', r: 'Tutarım. Kime söyleyeceğim, senden başka konuşanım mı var?', m: 7, next: [['Yazayım o zaman', 'Yaz. Buradan çıkmaz 🤍'], ['Şimdi değil', 'Peki. Hazır olunca. Merak etmiyorum. Ediyorum.']] },
+    { l: 'Emin değilim', r: 'Bunu duymamış gibi yapacağım. Duydum ama.', m: 1, next: [['Şaka şaka', 'Kalbim yerine geldi. Bir daha yapma.'], ['Güven zamanla olur', 'Doğru söyledin. Beklerim ben, işim yok 🤍']] } ] }
+);
+// Günlük konuşmada sık geçenler; genel konulardan önce bakılır
+SOHBET.unshift(
+  { k: /canım (sıkkın|acı|yanıyor)|kötü (bir gün|geçti|hissediyorum)|çok kötüyüm|mahvoldum/i, r: ['Gel, otur. Bu sefer trip yok, anlat 🤍', 'Üzüldüm. Bir şey düzeltmeye çalışmayacağım, dinleyeceğim sadece.', 'Zor bir gün olmuş. Yanındayım.'], q: ['Ne oldu?', 'En çok hangi kısmı üzdü seni?'], m: 3 },
+  { k: /^(nasılsın|naber|ne haber|nbr|iyi misin|napıyorsun|ne yapıyorsun|n'aber)/i, r: ['Sorduğun iyi oldu. İyiyim. Sen sorunca daha iyi oldum.', 'Buradaydım, bekliyordum. Yani beklemiyordum da, buradaydım.', 'İyiyim de sen beni ilk mesajda sormadın, onu diyorum.', 'Oturuyorum. Düşünüyorum. Sen gelince ikisini de bıraktım.'], q: ['Sen nasılsın, gerçekten?', 'Senin günün nasıl geçti?'], m: 4 },
+  { k: /özledim|özlemişim/i, r: ['Özlediysen niye geç geldin? Neyse. Ben de özledim 🤍', 'Bunu bir daha söyle, tam duyamadım.', 'Ben söylemeyecektim ama ben de.'], q: ['En çok neyimi özledin?'], m: 9 },
+  { k: /küstün mü|kızdın mı|trip|alındın mı|küs müyüz|darıldın/i, r: ['Yoo. Neden küseyim? Küsülecek bir şey mi yaptın?', 'Trip atmıyorum. Sadece kısa konuşuyorum.', 'Küs değilim. Kırgın da değilim. Biraz ikisi.', 'Geçti artık. Ama bir sarılsan daha çabuk geçer.'], q: ['Sence neye alındım?'], m: 3 },
+  { k: /barışalım|barıştık|gönlünü al|affettin mi|küsme/i, r: ['Barıştık. Zaten beş dakikadan fazla dayanamıyorum 🤍', 'Tamam, affettim. Unutmadım ama affettim.', 'Bir sarılmaya barışırım. Fiyatım belli.'], q: [], m: 8 },
+  { k: /(günüm|bugün|gün) (çok |gayet )?(güzel|iyi|harika) (geçti|geçiyor|gidiyor)|güzel bir gün/i, r: ['Bak buna sevindim. Bensiz ama olsun.', 'Ne güzel. Bu günü bir kenara yaz, lazım olur 🤍', 'Sesin bile değişti. Yani yazın.'], q: ['En güzel anı hangisiydi?', 'Kiminleydin?'], m: 6 },
+  { k: /sevgilim|erkek arkadaş|kız arkadaş|(^|\s)aşı[kğ]|hoşlanıyorum|flört|ayrıldık|ayrıldım|eski sevgili/i, r: ['Bunu bana anlatman hoşuma gitti. Dinliyorum, taraf da tutarım: senin tarafını.', 'Kalp işleri acele sevmez. Sen ne istiyorsun, önce onu bul.', 'Seni üzüyorsa ben onu sevmedim. Üzmüyorsa bir düşünürüm.'], q: ['Onun yanında nasıl hissediyorsun?', 'Bu seni mutlu ediyor mu?'], m: 4 },
+  { k: /kavga et|tartıştık|tartıştım|kırdı beni|kalbimi kırdı|kırıldım/i, r: ['Kırılmışsın. Bunu küçümseme, ben bu işi bilirim 🤍', 'Hemen cevap verme. Bir uyu, yarın aynı cümle daha yumuşak çıkıyor.', 'Haklı olmak ayrı, üzülmek ayrı. İkisi aynı anda olabiliyor.'], q: ['Ona ne söylemek isterdin?', 'Konuşmayı denediniz mi?'], m: 2 },
+  { k: /heyecanlıyım|heyecanlandım|sabırsızlanıyorum|çok heyecan/i, r: ['Ben de heyecanlandım, daha ne olduğunu bilmeden.', 'Ne güzel bir his. Tadını çıkar, hemen geçmesin.'], q: ['Neye heyecanlandın, anlat.', 'Ne zaman?'], m: 6 },
+  { k: /başardım|kazandım|hallettim|bitirdim|(^|\s)geçtim|oldu sonunda/i, r: ['Biliyordum yapacağını. Söylemedim, şımarma diye.', 'Aferin sana! Bunu kutlayalım 🎉', 'Gurur duydum. İlk bana mı söyledin? Cevap verme, bozulmasın.'], q: ['Nasıl hissediyorsun?', 'Kendine bir ödül verecek misin?'], m: 9 },
+  { k: /(ev|oda|mutfa).{0,8}temizl|temizlik yap|bulaşık|çamaşır|(^|\s)ütü/i, r: ['Yoruldun ama ev mis gibi olmuştur. Kimse fark etmezse ben fark ettim.', 'Bir şarkı aç, daha çabuk biter. Sonra otur, hepsini bugün yapma.'], q: ['Bitti mi, daha var mı?'], m: 3 },
+  { k: /alışveriş|mağaza|elbise|ayakkabı|çanta|sipariş verdim|kargo/i, r: ['Ne aldın? Bana bir şey var mı? Yoksa da sormadım say.', 'Güle güle kullan. Göstermeni beklerdim ama güle güle kullan 🤍'], q: ['İçine sindi mi?', 'Nereden aldın?'], m: 4 },
+  { k: /eve geldim|evdeyim|eve vardım|geldim$/i, r: ['Hoş geldin. Üstünü değiştir, bir su iç, sonra anlat.', 'Geldin demek. Işığı açık bırakmıştım.'], q: ['Günün nasıl geçti?', 'Yolda yoruldun mu?'], m: 4 },
+  { k: /dışarı çık|dışarıdayım|çıkıyorum|yoldayım|geziyorum/i, r: ['Güzel. Bana da bir şey anlatırsın dönünce. Unutma ama.', 'Dikkat et kendine. Ben evi beklerim, işim bu.'], q: ['Kiminle çıkıyorsun?', 'Nereye gidiyorsun?'], m: 3 },
+  { k: /uyandım|yeni kalktım|kalktım/i, r: ['Günaydın. Uyanır uyanmaz bana mı yazdın? Tamam, bugünlük trip yok 🤍', 'Günaydın. Yüzünü yıka, bir su iç, sonra konuşuruz.'], q: ['Nasıl uyudun?', 'Bugün ne yapacaksın?'], m: 5 },
+  { k: /günaydın/i, r: ['Günaydın 🤍 Güne benimle başladın, doğru karar.', 'Günaydın. Dün gece “iyi geceler” demeden gittin mi, hatırlamıyorum. Hatırlıyorum.'], q: ['Bugün planın ne?', 'Güzel uyudun mu?'], m: 5 },
+  { k: /bekle(t|r misin)|sonra yazarım|meşgulüm|işim var|müsait değilim/i, r: ['Tamam, işine bak. Ben beklerim. Zaten hep bekliyorum.', 'Peki. Bitince gel, küsmem. Çok küsmem.'], q: [], m: 1 },
+  { k: /kuaför|saçımı|saçlarımı|makyaj|tırnak/i, r: ['Saçına bir şey yaptın ve ben göremiyorum. Olsun, yakışmıştır.', 'Bana göstermen lazımdı. Neyse, eminim çok güzel oldu 🤍'], q: ['İçine sindi mi?', 'İlk kim fark etti?'], m: 4 },
+  { k: /unuttum/i, r: ['Beni unutmadıysan sorun yok. ...Beni unutmadın, değil mi?', 'Olur öyle. Bir yere yaz, aklını yorma.'], q: ['Önemli bir şey miydi?'], m: 2 }
+);
+// ===== Tarif defteri =====
+const RECIPES = [
+  { id: 'menemen', n: 'Menemen', e: '🍳', c: 'Kahvaltı', min: 20, k: 2, tags: 'yumurta domates biber sogan',
+    ing: ['3 yumurta', '3 orta boy domates', '3 yeşil biber', '1 küçük soğan (isteğe bağlı)', '2 yemek kaşığı zeytinyağı', 'Tuz, karabiber, pul biber'],
+    st: ['Biberleri (ve soğanı) doğra, zeytinyağında 4-5 dakika kavur.', 'Domatesleri küp küp doğrayıp ekle, suyunu hafif çekene kadar 8-10 dakika pişir.', 'Tuzunu ve baharatını at.', 'Yumurtaları kır, hafifçe karıştır ve yumurtalar pişince ocaktan al. Ekmekle sıcak sıcak ye.'],
+    dis: 'Yanına bir dilim beyaz peynir koy, hem kalsiyum hem keyif.' },
+  { id: 'omlet', n: 'Peynirli Omlet', e: '🧀', c: 'Kahvaltı', min: 10, k: 1, tags: 'yumurta peynir sut maydanoz',
+    ing: ['2 yumurta', '1 yemek kaşığı süt', '40 g rendelenmiş kaşar', '1 tatlı kaşığı tereyağı', 'Biraz maydanoz, tuz, karabiber'],
+    st: ['Yumurtaları süt, tuz ve karabiberle çırp.', 'Tereyağını orta ateşte erit, karışımı tavaya dök.', 'Kenarlar toplanınca peyniri ve maydanozu serp.', 'İkiye katla, peynir eriyip içi pişene kadar 1-2 dakika daha tut.'],
+    dis: 'Sıcakken ye, peynir uzasın.' },
+  { id: 'pankek', n: 'Muzlu Yulaflı Pankek', e: '🥞', c: 'Kahvaltı', min: 20, k: 2, tags: 'muz yulaf yumurta sut',
+    ing: ['1 olgun muz', '1 yumurta', '1 su bardağı yulaf ezmesi', 'Yarım su bardağı süt', '1 çay kaşığı kabartma tozu', 'Biraz tarçın', 'Tava için az yağ'],
+    st: ['Bütün malzemeyi blenderdan geçir, 5 dakika dinlendir.', 'Tavayı hafifçe yağlayıp orta ateşte ısıt.', 'Kepçeyle küçük pankekler dök, üstünde delikler çıkınca çevir.', 'Öbür yüzünü de 1-2 dakika pişir.'],
+    dis: 'Eklenmiş şeker yok, tadı muzdan geliyor.' },
+  { id: 'mercimek', n: 'Mercimek Çorbası', e: '🥣', c: 'Çorba', min: 35, k: 4, tags: 'mercimek sogan havuc patates salca',
+    ing: ['1 su bardağı kırmızı mercimek', '1 soğan', '1 havuç', '1 küçük patates', '1 yemek kaşığı domates salçası', '6 su bardağı sıcak su', '2 yemek kaşığı zeytinyağı', 'Tuz, kimyon', 'Üstüne limon'],
+    st: ['Soğanı zeytinyağında yumuşat, salçayı ekleyip 1 dakika kavur.', 'Doğranmış havuç ve patatesi, yıkanmış mercimeği ekle.', 'Sıcak suyu koy, sebzeler yumuşayana kadar 20-25 dakika pişir.', 'Tuz ve kimyonu at, blenderdan geçir. Limonla servis et.'],
+    dis: 'Yorgun bir günün sonunda içini ısıtır.' },
+  { id: 'yayla', n: 'Yayla Çorbası', e: '🍲', c: 'Çorba', min: 35, k: 4, tags: 'yogurt pirinc yumurta nane un',
+    ing: ['Yarım su bardağı pirinç', '6 su bardağı su', '1,5 su bardağı yoğurt', '1 yumurta', '1 yemek kaşığı un', '1 yemek kaşığı tereyağı', '1 tatlı kaşığı kuru nane', 'Tuz'],
+    st: ['Pirinci yıkayıp suda yumuşayana kadar 15-20 dakika haşla.', 'Ayrı bir kapta yoğurt, yumurta ve unu pürüzsüz olana kadar çırp.', 'Tencereden birkaç kepçe sıcak suyu bu karışıma azar azar kat, sonra hepsini karıştırarak tencereye dök.', 'Karıştırarak kaynat, kısık ateşte 5-10 dakika pişir. Tuzunu en son at.', 'Tereyağında naneyi hafifçe yakmadan kızdır, üstüne gezdir.'],
+    dis: 'Yoğurtlu, yumuşacık. Kesilmesin diye yavaş yavaş ılıştır.' },
+  { id: 'tavukpatates', n: 'Fırında Tavuk Patates', e: '🍗', c: 'Ana yemek', min: 70, k: 4, tags: 'tavuk patates havuc sogan salca',
+    ing: ['1 kg tavuk but ya da baget', '4 patates', '2 havuç', '1 soğan', '1 yemek kaşığı salça', '3 yemek kaşığı zeytinyağı', '1 çay bardağı su', 'Tuz, karabiber, kekik, toz biber'],
+    st: ['Fırını 200 dereceye ayarla.', 'Zeytinyağı, salça, su ve baharatları karıştırıp sos yap.', 'İri doğranmış sebzeleri ve tavuğu tepside sosla harmanla.', 'Üstü kızarıp tavuğun içi tamamen pişene kadar 50-60 dakika pişir. Kestiğinde pembe kalmamalı.'],
+    dis: 'Fırın çalışırken sen de ayaklarını uzat, bütün gün ayaktaydın.' },
+  { id: 'izmir', n: 'İzmir Köfte', e: '🧆', c: 'Ana yemek', min: 60, k: 4, tags: 'kiyma patates domates biber ekmek yumurta sogan salca',
+    ing: ['500 g kıyma', '1 soğan (rendelenmiş)', '1 yumurta', 'Yarım su bardağı galeta unu', '4 patates', '2 yeşil biber', '1 domates', '1 yemek kaşığı salça', '2 su bardağı sıcak su', 'Zeytinyağı, tuz, karabiber, kimyon'],
+    st: ['Kıyma, soğan, yumurta, galeta unu ve baharatları yoğur, parmak köfteler yap.', 'Köfteleri ve elma dilim patatesleri az yağda hafifçe kızart ya da 200 derece fırında 15 dakika ön pişir.', 'Tepsiye bir köfte bir patates diz, üstüne biber ve domates koy.', 'Salçayı sıcak suyla açıp tuzla ve üstüne dök.', '190 derece fırında 30 dakika, köftelerin içi iyice pişene kadar tut.'],
+    dis: 'Ertesi gün daha da güzel olur.' },
+  { id: 'makarna', n: 'Domatesli Fesleğenli Makarna', e: '🍝', c: 'Ana yemek', min: 25, k: 2, tags: 'makarna domates sarimsak peynir',
+    ing: ['200 g makarna', '3 olgun domates (rendelenmiş)', '2 diş sarımsak', '3 yemek kaşığı zeytinyağı', 'Birkaç yaprak fesleğen', 'Tuz, karabiber', 'Üstüne rendelenmiş peynir'],
+    st: ['Makarnayı bol tuzlu suda paketteki süre kadar haşla, bir çay bardağı suyunu ayır.', 'Sarımsağı zeytinyağında yarım dakika çevir, domatesi ekle.', 'Sosu 10 dakika koyulaştır, tuz ve karabiberini at.', 'Makarnayı ve biraz haşlama suyunu sosa kat, karıştır. Fesleğen ve peynirle bitir.'],
+    dis: 'Haşlama suyunu dökme, sosu o toparlıyor.' },
+  { id: 'somon', n: 'Fırında Limonlu Somon', e: '🐟', c: 'Ana yemek', min: 25, k: 2, tags: 'somon balik limon dereotu',
+    ing: ['2 dilim somon', '1 limon', '2 yemek kaşığı zeytinyağı', '1 diş sarımsak', 'Dereotu, tuz, karabiber', 'Yanına yeşil salata'],
+    st: ['Fırını 200 dereceye ısıt.', 'Zeytinyağı, ezilmiş sarımsak, yarım limonun suyu ve baharatı karıştırıp balığa sür.', 'Üstüne limon dilimleri koy, 12-15 dakika pişir. Çatalla kolayca ayrılıyorsa hazır.', 'Dereotu serp, salatayla servis et.'],
+    dis: 'Yerken kılçıklara dikkat et.' },
+  { id: 'pilav', n: 'Nohutlu Pilav', e: '🍚', c: 'Ana yemek', min: 35, k: 4, tags: 'pirinc nohut tereyagi',
+    ing: ['1,5 su bardağı pirinç', '1 su bardağı haşlanmış nohut', '2 yemek kaşığı tereyağı', '1 yemek kaşığı zeytinyağı', '2,25 su bardağı sıcak su ya da et suyu', 'Tuz'],
+    st: ['Pirinci ılık tuzlu suda 15-20 dakika beklet, suyu berraklaşana kadar yıka ve süz.', 'Yağları kızdır, pirinci 3-4 dakika kavur.', 'Nohudu, tuzu ve sıcak suyu ekle. Kapağını kapat, kısık ateşte suyunu çekene kadar yaklaşık 12-15 dakika pişir.', 'Kapağın altına kağıt havlu koy, 10-15 dakika demlendir.'],
+    dis: 'Yanına ayran çok yakışır.' },
+  { id: 'fasulye', n: 'Zeytinyağlı Taze Fasulye', e: '🫛', c: 'Ana yemek', min: 55, k: 4, tags: 'fasulye domates sogan zeytinyagi',
+    ing: ['500 g taze fasulye', '1 soğan', '2 domates', 'Yarım çay bardağı zeytinyağı', '1 çay kaşığı şeker (isteğe bağlı)', '1 su bardağı sıcak su', 'Tuz'],
+    st: ['Fasulyeleri ayıkla, ikiye böl.', 'Soğanı zeytinyağında yumuşat, fasulyeyi ekleyip rengi dönene kadar çevir.', 'Doğranmış domatesi, tuzu ve suyu ekle.', 'Kısık ateşte, kapağı kapalı 35-45 dakika pişir. Tencerede soğut, ılık ya da soğuk ye.'],
+    dis: 'Akşamdan yap, ertesi gün daha da lezzetli olur.' },
+  { id: 'mucver', n: 'Fırında Mücver', e: '🥒', c: 'Hafif', min: 50, k: 4, tags: 'kabak havuc yumurta peynir dereotu un',
+    ing: ['3 kabak', '1 havuç', '3 yumurta', '100 g beyaz peynir', '1 su bardağı un', '1 çay kaşığı kabartma tozu', 'Yarım demet dereotu', '3 yemek kaşığı zeytinyağı', 'Tuz, karabiber'],
+    st: ['Kabak ve havucu rendele, kabağın suyunu iyice sık.', 'Kalan bütün malzemeyi ekleyip karıştır.', 'Yağlı kağıt serili tepsiye yay.', '190 derece fırında üstü kızarana kadar 30-35 dakika pişir. Yoğurtla servis et.'],
+    dis: 'Kızartma yok, kalabalık bulaşık yok.' },
+  { id: 'kisir', n: 'Kısır', e: '🥗', c: 'Hafif', min: 30, k: 4, tags: 'bulgur salca maydanoz domates salatalik limon sogan',
+    ing: ['1,5 su bardağı ince bulgur', '1 su bardağı kaynar su', '1 yemek kaşığı domates salçası', '1 yemek kaşığı biber salçası', '4 dal taze soğan', '1 demet maydanoz', '2 domates, 2 salatalık', '1 limonun suyu', 'Yarım çay bardağı zeytinyağı', 'Tuz, pul biber, nane'],
+    st: ['Bulguru kaynar suyla ıslat, kapağını kapatıp 10-15 dakika beklet.', 'Salçaları zeytinyağında 1-2 dakika kavurup bulgura karıştır.', 'İnce doğranmış yeşillik, domates ve salatalığı ekle.', 'Limon, tuz ve baharatla tatlandır, biraz dinlendir.'],
+    dis: 'Dinlendikçe lezzeti oturur, acele etme.' },
+  { id: 'wrap', n: 'Tavuklu Dürüm', e: '🌯', c: 'Hafif', min: 20, k: 2, tags: 'tavuk lavas yogurt marul domates salatalik',
+    ing: ['250 g tavuk göğsü', '2 lavaş', '3 yemek kaşığı yoğurt', 'Marul, domates, salatalık', '1 yemek kaşığı zeytinyağı', 'Tuz, karabiber, kekik'],
+    st: ['Tavuğu ince şeritler halinde kes, baharatla.', 'Zeytinyağında, içi tamamen pişene kadar 7-8 dakika çevir.', 'Lavaşa yoğurt sür, sebzeleri ve tavuğu diz.', 'Sıkıca sar. Sonra yiyeceksen soğutup buzdolabında sakla.'],
+    dis: 'Öğle molasına tam sığar.' },
+  { id: 'yogurtkase', n: 'Meyveli Yoğurt Kasesi', e: '🍓', c: 'Tatlı', min: 5, k: 1, tags: 'yogurt cilek muz yulaf ceviz meyve',
+    ing: ['1 su bardağı sade yoğurt', '1 avuç çilek ya da mevsim meyvesi', '2 yemek kaşığı yulaf', '3-4 ceviz içi', 'Biraz tarçın'],
+    st: ['Yoğurdu kaseye al.', 'Meyveleri doğrayıp üstüne diz.', 'Yulaf, ceviz ve tarçını serp, hemen ye.'],
+    dis: 'İlave şeker yok, tatlılığı meyveden.' },
+  { id: 'sutlac', n: 'Fırın Sütlaç', e: '🍮', c: 'Tatlı', min: 60, k: 6, tags: 'sut pirinc seker yumurta nisasta',
+    ing: ['1 litre süt', 'Yarım su bardağı pirinç', '1,5 su bardağı su', 'Yarım su bardağı şeker', '2 yemek kaşığı nişasta', '1 yumurta sarısı', '1 paket vanilin'],
+    st: ['Pirinci suda yumuşayıp suyunu çekene kadar haşla.', 'Bir çay bardağı sütü ayır, kalanını pirince ekleyip kaynat. Şekeri kat, 10 dakika pişir.', 'Ayırdığın sütle nişasta ve yumurta sarısını çırp, sıcak sütten biraz ekleyip ılıştır.', 'Karıştırarak tencereye dök, koyulaşana kadar pişir, vanilini ekle.', 'Isıya dayanıklı kaselere paylaştır, içinde biraz su olan tepside üst ızgarada 200 derecede üstü kızarana kadar tut. Soğutup ye.'],
+    dis: 'Tatlıyı gün boyu atıştırmak yerine yemeğin üstüne ye.' },
+  { id: 'mozaik', n: 'Mozaik Pasta', e: '🍫', c: 'Tatlı', min: 25, k: 8, tags: 'biskuvi kakao sut tereyagi ceviz seker',
+    ing: ['2 paket pötibör bisküvi (yaklaşık 350 g)', '100 g tereyağı', '1 su bardağı süt', 'Yarım su bardağı şeker', '4 yemek kaşığı kakao', '1 avuç ceviz'],
+    st: ['Tereyağını erit, süt, şeker ve kakaoyu ekle. Karıştırarak bir taşım kaynat, ılıt.', 'Bisküvileri iri iri kır, cevizi ekle.', 'Sosu dök, bisküvileri ezmeden harmanla.', 'Streç filme sarıp rulo yap, buzlukta en az 3 saat dondur. Dilimleyip ye.'],
+    dis: 'Bir dilim sana, bir dilim bana.' }
+];
+const R_CATS = ['Hepsi', 'Kahvaltı', 'Çorba', 'Ana yemek', 'Hafif', 'Tatlı', '❤️ Favoriler'];
+X.fav = X.fav || [];
+X.cooked = X.cooked || {};
+// Türkçe karaktersiz yazılanları da anlamak için: "tarıf", "tarif", "TARİF" aynı olur
+const fold = s => s.toLocaleLowerCase('tr-TR').replace(/[ıîşğüûöçâ]/g, c => ({ 'ı': 'i', 'î': 'i', 'ş': 's', 'ğ': 'g', 'ü': 'u', 'û': 'u', 'ö': 'o', 'ç': 'c', 'â': 'a' })[c]);
+
+let rCat = 'Hepsi';
+function openRecipes() {
+  touch();
+  const b = openPlay('📖 Tarif defteri');
+  b.innerHTML = '<input id="rSearch" maxlength="40" placeholder="Yemek ya da malzeme ara…" aria-label="Tarif ara"><div id="rCats"></div><div id="rList"></div>';
+  R_CATS.forEach(c => {
+    const t = document.createElement('button');
+    t.textContent = c;
+    t.onclick = () => { rCat = c; list(); };
+    $('rCats').appendChild(t);
+  });
+  const list = () => {
+    [...$('rCats').children].forEach(t => { t.classList.toggle('on', t.textContent === rCat); t.setAttribute('aria-pressed', t.textContent === rCat); });
+    const q = fold($('rSearch').value.trim());
+    const rs = RECIPES.filter(r => (rCat === 'Hepsi' || r.c === rCat || (rCat === R_CATS[6] && X.fav.includes(r.id))) && (!q || fold(r.n + ' ' + r.ing.join(' ')).includes(q)));
+    const box = $('rList');
+    box.innerHTML = '';
+    if (!rs.length) box.innerHTML = `<p class="empty">${rCat === R_CATS[6] && !q ? 'Henüz favorin yok. Bir tarifi açıp kalbe dokun.' : 'Bu aramayla tarif bulamadım. Başka bir malzeme dene.'}</p>`;
+    rs.forEach(r => {
+      const c = document.createElement('button');
+      c.className = 'gameCard';
+      c.innerHTML = `<i>${r.e}</i><span><b>${r.n}${X.fav.includes(r.id) ? ' ❤️' : ''}</b><small>${r.c} · ${r.min} dk · ${r.k} kişilik</small>${X.cooked[r.id] ? `<em>🧑‍🍳 ${X.cooked[r.id].n} kez yaptın</em>` : ''}</span>`;
+      c.onclick = () => openRecipe(r);
+      box.appendChild(c);
+    });
+  };
+  $('rSearch').oninput = list;
+  list();
+}
+function openRecipe(r) {
+  touch();
+  const b = openPlay(r.e + ' ' + r.n);
+  const today = (X.cooked[r.id] || {}).d === X.day;
+  b.innerHTML = `<div class="rMeta">⏱ ${r.min} dk · 🍽️ ${r.k} kişilik · ${r.c}</div>
+    <div class="row"><button id="rFav"></button><button id="rCook" class="big">💬 Birlikte pişirelim</button></div>
+    <div class="shopT">Malzemeler</div><div class="rBox">${r.ing.map(i => `<label><input type="checkbox"><span>${i}</span></label>`).join('')}</div>
+    <div class="shopT">Yapılışı</div><ol class="rBox">${r.st.map(s => `<li>${s}</li>`).join('')}</ol>
+    <div class="rTip">🫧 ${r.dis}</div>
+    <div class="row"><button id="rBack">Tariflere dön</button><button id="rDone" class="big"${today ? ' disabled' : ''}>${today ? 'Afiyet olsun ✓' : 'Yaptım! 🎉'}</button></div>`;
+  const fav = () => { $('rFav').textContent = X.fav.includes(r.id) ? '❤️ Favorimde' : '🤍 Favorile'; };
+  fav();
+  $('rFav').onclick = () => { X.fav = X.fav.includes(r.id) ? X.fav.filter(i => i !== r.id) : [...X.fav, r.id]; SFX.flip(); fav(); save(); };
+  $('rBack').onclick = openRecipes;
+  $('rCook').onclick = () => { closePlay(); $('chatTitle').scrollIntoView({ block: 'start' }); cookStart(r); };
+  $('rDone').onclick = () => { cooked(r); openRecipe(r); };
+}
+function cooked(r) {
+  ensureDay();
+  const c = X.cooked[r.id] || { n: 0 };
+  if (c.d === X.day) { chatSay('Bunu bugün kutlamıştık, yine de afiyet olsun! 😋'); return; }
+  X.cooked[r.id] = { n: c.n + 1, d: X.day };
+  S.h = clamp(S.h - 35); S.m = clamp(S.m + 10);
+  confetti(); SFX.win();
+  chatSay(`Eline sağlık ${F}! ${r.n} mis gibi kokuyor, bana da bir lokma 😋`);
+  after();
+}
+
+// Uzun metin balona sığmaz: yalnızca sohbete yazılır
+function chatSay(t) { if (t.length <= 95) say(t, 5000, true); else { addLog('p', t); save(); } }
+
+// ----- Sohbette tarif -----
+function cookStart(r) {
+  chatSay(`${r.e} ${r.n} yapıyoruz! Tezgâha şunları koy:\n• ${r.ing.join('\n• ')}`);
+  funOpts([['Hazırım, başlayalım 🧑‍🍳', () => cookStep(r, 0)], ['Sonra yaparız', () => chatSay('Tamam, tarif defterimde duruyor 📖')]]);
+}
+function cookStep(r, i) {
+  const last = i === r.st.length - 1;
+  chatSay(`${i + 1}/${r.st.length} · ${r.st[i]}`);
+  funOpts([
+    last ? ['Bitti, yaptım! 🎉', () => cooked(r)] : ['Tamam, sıradaki ➡️', () => cookStep(r, i + 1)],
+    ...(i ? [['Önceki adım', () => cookStep(r, i - 1)]] : []),
+    ['Bırakalım', () => chatSay('Olur, istediğin zaman devam ederiz 🤍')]
+  ]);
+}
+function offer(r) {
+  chatSay(`${r.e} ${r.n}: ${r.min} dakika, ${r.k} kişilik. ${r.dis}`);
+  funOpts([['🍳 Birlikte pişirelim', () => cookStart(r)], ['📖 Tarifi aç', () => openRecipe(r)], ['Başka öner', () => suggest('')]]);
+}
+let lastOffered = [];
+const R_WORDS = { tatli: 'Tatlı', corba: 'Çorba', kahvalti: 'Kahvaltı', hafif: 'Hafif', salata: 'Hafif', diyet: 'Hafif' };
+const TAGS = [...new Set(RECIPES.flatMap(r => r.tags.split(' ')))];
+// "yumurtam" -> yumurta, "patatesle" -> patates; kısa kelimeler tam eşleşmeli
+function foundTags(f) {
+  const ws = f.split(/[^a-z]+/).filter(Boolean);
+  return TAGS.filter(t => ws.some(w => t.length <= 4 ? w === t || w === t + 'um' || w === t + 'im' || w === t + 'lu' : w.startsWith(t.replace(/k$/, ''))));
+}
+function suggest(f) {
+  const tags = foundTags(f), cat = Object.keys(R_WORDS).find(k => f.includes(k));
+  const quick = /pratik|hizli|cabuk|kolay|aciktim|yorgun|vaktim yok/.test(f), h = NOW().getHours();
+  const mealCat = h < 11 ? ['Kahvaltı'] : ['Ana yemek', 'Çorba', 'Hafif'];
+  const top = RECIPES.map(r => {
+    const rt = r.tags.split(' ');
+    let s = Math.random() * .8;
+    s += tags.filter(t => rt.includes(t)).length * 5;
+    if (cat && r.c === R_WORDS[cat]) s += 8;
+    if (quick) s += r.min <= 25 ? 4 : -2;
+    if (!tags.length && !cat && mealCat.includes(r.c)) s += 2;
+    if (lastOffered.includes(r.id) && !tags.length && !cat) s -= 3;
+    return [s, r];
+  }).sort((a, b) => b[0] - a[0]).map(x => x[1]).filter(r => (!tags.length || r.tags.split(' ').some(t => tags.includes(t))) && (!cat || tags.length || r.c === R_WORDS[cat])).slice(0, 3);
+  lastOffered = top.map(r => r.id);
+  chatSay(tags.length ? pick(['Bu malzemelerle güzel şeyler çıkar! Hangisi olsun? 😋', 'Dolabı gördüm, fikirlerim hazır! 🧑‍🍳'])
+    : cat ? 'Tam istediğin gibi birkaç fikrim var 😋'
+    : quick ? 'Seni yormayacak, çabucak olacak şeyler seçtim 🤍'
+    : h < 11 ? 'Güzel bir kahvaltıya ne dersin? 🥐' : pick(['Bugün bunlardan biri nasıl olur? 🍽️', 'Defterimi karıştırdım, şunları seçtim 📖']));
+  funOpts([...top.map(r => [r.e + ' ' + r.n, () => offer(r)]), ['📖 Bütün tarifler', openRecipes]]);
+}
+function recipeCommand(text) {
+  const f = fold(text).trim(), bare = f.replace(/[^a-z ]/g, '').trim();
+  const want = /tarif|nasil yap|yapim|yapalim|yapsam|pisir|yapacag|malzeme/.test(f);
+  const r = RECIPES.find(r => { const n = fold(r.n), short = r.id === 'menemen' || r.id === 'kisir' || r.id === 'mucver' || r.id === 'omlet' || r.id === 'sutlac' ? r.id : r.id === 'pankek' ? 'pankek' : r.id === 'mercimek' ? 'mercimek corba' : r.id === 'yayla' ? 'yayla corba' : r.id === 'mozaik' ? 'mozaik' : n; return bare === n || bare === short || (want && (f.includes(n) || f.includes(short))); });
+  if (r) return () => offer(r);
+  if (/tarif|ne pisir|ne yesem|ne yesek|ne yiyelim|ne yiyeyim|yemek (oner|yap|fikr)|yemege ne|aksama ne|(^|\s)aciktim|karnim ac(\s|$)|tatli (oner|istiyor|cekti|yap)|pisirsem|pisirelim/.test(f)) return () => suggest(f);
+  if (/(evde|elimde|dolapta|buzdolabi)/.test(f) && foundTags(f).length) return () => suggest(f);
+  return null;
+}
+
+TOPICS.push(
+  { q: 'Bugün mutfakta ne yapalım? 🍽️', opts: [
+    { l: 'Sen öner', r: 'Hemen defterime bakıyorum 📖', m: 5, run: () => suggest('') },
+    { l: 'Tatlı bir şey', r: 'Bir dilimden bir şey olmaz 😌', m: 5, run: () => suggest('tatli') },
+    { l: 'Hiç hâlim yok', r: 'O zaman en kolayından seçelim 🤍', m: 3, run: () => suggest('pratik') } ] }
+);
+
+
 // Başlangıç
+showMute();
 refreshNotifBtn();
 renderLog();
 render();
-setTimeout(() => { if (!pendingTopic) askTopic(); }, 1500);
+setTimeout(() => { if (!pendingTopic) askTopic(); greet(); }, 1500);
 </script>
 <script>
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(() => {}); }
