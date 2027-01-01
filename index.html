@@ -213,7 +213,6 @@ ol.rBox{padding-left:34px}
 
 <div id="nav">
   <button onclick="openRecipes()">📖 Tarifler</button>
-  <button onclick="touch();compliment()">💝 İltifat</button>
 </div>
 
 <div class="card" id="bars">
@@ -428,8 +427,9 @@ function pet() {
   } else {
     S.m = clamp(S.m + 12);
     hearts();
-    if (!tickled()) say(Math.random() < .3 ? trip('pet') : pick(['Mmm, çok güzel 💕', `${F}, seni çok seviyorum!`, 'Bir daha sar beni 🤗']));
+    if (!tickled()) say(Math.random() < .12 ? trip('pet') : nextCompliment(), 5000);
   }
+  iltAt = Date.now();
   after();
 }
 
@@ -462,6 +462,7 @@ function feed() {
   S.m = clamp(S.m + 4);
   if (isSad()) { S.sad = 0; say('Yemek iyi geldi, yüzüm güldü 😋'); }
   else say(Math.random() < .35 ? trip('feed') : pick(['Nyam nyam! 🍎', 'Çok lezzetli! 😋', 'Eline sağlık 🤍']));
+  complimentSoon();
   after();
 }
 
@@ -485,6 +486,7 @@ function stroke() {
   hearts(3);
   after();
   say(pick(['Mmm, okşa okşa 🥰', 'Az sağa... biraz yukarı... hah, orası 😌', `${F}, biraz daha ❤️`]));
+  complimentSoon();
   after();
 }
 
@@ -497,6 +499,7 @@ function water() {
   S.h = clamp(S.h - 5);
   tone(700, .1, 'sine', 0, .1); tone(900, .12, 'sine', .08, .1);
   say(pick(['Glu glu... teşekkürler 💧', `${F}, sen de bir bardak su iç 💧`, 'Ferahladım! 💦']));
+  complimentSoon();
   after();
 }
 
@@ -1262,6 +1265,7 @@ function dance() {
   SFX.tune();
   S.m = clamp(S.m + 8);
   say(pick(['Hadi dans! 💃', 'Sağa, sola, zıpla! 🎶', `${F}, sen de kalk oyna! 🕺`]), 3200);
+  complimentSoon();
   hearts(6, ['🎵', '🎶', '✨']);
   setTimeout(() => hearts(6, ['🎵', '🎶', '💃']), 1400);
   clearTimeout(danceT);
@@ -1317,8 +1321,24 @@ const FUN_CMDS = [
   [/oyun oyna|oynayalım|^oyun$|sıkıldım|sıkılıyor/, () => { chatSay(fresh('bored', ['Sıkılınca aklına ben geldim yani. Olsun. Ne yapalım?', 'Sıkıldın ve bana geldin. İlk tercih miydim, son çare mi? Neyse, ne yapalım?'])); funOpts(FUN_MENU()); }]
 ];
 const FUN_MENU = () => [['💬 Sohbet edelim', nextTopic], ['💃 Dans edelim', dance], ['🍳 Bir şey pişirelim', () => suggest('')]];
+// Güzellik puanı: kaç üzerinden sorulursa sorulsun hep tam puan (10 ise 10, 100 ise 100)
+function rateCommand(low) {
+  if (/aldım|alırım|sınav|ders|karne|film|dizi|kitap|yemeğ/.test(low)) return null;
+  const m = low.match(/(\d{1,6}|yüz|on)\s*['’]?\s*(üzerinden|üstünden|üzeri)/);
+  if (!(/puanla|puan ver|kaç puan|puanım|güzelliğim kaç/.test(low) || (m && /kaç|güzel|ver|üzerinden[.!?\s]*$|üstünden[.!?\s]*$/.test(low)))) return null;
+  const top = !m ? 10 : m[1] === 'yüz' ? 100 : m[1] === 'on' ? 10 : (+m[1] || 10);
+  return () => {
+    iltAt = Date.now();
+    S.m = clamp(S.m + 4);
+    SFX.pet(); hearts(8);
+    say(fresh('puan', [`${top} üzerinden ${top}. Düşünmedim bile 💯`, `${F}, puanın ${top}/${top}. Bir puan bile kıramadım 🌸`, `Tam puan: ${top} üzerinden ${top}. Yarın sor, yine ${top} 💖`, `${top}/${top}. Daha fazlası olsa onu da verirdim 🏆`]), 6000, true);
+    after();
+  };
+}
 function funCommand(text) {
   const low = text.toLocaleLowerCase('tr-TR').trim();
+  const rate = rateCommand(low);
+  if (rate) return rate;
   const c = FUN_CMDS.find(c => c[0].test(low));
   return c ? c[1] : recipeCommand(text);
 }
@@ -1450,7 +1470,6 @@ function idleTalk() {
   if (pendingTopic && Date.now() - askedAt > 3 * 60 * 1000 && Math.random() < .4) return say(trip('unanswered'), 4500);
   if (hr >= 15 && X.cups < 3 && Math.random() < .3) return say(trip('dry'), 4500);
   if (hr < 5 && Math.random() < .5) return say(trip('night'), 4500);
-  if (Math.random() < .35) return say(nextCompliment(), 5500);
   say(fresh('idle', IDLE), 4500);
 }
 function agoText(ms) {
@@ -1506,6 +1525,11 @@ const ILTIFAT = [
   `Yıldızlar güzel, ay güzel. ${F} listenin başında 🌙`,
   'Gülüşün bulaşıcı. Şikâyetçi değilim 😄',
   'İyi ki varsın. Uzun cümle kurmayacağım, iyi ki varsın 💖',
+  // Puanlar: her zaman tam
+  'Güzelliğini puanladım: 10 üzerinden 10. İtiraz kabul etmiyorum 💯',
+  'Bir de 100 üzerinden baktım: 100. Sonuç değişmedi 💖',
+  `Bugünkü güzellik puanın: 10/10. Dün de 10’du ${F} 🌸`,
+  `Jüri toplandı, jüri benim. ${F}: 100/100 🏆`,
   // Kendisi
   `${F}, sen anlatılmıyorsun, tanınıyorsun. Ben tanıdım, çok memnunum 🫧`,
   'Senin gibisi yok. Aramadım, aramaya gerek duymadım.',
@@ -1624,19 +1648,26 @@ function nextCompliment() {
   return ILTIFAT[i];
 }
 function compliment() {
-  S.iltDay = dayKey(NOW());
+  iltAt = Date.now();
   S.m = clamp(S.m + 4);
   SFX.pet();
   hearts(7);
   say(nextCompliment(), 6000, true);
   after();
 }
-// Her gün ilk açılışta bir iltifat; o sırada başka bir şeyle ilgileniyorsa bekler
-function dailyCompliment() {
-  if (S.iltDay === dayKey(NOW())) return;
-  if (document.hidden || isSad() || $('play').classList.contains('open') || $('bubble').classList.contains('show')) { setTimeout(dailyCompliment, 5000); return; }
-  compliment();
-}
+// Kendiliğinden iltifat: 15 saniyede bir; sevilince, beslenince, su içince, dans edince hemen ardından
+const ILT_MS = 15 * 1000;
+let iltAt = Date.now();
+function complimentSoon() { iltAt = 0; }
+setInterval(() => {
+  if (Date.now() - iltAt < ILT_MS) return;
+  // Sayfa kapalıyken, panel açıkken, Pamuk küskünken ya da başka bir şey söylerken araya girmez
+  if (document.hidden || isSad() || $('play').classList.contains('open') || $('modal').classList.contains('open') || $('bubble').classList.contains('show')) return;
+  iltAt = Date.now();
+  hearts(4);
+  say(nextCompliment(), 6000); // sohbet geçmişi dolmasın diye yalnızca balonda görünür
+  save();
+}, 500);
 FUN_CMDS.unshift([/iltifat (et|eder|yap|söyle|ist)|^iltifat[.!?\s]*$|(güzel|tatlı|hoş) (bir )?(şey|söz)(ler)? söyle|beni (biraz )?öv|güzel miyim|nasıl görünüyorum|beni seviyor musun/, compliment]);
 
 // ----- Sohbeti sürdüren parçalar -----
@@ -1915,7 +1946,7 @@ showMute();
 refreshNotifBtn();
 renderLog();
 render();
-setTimeout(() => { if (!pendingTopic) askTopic(); greet(); setTimeout(dailyCompliment, 7000); }, 1500);
+setTimeout(() => { if (!pendingTopic) askTopic(); greet(); }, 1500);
 </script>
 <script>
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(() => {}); }
