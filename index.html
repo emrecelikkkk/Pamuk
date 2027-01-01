@@ -402,7 +402,7 @@ function withTail(text, p) {
 const HEAVY = /üzgün|üzül|üzdü|kötü|ağl|moral|hasta|ağrı|acı|öl|vefat|kaybet|yalnız|kork|stres|mahvol|yorgun|kavga|ayrıl|canım s[ıi]k/;
 
 function say(text, ms = 2800, log = false) {
-  if (!log && !text.includes('güzellik')) { const t = withTail(text, .25); if (t !== text) { text = t; ms = Math.max(ms, 4500); } }
+  if (!log && !text.includes('güzellik')) { const t = withTail(text, .5); if (t !== text) { text = t; ms = Math.max(ms, 4500); } }
   if (/\?\s*$/.test(text)) S.awaitAt = Date.now();
   const b = $('bubble');
   b.textContent = text;
@@ -716,7 +716,7 @@ function sendText() {
     if (sr) {
       if (sr.m) S.m = clamp(S.m + sr.m);
       if (sr.h) S.h = clamp(S.h + sr.h);
-      say(HEAVY.test(text.toLocaleLowerCase('tr-TR')) ? sr.text : withTail(sr.text, .3), 4500, true);
+      say(HEAVY.test(text.toLocaleLowerCase('tr-TR')) ? sr.text : withTail(sr.text, .55), 4500, true);
       if (sr.act === 'bouquet') showBouquet();
       after();
       return;
@@ -1655,7 +1655,7 @@ function nextCompliment() {
   const i = pick(left);
   S.ilt = left.filter(x => x !== i);
   S.iltLast = i;
-  return withTail(ILTIFAT[i], .9);
+  return withTail(ILTIFAT[i], 1);
 }
 function compliment() {
   iltAt = Date.now();
@@ -1665,8 +1665,8 @@ function compliment() {
   say(nextCompliment(), 6000, true);
   after();
 }
-// Kendiliğinden iltifat: 15 saniyede bir; sevilince, beslenince, su içince, dans edince hemen ardından
-const ILT_MS = 15 * 1000;
+// Kendiliğinden iltifat: 5 saniyede bir; sevilince, beslenince, su içince, dans edince hemen ardından
+const ILT_MS = 5 * 1000;
 let iltAt = Date.now();
 function complimentSoon() { iltAt = 0; }
 setInterval(() => {
@@ -1675,9 +1675,9 @@ setInterval(() => {
   if (document.hidden || isSad() || $('play').classList.contains('open') || $('modal').classList.contains('open') || $('bubble').classList.contains('show')) return;
   iltAt = Date.now();
   hearts(4);
-  say(nextCompliment(), 6000); // sohbet geçmişi dolmasın diye yalnızca balonda görünür
+  say(nextCompliment(), 4400); // sohbet geçmişi dolmasın diye yalnızca balonda görünür
   save();
-}, 500);
+}, 200);
 FUN_CMDS.unshift([/iltifat (et|eder|yap|söyle|ist)|^iltifat[.!?\s]*$|(güzel|tatlı|hoş) (bir )?(şey|söz)(ler)? söyle|beni (biraz )?öv|güzel miyim|nasıl görünüyorum|beni seviyor musun/, compliment]);
 
 // ----- Sohbeti sürdüren parçalar -----
