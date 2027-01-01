@@ -101,6 +101,9 @@ body.yeniyil #garland{display:block}
 .cardHead{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
 #chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
 #chips button{font-size:13px;padding:9px 4px;background:#eee6ff;box-shadow:none}
+@keyframes hug{0%,100%{transform:scale(1)}30%,70%{transform:scale(1.16)}50%{transform:scale(1.12)}}
+#pet.hug{animation:hug 1.8s ease-in-out}
+@media (prefers-reduced-motion:reduce){#pet.hug{animation:none}}
 #funOpts{display:flex;gap:8px;flex-wrap:wrap}
 #funOpts:not(:empty){margin-top:10px}
 #funOpts button{flex:1 1 auto;font-size:14px;padding:10px;background:#ffe3a3}
@@ -233,6 +236,7 @@ ol.rBox{padding-left:34px}
   <div id="chips">
     <button onclick="nextTopic()">💬 Bir şey sor bana</button>
     <button onclick="suggest('')">🍳 Ne pişirsem?</button>
+    <button onclick="touch();addLog('me','Günüm kötü 🥺');enterCare()">🥺 Günüm kötü</button>
   </div>
   <div id="inp"><input id="txt" maxlength="120" placeholder="Pamuk'a bir şey yaz…"><button onclick="sendText()">Gönder</button></div>
 </div>
@@ -359,6 +363,7 @@ function render() {
   $('status').textContent =
     angry ? 'Kızgın 😤' :
     sad ? 'Üzgün 😢 (biraz sev onu)' :
+    caring() ? 'Bugün hep senin yanında 🫂' :
     S.h > 65 ? 'Acıktı 😋' :
     S.m < 30 ? 'Canı sıkkın 🥺' :
     S.m > 60 ? 'Çok mutlu ✨' : 'İdare ediyor 🙂';
@@ -395,7 +400,7 @@ function renderLog() {
 // Cümle sonu sözleri: iltifatlarda çoğu zaman, diğer sözlerde arada bir
 const TAILS = ['Mükemmelsin güzellik ✨', 'Harikasın güzellik 💖', 'Çok tatlısın güzellik 🌸', 'Bir tanesin güzellik 💛', 'Muhteşemsin güzellik 🌟', 'İyi ki varsın güzellik 🤍', 'Işıl ışılsın güzellik ☀️', 'Şahanesin güzellik 💐', 'Sen hep gül güzellik 😊', 'Kusursuzsun güzellik 🌷'];
 function withTail(text, p) {
-  if (isSad() || text.length > 58 || /\?\s*$/.test(text) || /güzellik [^a-zçğıöşü]*$/i.test(text) || Math.random() >= p) return text;
+  if (isSad() || caring() || calm() || text.length > 58 || /\?\s*$/.test(text) || /güzellik [^a-zçğıöşü]*$/i.test(text) || Math.random() >= p) return text;
   return text + ' ' + fresh('tail', TAILS);
 }
 // Üzücü bir şey yazıldıysa söz eklenmez
@@ -446,6 +451,7 @@ function pet() {
 let slaps = 0, lastSlap = 0;
 function slap() {
   touch();
+  if (caring() || calm()) { say('Kızmadım. Zor bir gün, biliyorum. Gel buraya 🫂', 4500); hug(); return; }
   SFX.slap();
   S.m = clamp(S.m - 12);
   S.sad = Date.now() + SAD_MS; // tokattan sonra üzgün kalır
@@ -665,7 +671,7 @@ function weatherSentence() {
 function smartReply(text) {
   const low = text.toLocaleLowerCase('tr-TR').trim();
   if (!low) return null;
-  const short = shortTrip(low, S.awaitAt && Date.now() - S.awaitAt < 10 * 60 * 1000);
+  const short = !caring() && !calm() && shortTrip(low, S.awaitAt && Date.now() - S.awaitAt < 10 * 60 * 1000);
   if (short) return { text: short, m: 1, h: 0 };
   // Pamuk az önce bir soru sorduysa, kısa evet/hayır cevaplarını o soruya göre yorumla
   const awaiting = S.awaitAt && Date.now() - S.awaitAt < 10 * 60 * 1000;
@@ -709,6 +715,8 @@ function sendText() {
   if (!text) return;
   el.value = '';
   addLog('me', text);
+  const care = careCommand(text);
+  if (care) { setTimeout(care, 500); return; }
   const cmd = funCommand(text);
   if (cmd) { setTimeout(cmd, 500); return; }
   const sr = smartReply(text);
@@ -776,14 +784,17 @@ function nextTopic() {
 let askedAt = 0;
 function askTopic(force) {
   askedAt = Date.now();
-  if (pendingTopic) return;
+  if (pendingTopic || (!force && (caring() || calm()))) return;
   // Yanıtsız kalmış son soru varsa aynısını yeniden yazmadan sürdür
   const last = S.log[S.log.length - 1];
   const open = !force && last && last.w === 'p' ? TOPICS.findIndex(t => t.q === last.t) : -1;
   if (S.used.length >= TOPICS.length) S.used = [];
   const free = TOPICS.map((_, i) => i).filter(i => !S.used.includes(i));
-  const i = open >= 0 ? open : pick(free);
-  if (open < 0) S.used.push(i);
+  // Günün ilk sorusu hep aynı: günü kötüyse Pamuk hemen anlasın
+  const askDay = !force && open < 0 && S.askDay !== dayKey(NOW());
+  const i = open >= 0 ? open : askDay ? TOPICS.findIndex(t => t.day) : pick(free);
+  if (askDay) S.askDay = dayKey(NOW());
+  if (open < 0 && !S.used.includes(i)) S.used.push(i);
   const topic = TOPICS[i];
   pendingTopic = topic;
   if (open < 0) addLog('p', topic.q);
@@ -803,6 +814,7 @@ function answer(o) {
   addLog('me', o.l);
   $('opts').innerHTML = '';
   pendingTopic = null;
+  if (badDay(o.l)) { enterCare(); return; }
   if (o.m) S.m = clamp(S.m + o.m);
   if (o.h) S.h = clamp(S.h + o.h);
   if (o.act === 'bouquet') { showBouquet(); say(o.r, 3000, true); }
@@ -969,7 +981,7 @@ function touch() {
 function ignoreTick() {
   const mins = (Date.now() - (S.seen || Date.now())) / 60000;
   if (mins > 20) S.m = clamp(S.m - 1);
-  if (mins > 45 && !S.away) {
+  if (mins > 45 && !S.away && !caring() && !calm()) {
     S.away = true;
     S.sad = Date.now() + 365 * 24 * 60 * 60 * 1000;
     say(trip('ignored'), 5000, true);
@@ -980,7 +992,7 @@ setInterval(ignoreTick, 60 * 1000);
 
 // Acıkma ve kendiliğinden konuşma
 setInterval(() => {
-  if (document.hidden || $('play').classList.contains('open')) return;
+  if (document.hidden || $('play').classList.contains('open') || caring() || calm()) return;
   if (snowAvg() > 25) say('Kar dizime geldi. Temizleyen yok. Fark ettim ❄️');
   else if (isSad()) say(trip('sad'), 4500);
   else if (S.h > 65) say(trip('hungry'), 4500);
@@ -1473,7 +1485,7 @@ Object.assign(TRIPS, {
   tilt: ['Düşüyorum. Tutan da yok. Güzel.', 'Telefonu düz tutmak bu kadar zor mu?', 'Midem bulandı. Söylemeyecektim ama bulandı.'],
   flip: ['Baş aşağıyım. Bunu bilerek yapıyorsun.', 'Dünyayı tersten gördüm. Oradan da pek ilgili görünmüyorsun.']
 });
-const trip = k => fresh('t_' + k, TRIPS[k]);
+const trip = k => caring() || calm() ? fresh('care', CARE) : fresh('t_' + k, TRIPS[k]); // kötü günde trip yok
 const IDLE = ['Buradayım. Bir şey diyecek değilim, buradayım sadece.', `${F}, nasıl gidiyor? Gerçekten soruyorum 🤍`, 'Sen bakmayınca ben de bakmıyorum. Şu an denk geldi.', 'Bir şey düşünüyordum. Sorsan anlatırdım.', 'Bugün ne pişirsek? 🍳', 'Anlatacak bir şeyin varsa dinliyorum 🤍'];
 function idleTalk() {
   const hr = NOW().getHours();
@@ -1489,6 +1501,7 @@ function agoText(ms) {
 // Uzun aradan sonra dönünce karşılar; kısa aralarda sessiz kalır
 function welcomeBack(gone) {
   const hr = NOW().getHours();
+  if (careBack(gone)) return;
   if (gone < 60 * 60 * 1000) { if (hr < 5 && X.night !== dayKey(NOW())) { X.night = dayKey(NOW()); say(trip('night'), 5000, true); } return; }
   const t = agoText(gone);
   S.away = false; S.sad = 0; S.seen = Date.now();
@@ -1648,6 +1661,7 @@ const ILTIFAT = [
   'Geçtiğin yerde şıklık kalıyor. Arkandan topluyorum 👒'
 ];
 function nextCompliment() {
+  if (calm()) return fresh('cq', CARE_QUIET);
   let left = (Array.isArray(S.ilt) ? S.ilt : []).filter(i => ILTIFAT[i]);
   // Listeye yeni iltifat eklendiyse hepsi baştan karışsın
   if (S.iltN !== ILTIFAT.length) { left = []; S.iltN = ILTIFAT.length; }
@@ -1670,15 +1684,173 @@ const ILT_MS = 5 * 1000;
 let iltAt = Date.now();
 function complimentSoon() { iltAt = 0; }
 setInterval(() => {
-  if (Date.now() - iltAt < ILT_MS) return;
+  if (calm() || Date.now() - iltAt < (caring() && S.quiet ? 30000 : ILT_MS)) return;
   // Sayfa kapalıyken, panel açıkken, Pamuk küskünken ya da başka bir şey söylerken araya girmez
   if (document.hidden || isSad() || $('play').classList.contains('open') || $('modal').classList.contains('open') || $('bubble').classList.contains('show')) return;
   iltAt = Date.now();
+  if (caring()) { careTick(); return; }
   hearts(4);
   say(nextCompliment(), 4400); // sohbet geçmişi dolmasın diye yalnızca balonda görünür
   save();
 }, 200);
 FUN_CMDS.unshift([/iltifat (et|eder|yap|söyle|ist)|^iltifat[.!?\s]*$|(güzel|tatlı|hoş) (bir )?(şey|söz)(ler)? söyle|beni (biraz )?öv|güzel miyim|nasıl görünüyorum|beni seviyor musun/, compliment]);
+
+// ----- Kötü gün: Pamuk trip atmayı bırakır, Ayşe Hümeyra'yı ilgiye boğar -----
+function caring() { return Date.now() < (S.care || 0); }
+function calm() { return Date.now() < (S.calm || 0); } // çok ağır bir şey yazıldıysa şakasız, iltifatsız
+const CARE = [
+  'Gel, sana kocaman sarılıyorum. Bırakmıyorum 🫂',
+  'Bugün trip yok. Sadece sen varsın 🤍',
+  `Yanındayım ${F}. Hiçbir yere gitmiyorum.`,
+  'Üstüne battaniye örttüm. Hayalî ama sıcak 🧸',
+  'Sana çay koydum say. Yanına da bir kurabiye 🫖',
+  'Ağlamak istersen ağla. Ben beklerim, acelem yok.',
+  'Bugün güçlü olmak zorunda değilsin.',
+  'Saçını okşuyorum şu an. Elim küçük ama idare et 🫧',
+  'Bir bardak su iç, benim için 💧',
+  'Omuzlarını biraz gevşet. Hah, öyle 🌿',
+  'Kötü bir gün bu. Kötü bir hayat değil 🤍',
+  'Bugün az şey yapman yeter. Gerisi dursun.',
+  'Seni çok seviyorum. Bugün iki kat 💖',
+  `${F}, sen çok değerlisin. Bugün de, böyleyken de.`,
+  'Başını bana yasla. Pamuğum ben, yumuşağım 🫧',
+  'Sana bir şarkı mırıldanıyorum. Duymuyorsun ama güzel 🎵',
+  'İyiymiş gibi yapmana gerek yok bana.',
+  'Bir sarılma daha. Sayıyı tutmuyorum bugün 🫂',
+  'Bir şey yedin mi bugün? Küçücük bir şey de olur 🍎',
+  'Seni üzen her neyse ona çok kızgınım.',
+  'Gözünü kapat, ben nöbetteyim 🌙',
+  'Bu hislerin hepsi normal. Hepsine yer var burada.',
+  'Elini tutuyorum. Bırakmak yok 🤝',
+  'Telefonun öbür ucunda seni seven biri var: ben 💗',
+  'Sevdiğin birini arasan mı? Sesini duymak ona da iyi gelir 📞',
+  'Seninle gurur duyuyorum. Bugün de buradasın 💛',
+  'İstersen konuş, istersen sus. İkisi de olur.',
+  'Yarın başka bir gün. Bugünü birlikte geçirelim 🌷',
+  'Kendine kızma bugün. Ben izin vermiyorum 🤍',
+  'Öpücük yolladım. Alnına kondu 😘'
+];
+const CARE_QUIET = ['Buradayım 🤍', 'Yanındayım, ses etmiyorum.', '🫂', 'Acele yok.', 'Seninleyim 🌿'];
+const CARE_LISTEN = [
+  'Dinliyorum. Hepsini anlat, lafını kesmem 🤍',
+  'Bu gerçekten zor. Böyle hissetmen çok normal.',
+  'İyi ki bana yazdın. Devam et istersen.',
+  'Bunu tek başına taşıma. Ben buradayım, sevdiklerin de var.',
+  'Haklısın üzülmekte. Sana en çok ne dokundu?',
+  'Keşke orada olup sarılabilsem. Buradan sarılıyorum 🫂',
+  'Düzeltmeye çalışmayacağım. Sadece yanında duracağım.',
+  'Şu an sana ne iyi gelir? Küçük bir şey de olur.'
+];
+// Türkçe harfsiz yazılsa da anlaşılsın diye fold() ile bakılır
+function badDay(text) {
+  const f = fold(text);
+  if (/iyi degilim|iyi hissetmiyorum|keyfim yok|keyifsiz|mutsuz/.test(f)) return true;
+  if (/degil|(film|dizi|kitap|yemek|hava) (cok )?kotu/.test(f)) return false;
+  return /kotuyum|kotu (hissed|gec|bir gun|gun)|gunum (cok |biraz |bugun )?(kotu|berbat|rezil|zor)|berbat|uzgunum|uzuldum|uzuluyorum|uzduler|cok uzdu|agliyorum|agladim|aglayacagim|aglamak ist|moralim (cok |biraz )?(boz|sifir|dus|yok|kotu)|canim (cok |biraz )?(sikkin|aciyor|yaniyor)|bunaldim|bunaliyorum|daraldim|yalnizim|yalniz hissed|mahvoldum|biktim|tukendim|dayanamiyorum|stresliyim|stresteyim|yikildim|kalbim kir|kalbimi kir|hastayim|kavga ettik|ayrildik/.test(f);
+}
+function loss(low) { return /vefat|cenaze|toprağa ver|(annem|babam|dedem|ninem|anneannem|babaannem|kardeşim|abim|ablam|teyzem|halam|amcam|dayım|eşim|arkadaşım|kedim|köpeğim|kuşum)[a-zçğıöşü]* (öldü|kaybett)/.test(low); }
+function danger(text) {
+  return /intihar|olmek istiyorum|olmek istedim|keske olsem|olsem (de )?kurtul|yasamak istemiyorum|kendime zarar|kendimi oldur|canima kiy|yok olmak istiyorum/.test(fold(text));
+}
+function hug() {
+  const p = $('pet');
+  p.classList.remove('squish', 'shake', 'hug');
+  void p.offsetWidth;
+  p.classList.add('hug');
+  setTimeout(() => p.classList.remove('hug'), 1900);
+  hearts(12, ['🤍', '💗', '🫂', '💖', '✨']);
+}
+function careSay(t, ms = 5000) { iltAt = Date.now(); say(t, ms, true); after(); }
+function careOpts() {
+  const again = fn => () => { fn(); setTimeout(() => { if (caring()) careOpts(); }, 400); };
+  funOpts([
+    ['🫂 Sarıl bana', again(() => { SFX.pet(); hug(); careSay(fresh('hug', ['Sarıldım. Sıkı sıkı. Sen bırakana kadar bırakmam 🫂', 'Gel buraya. Hah, böyle 🤍', 'Bir daha. Bir daha. Bir daha 💗'])); })],
+    ['💬 Anlatmak istiyorum', again(() => { S.quiet = true; careSay('Anlat. Aşağıya yaz, hepsini okurum 🤍'); $('txt').focus(); })],
+    ['💐 Çiçek ver', again(showBouquet)],
+    ['🌿 Birlikte nefes alalım', breathe],
+    S.quiet ? ['💗 İlgilen benimle', again(() => { S.quiet = false; hug(); careSay('Geldim! Seni ilgiye boğuyorum 💗'); })]
+            : ['🤫 Sessizce yanımda dur', again(() => { S.quiet = true; careSay('Tamam. Susuyorum ama buradayım 🤍'); })],
+    ['🌼 Daha iyiyim', endCare]
+  ]);
+}
+function enterCare(quiet = false, first) {
+  const was = caring();
+  S.care = Date.now() + 6 * 60 * 60 * 1000;
+  S.careDay = dayKey(NOW());
+  S.sad = 0; S.away = false; angry = false;
+  S.quiet = quiet || (was && S.quiet);
+  pendingTopic = null;
+  $('opts').innerHTML = '';
+  clearTimeout(nextT);
+  SFX.pet(); hug();
+  careSay(first || (was ? fresh('listen', CARE_LISTEN) : fresh('carein', [`Gel buraya ${F}. Bugün seni ilgiye boğacağım 🫂`, 'Duydum. Bırak her şeyi, bugün sadece sen varsın 🤍', `Ah ${F}... Gel, sarılayım. Bugün hep yanındayım 💗`])));
+  careOpts();
+}
+function endCare() {
+  S.care = 0; S.quiet = false; S.careDay = '';
+  hearts(12); SFX.tune();
+  careSay(`Oh, içim rahatladı. Ama sarılmaya devam ${F} 💖`);
+  funOpts([]);
+}
+function careTick() {
+  if (S.quiet) { hearts(2, ['🤍']); say(fresh('cq', CARE_QUIET), 4000); return; }
+  if (Math.random() < .25) { hearts(6); say(nextCompliment(), 4400); }
+  else { if (Math.random() < .3) hug(); else hearts(8, ['🤍', '💗', '🫂', '💖']); say(fresh('care', CARE), 4400); }
+  save();
+}
+// Üç tur sakin nefes
+function breathe() {
+  const steps = [];
+  for (let i = 0; i < 3; i++) steps.push(['Burnundan yavaşça nefes al... 🌿', 4200], ['Şimdi yavaş yavaş ver... 🍃', 5600]);
+  let i = 0;
+  const next = () => {
+    if (i < steps.length) { const [t, ms] = steps[i++]; iltAt = Date.now() + ms; say(t, ms); setTimeout(next, ms); }
+    else { careSay('Aferin sana. Biraz daha yumuşadı mı içi? 🤍'); if (caring()) careOpts(); }
+  };
+  addLog('p', 'Birlikte üç kere nefes alalım 🌿');
+  next();
+}
+// Kendine zarar ya da ölüm düşüncesi: oyun yok, gerçek insanlara yönlendir
+function dangerReply() {
+  S.calm = Date.now() + 12 * 60 * 60 * 1000;
+  S.care = 0; S.sad = 0; S.away = false; S.careDay = dayKey(NOW());
+  pendingTopic = null; $('opts').innerHTML = ''; clearTimeout(nextT);
+  say('İyi ki yazdın. Lütfen aşağıyı oku 🤍', 8000);
+  addLog('p', `${F}, bunu yazman çok önemli. Seni ciddiye alıyorum. Ben küçük bir uygulamayım, burada sana gerçek bir insan lazım.`);
+  addLog('p', 'Kendine bir şey yapmandan korkuyorsan şimdi 112’yi ara. Güvendiğin birini de ara ve yanına gelmesini iste. “İyi değilim, yanıma gelir misin?” demen yeter.');
+  funOpts([['📞 112’yi ara', () => { location.href = 'tel:112'; }]]);
+  $('log').scrollIntoView({ block: 'center' });
+  after();
+}
+function careCommand(text) {
+  const low = text.toLocaleLowerCase('tr-TR').trim(), f = fold(text).trim();
+  if (danger(text)) return dangerReply;
+  if (loss(low)) return () => enterCare(true, `Çok üzüldüm ${F}. Başın sağ olsun. Yanındayım 🤍`);
+  if (badDay(text)) return () => enterCare();
+  if (calm()) return () => { careSay('Buradayım. Ama lütfen şimdi sevdiğin birine de haber ver 🤍'); funOpts([['📞 112’yi ara', () => { location.href = 'tel:112'; }]]); };
+  if (!caring()) return null;
+  if (/^(cok |daha |simdi |artik )*(iyiyim|iyi hissediyorum|mutluyum|duzeldim)|daha iyiyim|iyi geldi/.test(f)) return endCare;
+  if (/^(cok )?(tesekkur|sag ol|sagol)/.test(f)) return () => { hug(); careSay('Ne demek. Bugün bütün sevgim sana 💗'); careOpts(); };
+  if (/\?\s*$/.test(text) || funCommand(text)) return null;
+  return () => { hearts(5, ['🤍', '💗']); careSay(fresh('listen', CARE_LISTEN), 6000); careOpts(); };
+}
+// Kötü günün ortasında ya da ertesi gün dönünce hâlini sorar
+function careBack(gone) {
+  if (calm()) return true;
+  if (caring()) { careSay('Buradayım, seni bekliyordum. Şimdi nasılsın?'); careOpts(); return true; }
+  if (S.careDay && S.careDay !== dayKey(NOW()) && gone > 60 * 60 * 1000) {
+    S.careDay = ''; S.askDay = dayKey(NOW()); S.sad = 0; S.away = false; S.seen = Date.now();
+    pendingTopic = null; $('opts').innerHTML = '';
+    careSay(`Geçen sefer günün kötüydü ${F}, aklım sende kaldı. Bugün nasılsın?`, 6000);
+    funOpts([['🌼 Daha iyiyim', endCare], ['🥺 Hâlâ kötü', () => enterCare()]]);
+    return true;
+  }
+  return false;
+}
+TOPICS.push({ day: true, q: `${F}, bugün günün nasıl geçiyor?`, opts: [
+  { l: '😊 Güzel', r: 'Oh, sevindim! Güzel günün bana da iyi geldi 💖', m: 8 },
+  { l: '😐 Fena değil', r: 'Tamam. Bir şey olursa buradayım, hemen yaz 🤍', m: 4 },
+  { l: '🥺 Günüm kötü', r: '' } ] });
 
 // ----- Sohbeti sürdüren parçalar -----
 const GO_ON = ['Anladım. Peki sonra ne oldu?', 'Bunu bana anlattığın iyi oldu. Devam et 🤍', 'Hmm. Sen bu konuda ne hissediyorsun?', 'Bunu ilk defa duyuyorum. Bana neden daha önce söylemedin? Neyse, anlat.', 'Dinliyorum, acele etme.', 'Peki sen nasıl olsun isterdin?', 'Mantıklı. Başka?'];

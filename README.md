@@ -5,7 +5,7 @@
 2. İçindeki tüm dosyaları (`index.html`, `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`) GitHub deposunun kök dizinine yükleyin.
 3. Dosyaların mevcut sürümlerini değiştirmeyi onaylayın.
 4. GitHub > Settings > Pages bölümünde yayın kaynağının doğru dal ve kök klasör olduğunu kontrol edin.
-5. Siteyi açıp yenileyin. Service worker sürümü `pamuk-v26` oldu; dosya değiştirince bu sayıyı artırın.
+5. Siteyi açıp yenileyin. Service worker sürümü `pamuk-v27` oldu; dosya değiştirince bu sayıyı artırın.
 
 ## Özellikler
 - Ayşe Hümeyra için 134 iltifat (kendisi, güzelliği, merhameti, iyiliği, zekâsı, giyimi): 5 saniyede bir kendiliğinden; sevilince, beslenince, su içince ve dans edince; sohbette "iltifat et" yazınca
@@ -16,6 +16,8 @@
 - Telefon eğilince Pamuk o yana yaslanır (iPhone'da alttaki düğmeyle izin verilir)
 - Günlük su takibi, dans, gıdıklama, 20 Aralık - 6 Ocak arası yılbaşı süsleri
 - Cümle sonlarında sık sık "Mükemmelsin güzellik" gibi sözler; üzücü konularda eklenmez
+- Kötü gün: "günüm kötü" düğmesine basılınca ya da üzgün olduğunu yazınca Pamuk 6 saat boyunca trip atmaz, 5 saniyede bir ilgi gösterir; sarılma, buket, nefes, sessizce yanında durma seçenekleri var
+- Kendine zarar verme düşüncesi yazılırsa oyun durur, 112'ye ve yakınlarına yönlendirir
 - Güzellik puanı: "güzelliğimi puanla", "100 üzerinden kaç" yazınca her zaman tam puan verir
 
 ## Notlar
