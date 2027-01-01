@@ -5,9 +5,10 @@
 2. İçindeki tüm dosyaları (`index.html`, `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`) GitHub deposunun kök dizinine yükleyin.
 3. Dosyaların mevcut sürümlerini değiştirmeyi onaylayın.
 4. GitHub > Settings > Pages bölümünde yayın kaynağının doğru dal ve kök klasör olduğunu kontrol edin.
-5. Siteyi açıp yenileyin. Service worker sürümü `pamuk-v21` oldu; dosya değiştirince bu sayıyı artırın.
+5. Siteyi açıp yenileyin. Service worker sürümü `pamuk-v22` oldu; dosya değiştirince bu sayıyı artırın.
 
 ## Özellikler
+- Ayşe Hümeyra için 30 iltifat: 💝 düğmesiyle, sohbette "iltifat et" yazınca ve her gün ilk açılışta
 - Tarif defteri: 17 tarif, arama, favoriler ve sohbette adım adım pişirme ("evde yumurta ve domates var", "menemen nasıl yapılır")
 - Pamuk bonesini hep takar
 - Kıyafet hava durumuna göre kendiliğinden değişir: mont, kazak, atkı, yağmurluk, tişört, yazlık, güneş gözlüğü

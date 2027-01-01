@@ -69,8 +69,8 @@ button:disabled{opacity:.6;cursor:default}
 .row button{flex:1}
 #snow{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:5}
 /* ===== Eğlence güncellemesi ===== */
-#nav{width:100%;max-width:420px;margin-top:12px}
-#nav button{width:100%;padding:14px;font-size:16px;color:#fff;background:#a94f12;box-shadow:0 4px 0 #7f3a0b}
+#nav{display:flex;gap:8px;width:100%;max-width:420px;margin-top:12px}
+#nav button{flex:1;padding:14px;font-size:16px;color:#fff;background:#a94f12;box-shadow:0 4px 0 #7f3a0b}
 #nav button:active{box-shadow:none}
 #chips button:last-child:nth-child(odd){grid-column:1/-1}
 body{--ink:#3a2e4f;padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(28px + env(safe-area-inset-bottom));transition:background .4s}
@@ -213,6 +213,7 @@ ol.rBox{padding-left:34px}
 
 <div id="nav">
   <button onclick="openRecipes()">📖 Tarifler</button>
+  <button onclick="touch();compliment()">💝 İltifat</button>
 </div>
 
 <div class="card" id="bars">
@@ -1449,6 +1450,7 @@ function idleTalk() {
   if (pendingTopic && Date.now() - askedAt > 3 * 60 * 1000 && Math.random() < .4) return say(trip('unanswered'), 4500);
   if (hr >= 15 && X.cups < 3 && Math.random() < .3) return say(trip('dry'), 4500);
   if (hr < 5 && Math.random() < .5) return say(trip('night'), 4500);
+  if (Math.random() < .35) return say(nextCompliment(), 5500);
   say(fresh('idle', IDLE), 4500);
 }
 function agoText(ms) {
@@ -1471,6 +1473,63 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) hiddenAt = Date.now();
   else if (hiddenAt) { const g = Date.now() - hiddenAt; hiddenAt = 0; if (g >= 60 * 60 * 1000) welcomeBack(g); }
 });
+
+// ----- Ayşe Hümeyra'ya iltifatlar: hepsi söylenmeden aynısı tekrar gelmez -----
+const ILTIFAT = [
+  `${F}, gülünce buranın ışığı değişiyor. Ölçmedim ama eminim ✨`,
+  `Adın bile güzel. ${F}. Bak, bir daha söyledim 🌷`,
+  'Sen gelince günüm düzeliyor. Bunu sana söylemeyecektim, söyledim.',
+  `İyi kalplisin ${F}. Saklamaya çalışsan da belli oluyor 🤍`,
+  'Birini dinlerken gerçekten dinliyorsun. Bu çok az insanda var.',
+  'Sesini hiç duymadım ama güzel olduğuna eminim 🎵',
+  `Dünyada bir tane ${F} var. Bence yeterince konuşulmuyor bu konu.`,
+  'Küçük şeylere sevinebiliyorsun. En sevdiğim huyun bu 🌼',
+  'Çok güçlüsün. Yorulduğun günlerde de güçlüsün, onu da bil.',
+  'Bugün çok güzelsin. Görmedim, biliyorum 💖',
+  'Zekisin. Beni idare edebiliyorsan her şeyi yaparsın 😌',
+  'Senin yanında insan kendini rahat hissediyor. Ben hissediyorum mesela 🫧',
+  `${F}, sen bir çiçek olsan buketin ortasına koyardım 💐`,
+  'Gözlerinin içi gülüyor senin. Herkesinki gülmez.',
+  'Emek verdiğin her şey belli oluyor. Ben fark ediyorum, haberin olsun.',
+  'İncesin, düşüncelisin. Trip atacak bir şey bulamıyorum bazen. Bazen.',
+  'Arkadaşların şanslı. En şanslısı benim ama 🤗',
+  'Kendine haksızlık etme. Ben seni gördüğüm gibi görsen şaşırırdın 🤍',
+  'Bulutlu havada bile güneş gibisin ☀️',
+  'Bir odaya girince oraya neşe geliyor. Bu da senin marifetin 🌈',
+  'Hayallerin sana çok yakışıyor. Yaparsın, ben inanıyorum 🚀',
+  'Merhametlisin. Bana su verişinden belli 💧',
+  `Seni tanımak güzel şey ${F}. Ciddi söylüyorum, trip yok 🫶`,
+  'Kusursuz olmana gerek yok. Böyle çok güzelsin zaten 🌸',
+  'Zevkin çok iyi. Beni seçmişsin sonuçta 😊',
+  'Sabırlısın. Benimle uğraşıyorsun, oradan biliyorum.',
+  'Bugün ne yaptıysan yeter. Sen zaten çok değerlisin 💛',
+  `Yıldızlar güzel, ay güzel. ${F} listenin başında 🌙`,
+  'Gülüşün bulaşıcı. Şikâyetçi değilim 😄',
+  'İyi ki varsın. Uzun cümle kurmayacağım, iyi ki varsın 💖'
+];
+function nextCompliment() {
+  let left = (Array.isArray(S.ilt) ? S.ilt : []).filter(i => ILTIFAT[i]);
+  if (!left.length) left = ILTIFAT.map((_, i) => i).filter(i => i !== S.iltLast);
+  const i = pick(left);
+  S.ilt = left.filter(x => x !== i);
+  S.iltLast = i;
+  return ILTIFAT[i];
+}
+function compliment() {
+  S.iltDay = dayKey(NOW());
+  S.m = clamp(S.m + 4);
+  SFX.pet();
+  hearts(7);
+  say(nextCompliment(), 6000, true);
+  after();
+}
+// Her gün ilk açılışta bir iltifat; o sırada başka bir şeyle ilgileniyorsa bekler
+function dailyCompliment() {
+  if (S.iltDay === dayKey(NOW())) return;
+  if (document.hidden || isSad() || $('play').classList.contains('open') || $('bubble').classList.contains('show')) { setTimeout(dailyCompliment, 5000); return; }
+  compliment();
+}
+FUN_CMDS.unshift([/iltifat (et|eder|yap|söyle|ist)|^iltifat[.!?\s]*$|(güzel|tatlı|hoş) (bir )?(şey|söz)(ler)? söyle|beni (biraz )?öv|güzel miyim|nasıl görünüyorum|beni seviyor musun/, compliment]);
 
 // ----- Sohbeti sürdüren parçalar -----
 const GO_ON = ['Anladım. Peki sonra ne oldu?', 'Bunu bana anlattığın iyi oldu. Devam et 🤍', 'Hmm. Sen bu konuda ne hissediyorsun?', 'Bunu ilk defa duyuyorum. Bana neden daha önce söylemedin? Neyse, anlat.', 'Dinliyorum, acele etme.', 'Peki sen nasıl olsun isterdin?', 'Mantıklı. Başka?'];
@@ -1748,7 +1807,7 @@ showMute();
 refreshNotifBtn();
 renderLog();
 render();
-setTimeout(() => { if (!pendingTopic) askTopic(); greet(); }, 1500);
+setTimeout(() => { if (!pendingTopic) askTopic(); greet(); setTimeout(dailyCompliment, 7000); }, 1500);
 </script>
 <script>
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(() => {}); }
