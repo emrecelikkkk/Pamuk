@@ -392,7 +392,17 @@ function renderLog() {
 }
 
 // Balonda kısa söz; sohbet günlüğüne de yazılır
+// Cümle sonu sözleri: iltifatlarda çoğu zaman, diğer sözlerde arada bir
+const TAILS = ['Mükemmelsin güzellik ✨', 'Harikasın güzellik 💖', 'Çok tatlısın güzellik 🌸', 'Bir tanesin güzellik 💛', 'Muhteşemsin güzellik 🌟', 'İyi ki varsın güzellik 🤍', 'Işıl ışılsın güzellik ☀️', 'Şahanesin güzellik 💐', 'Sen hep gül güzellik 😊', 'Kusursuzsun güzellik 🌷'];
+function withTail(text, p) {
+  if (isSad() || text.length > 58 || /\?\s*$/.test(text) || /güzellik [^a-zçğıöşü]*$/i.test(text) || Math.random() >= p) return text;
+  return text + ' ' + fresh('tail', TAILS);
+}
+// Üzücü bir şey yazıldıysa söz eklenmez
+const HEAVY = /üzgün|üzül|üzdü|kötü|ağl|moral|hasta|ağrı|acı|öl|vefat|kaybet|yalnız|kork|stres|mahvol|yorgun|kavga|ayrıl|canım s[ıi]k/;
+
 function say(text, ms = 2800, log = false) {
+  if (!log && !text.includes('güzellik')) { const t = withTail(text, .25); if (t !== text) { text = t; ms = Math.max(ms, 4500); } }
   if (/\?\s*$/.test(text)) S.awaitAt = Date.now();
   const b = $('bubble');
   b.textContent = text;
@@ -706,7 +716,7 @@ function sendText() {
     if (sr) {
       if (sr.m) S.m = clamp(S.m + sr.m);
       if (sr.h) S.h = clamp(S.h + sr.h);
-      say(sr.text, 4000, true);
+      say(HEAVY.test(text.toLocaleLowerCase('tr-TR')) ? sr.text : withTail(sr.text, .3), 4500, true);
       if (sr.act === 'bouquet') showBouquet();
       after();
       return;
@@ -1331,7 +1341,7 @@ function rateCommand(low) {
     iltAt = Date.now();
     S.m = clamp(S.m + 4);
     SFX.pet(); hearts(8);
-    say(fresh('puan', [`${top} üzerinden ${top}. Düşünmedim bile 💯`, `${F}, puanın ${top}/${top}. Bir puan bile kıramadım 🌸`, `Tam puan: ${top} üzerinden ${top}. Yarın sor, yine ${top} 💖`, `${top}/${top}. Daha fazlası olsa onu da verirdim 🏆`]), 6000, true);
+    say(withTail(fresh('puan', [`${top} üzerinden ${top}. Düşünmedim bile 💯`, `${F}, puanın ${top}/${top}. Bir puan bile kıramadım 🌸`, `Tam puan: ${top} üzerinden ${top}. Yarın sor, yine ${top} 💖`, `${top}/${top}. Daha fazlası olsa onu da verirdim 🏆`]), .65), 6000, true);
     after();
   };
 }
@@ -1645,7 +1655,7 @@ function nextCompliment() {
   const i = pick(left);
   S.ilt = left.filter(x => x !== i);
   S.iltLast = i;
-  return ILTIFAT[i];
+  return withTail(ILTIFAT[i], .9);
 }
 function compliment() {
   iltAt = Date.now();
